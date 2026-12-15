@@ -1,7 +1,9 @@
-import { imgcap } from '../../vendor/imgcap.js'
+import { imgcap, type ImageType } from 'imgcap'
 import type { Messages, Result } from './types'
 
 export const SUPPORTED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
+
+const isImageType = (type: string): type is ImageType => SUPPORTED_TYPES.includes(type)
 
 const EXTENSIONS: Record<string, string> = {
   'image/jpeg': 'jpg',
@@ -28,7 +30,7 @@ export async function compress(file: File, settings: Messages): Promise<Result> 
   if (!file.size) throw new Error('This file is empty.')
 
   const outputType = settings.format === 'keep' ? file.type : settings.format
-  if (!SUPPORTED_TYPES.includes(outputType)) {
+  if (!isImageType(outputType)) {
     throw new Error('Unsupported output format.')
   }
 

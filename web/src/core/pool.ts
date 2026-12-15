@@ -1,4 +1,4 @@
-import { defineProxy, type Adapter } from '../../vendor/comctx.js'
+import { defineProxy, type Adapter } from 'comctx'
 import type { Messages, Result } from './types'
 
 const NAMESPACE = 'imgcap:compress'
