@@ -19,8 +19,5 @@
     "skipLibCheck": true,
     "verbatimModuleSyntax": true
   },
-  "include": [
-    "background.ts",
-    "worker.ts"
-  ]
+  "include": ["src"]
 }

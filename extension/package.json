@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "parcel build manifest.json index.html worker.ts --dist-dir dist --public-url ./ --no-content-hash --no-source-maps --no-cache",
+    "build": "parcel build src/manifest.json src/index.html src/worker.ts --dist-dir dist --public-url ./ --no-content-hash --no-source-maps --no-cache",
     "check": "tsc --noEmit"
   },
   "devDependencies": {
