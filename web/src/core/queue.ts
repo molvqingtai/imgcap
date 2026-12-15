@@ -1,4 +1,4 @@
-import { computed, signal } from '@lit-labs/signals'
+import { signal } from '@lit-labs/signals'
 import { saveBlob, stamp } from './download'
 import { outputName, SUPPORTED_TYPES } from './engine'
 import { WorkerPool } from './pool'
@@ -24,8 +24,6 @@ export class Queue {
   readonly zipping = signal(false)
   readonly packing = signal<{ done: number; total: number } | null>(null)
 
-  readonly working = computed(() => this.items.get().filter((item) => item.state === 'working'))
-
   private seq = 0
   private pool = new WorkerPool()
   private previews = new Map<number, string>()
@@ -47,7 +45,7 @@ export class Queue {
   }
 
   canRetry(item: Item): boolean {
-    return SUPPORTED_TYPES.includes(item.type) && item.size > 0 && item.size <= MAX_BYTES
+    return item.issue === null
   }
 
   fileName(item: Item): string {
@@ -200,7 +198,9 @@ export class Queue {
   /* ------------------------------------------------------------------ */
 
   private pump(): void {
-    while (this.working.get().length < this.pool.concurrency) {
+    let slots =
+      this.pool.concurrency - this.items.get().filter((item) => item.state === 'working').length
+    while (slots-- > 0) {
       const next = this.items.get().find((item) => item.state === 'queued')
       if (!next) break
       void this.runItem(next)
@@ -227,7 +227,6 @@ export class Queue {
         outUrl: URL.createObjectURL(result.blob),
       })
     } catch (error) {
-      if (!this.find(item.id)) return
       this.patch(item.id, { state: 'error', error: (error as Error)?.message || '' })
     } finally {
       this.pump()

@@ -215,8 +215,8 @@ export class ImgcapApp extends AppElement {
   }
 
   private onPaste = (event: ClipboardEvent): void => {
-    const files = Array.from(event.clipboardData?.files || [])
-    if (!files.length) return
+    const files = event.clipboardData?.files
+    if (!files?.length) return
     event.preventDefault()
     this.queue.addFiles(files)
   }

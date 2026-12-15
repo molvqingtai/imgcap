@@ -1,5 +1,5 @@
 import { msg, str } from '@lit/localize'
-import type { ItemStatus } from './types'
+import type { Issue, ItemStatus } from './types'
 
 /* Every line the interface prints, written once in English. `lit-localize
    extract` collects these into xliff/, the translations live there, and
@@ -97,10 +97,16 @@ export const strings = {
 
   metaFrom: (w: number, h: number) => msg(str`from ${w}×${h}`, { id: 'metaFrom' }),
   kept: () => msg('skipped', { id: 'kept' }),
-  errUnsupported: () =>
-    msg('Unsupported format — use JPG, PNG, WebP or AVIF.', { id: 'errUnsupported' }),
-  errEmpty: () => msg('This file is empty.', { id: 'errEmpty' }),
-  errTooLarge: () => msg('Larger than 200 MB.', { id: 'errTooLarge' }),
+  issue: (issue: Issue) => {
+    switch (issue) {
+      case 'unsupported':
+        return msg('Unsupported format — use JPG, PNG, WebP or AVIF.', { id: 'errUnsupported' })
+      case 'empty':
+        return msg('This file is empty.', { id: 'errEmpty' })
+      case 'tooLarge':
+        return msg('Larger than 200 MB.', { id: 'errTooLarge' })
+    }
+  },
   errFailed: () => msg('Compression failed.', { id: 'errFailed' }),
 
   statOriginal: () => msg('Original', { id: 'statOriginal' }),

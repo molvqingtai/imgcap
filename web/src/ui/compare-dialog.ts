@@ -363,6 +363,8 @@ export class CompareDialog extends AppElement {
     const saved = item.size - out
     const delta = percentLabel(percentValue(saved, item.size))
     const resized = result.width !== result.originalWidth || result.height !== result.originalHeight
+    const inputType = prettyType(item.type)
+    const outputType = prettyType(result.type)
 
     return [
       { label: strings.statOriginal(), value: formatBytes(item.size) },
@@ -383,10 +385,7 @@ export class CompareDialog extends AppElement {
       },
       {
         label: strings.statFormat(),
-        value:
-          prettyType(item.type) === prettyType(result.type)
-            ? prettyType(result.type)
-            : `${prettyType(item.type)} → ${prettyType(result.type)}`,
+        value: inputType === outputType ? outputType : `${inputType} → ${outputType}`,
       },
       { label: strings.statTarget(), value: formatBytes(result.targetBytes) },
     ]

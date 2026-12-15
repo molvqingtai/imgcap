@@ -287,7 +287,7 @@ export class SettingsBar extends AppElement {
               { value: '', label: strings.presetNone() },
               ...PRESETS_KB.map((kb) => ({
                 value: String(kb),
-                label: `${PRESET_TEXT[kb] ?? kb} KB`,
+                label: PRESET_TEXT[kb] ?? `${kb} KB`,
               })),
             ]}
             .value=${preset}

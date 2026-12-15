@@ -255,13 +255,13 @@ export class ChoicePicker extends LitElement {
     else this.show()
   }
 
-  private show(focus = true): void {
+  private show(): void {
     if (openPicker && openPicker !== this) openPicker.close()
     if (!this.open) {
       this.open = true
       openPicker = this
     }
-    if (focus) void this.updateComplete.then(() => this.focusCurrent())
+    void this.updateComplete.then(() => this.focusCurrent())
   }
 
   private close(focusButton = false): void {

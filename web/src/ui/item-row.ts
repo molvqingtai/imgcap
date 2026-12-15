@@ -372,7 +372,6 @@ export class ItemRow extends AppElement {
     const item = this.item
     const queue = this.queue.value
     const status = this.state
-    const t = strings
     const result = item.state === 'done' ? item.result : null
 
     let delta = ''
@@ -426,7 +425,7 @@ export class ItemRow extends AppElement {
             )}
           </span>
         </span>
-        <span class="item__status" data-state=${status}>${t.status(status)}</span>
+        <span class="item__status" data-state=${status}>${strings.status(status)}</span>
         <span class="item__numbers">
           <span class="item__from">${formatBytes(item.size)}</span>
           <span class="item__arrow" aria-hidden="true" ?hidden=${item.state === 'error'}>→</span>
@@ -438,7 +437,7 @@ export class ItemRow extends AppElement {
         <button
           class="iconbtn iconbtn--sm"
           type="button"
-          aria-label=${t.rowDownload()}
+          aria-label=${strings.rowDownload()}
           ?hidden=${!item.result}
           ?disabled=${item.state === 'error'}
           @click=${this.download}
@@ -448,7 +447,7 @@ export class ItemRow extends AppElement {
         <button
           class="iconbtn iconbtn--sm"
           type="button"
-          aria-label=${t.rowRetry()}
+          aria-label=${strings.rowRetry()}
           ?hidden=${!(item.state === 'error' && canRetry)}
           @click=${this.retry}
         >
@@ -457,7 +456,7 @@ export class ItemRow extends AppElement {
         <button
           class="iconbtn iconbtn--sm"
           type="button"
-          aria-label=${t.rowRemove()}
+          aria-label=${strings.rowRemove()}
           @click=${this.removeItem}
         >
           ${icon('close')}
@@ -471,10 +470,7 @@ export class ItemRow extends AppElement {
     const item = this.item
 
     if (item.state === 'error') {
-      const issue = item.issue
-      if (issue === 'unsupported') return [{ text: strings.errUnsupported() }]
-      if (issue === 'empty') return [{ text: strings.errEmpty() }]
-      if (issue === 'tooLarge') return [{ text: strings.errTooLarge() }]
+      if (item.issue) return [{ text: strings.issue(item.issue) }]
       return [{ text: item.error || strings.errFailed() }]
     }
 
