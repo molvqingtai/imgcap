@@ -1,18 +1,14 @@
-import { LitElement, css, html, nothing } from 'lit'
+import { ContextConsumer } from '@lit/context'
+import { Task } from '@lit/task'
+import { css, html, nothing } from 'lit'
 import { formatBytes, percentLabel, percentValue, prettyType } from '../core/format'
-import type { I18n } from '../core/i18n'
-import type { Queue } from '../core/queue'
+import { strings } from '../core/strings'
+import { thumbnail, dropThumbnail } from '../core/thumbs'
 import type { Item } from '../core/types'
+import { queueContext } from './context'
+import { AppElement } from './element'
 import { icon } from './icons'
 import { controls, reset } from './styles'
-
-const STATUS_KEYS: Record<string, string> = {
-  queued: 'queued',
-  working: 'working',
-  done: 'done',
-  stale: 'outdated',
-  error: 'failed',
-}
 
 interface Part {
   text: string
@@ -20,11 +16,9 @@ interface Part {
 }
 
 /** One row: file, what happened to it, and the numbers either side. */
-export class ItemRow extends LitElement {
+export class ItemRow extends AppElement {
   static properties = {
     item: { attribute: false },
-    queue: { attribute: false },
-    i18n: { attribute: false },
     loaded: { state: true },
   }
 
@@ -346,43 +340,41 @@ export class ItemRow extends LitElement {
   ]
 
   item!: Item
-  queue!: Queue
-  i18n!: I18n
   loaded = false
 
-  private off?: () => void
-  private thumb?: string
+  private queue = new ContextConsumer(this, { context: queueContext, subscribe: true })
 
-  connectedCallback(): void {
-    super.connectedCallback()
-    this.bind()
+  /* The preview is decoded in the background; until it lands the row shows the
+     placeholder. A row only ever sees its own file. */
+  private thumb = new Task(this, {
+    args: () => [this.item?.file] as const,
+    task: ([file]) => (file ? thumbnail(file) : Promise.resolve('')),
+  })
+
+  willUpdate(changed: Map<string, unknown>): void {
+    const item = this.item
+    if (!item) return
+    if (changed.has('item')) this.setAttribute('data-id', String(item.id))
+  }
+
+  /* The host carries the status: the styles key their colours off it. */
+  updated(): void {
+    const item = this.item
+    if (!item) return
+    const status = this.queue.value?.status(item) ?? item.state
+    if (this.getAttribute('state') !== status) this.setAttribute('state', status)
   }
 
   disconnectedCallback(): void {
-    this.off?.()
-    this.off = undefined
     super.disconnectedCallback()
-  }
-
-  willUpdate(changed: Map<string, unknown>): void {
-    this.bind()
-    const item = this.item
-    if (!item) return
-
-    if (this.thumb !== item.thumbUrl) {
-      this.thumb = item.thumbUrl
-      this.loaded = false
-    }
-
-    const state = this.state
-    if (this.getAttribute('state') !== state) this.setAttribute('state', state)
-    if (changed.has('item')) this.setAttribute('data-id', String(item.id))
+    if (this.item) dropThumbnail(this.item.file)
   }
 
   render() {
     const item = this.item
-    const t = (key: string, vars?: Record<string, unknown>) => this.i18n.t(key, vars)
-    const state = this.state
+    const queue = this.queue.value
+    const status = queue ? queue.status(item) : item.state
+    const t = strings
     const result = item.state === 'done' ? item.result : null
 
     let delta = ''
@@ -390,7 +382,7 @@ export class ItemRow extends LitElement {
     if (result) {
       if (result.keptOriginal) {
         // Nothing was re-encoded: the file already fits, so both sides match.
-        delta = t('kept')
+        delta = strings.kept()
       } else {
         const percent = percentValue(item.size - result.blob.size, item.size)
         delta = percentLabel(percent)
@@ -399,7 +391,7 @@ export class ItemRow extends LitElement {
       }
     }
 
-    const canRetry = this.queue.canRetry(item)
+    const canRetry = queue ? queue.canRetry(item) : false
 
     return html`
       <button
@@ -409,19 +401,22 @@ export class ItemRow extends LitElement {
         @click=${this.openCompare}
       >
         <span class="item__thumb">
-          ${
-            item.thumbUrl
-              ? html`<img
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  src=${item.thumbUrl}
-                  class=${this.loaded ? 'is-loaded' : ''}
-                  @load=${() => (this.loaded = true)}
-                  @error=${this.onThumbError}
-                />`
-              : nothing
-          }
+          ${this.thumb.render({
+            complete: (url) =>
+              url
+                ? html`<img
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    src=${url}
+                    class=${this.loaded ? 'is-loaded' : ''}
+                    @load=${() => (this.loaded = true)}
+                    @error=${this.onThumbError}
+                  />`
+                : nothing,
+            pending: () => nothing,
+            error: () => nothing,
+          })}
         </span>
         <span class="item__body">
           <span class="item__name">${item.name}</span>
@@ -433,7 +428,7 @@ export class ItemRow extends LitElement {
             )}
           </span>
         </span>
-        <span class="item__status" data-state=${state}>${t(STATUS_KEYS[state])}</span>
+        <span class="item__status" data-state=${status}>${t.status(status)}</span>
         <span class="item__numbers">
           <span class="item__from">${formatBytes(item.size)}</span>
           <span class="item__arrow" aria-hidden="true" ?hidden=${item.state === 'error'}>→</span>
@@ -445,7 +440,7 @@ export class ItemRow extends LitElement {
         <button
           class="iconbtn iconbtn--sm"
           type="button"
-          aria-label=${t('rowDownload')}
+          aria-label=${t.rowDownload()}
           ?hidden=${!item.result}
           ?disabled=${item.state === 'error'}
           @click=${this.download}
@@ -455,7 +450,7 @@ export class ItemRow extends LitElement {
         <button
           class="iconbtn iconbtn--sm"
           type="button"
-          aria-label=${t('rowRetry')}
+          aria-label=${t.rowRetry()}
           ?hidden=${!(item.state === 'error' && canRetry)}
           @click=${this.retry}
         >
@@ -464,7 +459,7 @@ export class ItemRow extends LitElement {
         <button
           class="iconbtn iconbtn--sm"
           type="button"
-          aria-label=${t('rowRemove')}
+          aria-label=${t.rowRemove()}
           @click=${this.removeItem}
         >
           ${icon('close')}
@@ -474,16 +469,16 @@ export class ItemRow extends LitElement {
     `
   }
 
-  private get state(): string {
-    const item = this.item
-    return item.state === 'done' && item.stale ? 'stale' : item.state
-  }
-
   private describe(): Part[] {
     const item = this.item
-    const t = (key: string, vars?: Record<string, unknown>) => this.i18n.t(key, vars)
 
-    if (item.state === 'error') return [{ text: item.error }]
+    if (item.state === 'error') {
+      const issue = item.issue
+      if (issue === 'unsupported') return [{ text: strings.errUnsupported() }]
+      if (issue === 'empty') return [{ text: strings.errEmpty() }]
+      if (issue === 'tooLarge') return [{ text: strings.errTooLarge() }]
+      return [{ text: item.error || strings.errFailed() }]
+    }
 
     if (item.state === 'done' && item.result) {
       const result = item.result
@@ -498,7 +493,7 @@ export class ItemRow extends LitElement {
 
       if (resized) {
         parts.push({
-          text: t('metaFrom', { w: result.originalWidth, h: result.originalHeight }),
+          text: strings.metaFrom(result.originalWidth, result.originalHeight),
           className: 'meta-from',
         })
       }
@@ -507,11 +502,6 @@ export class ItemRow extends LitElement {
     }
 
     return [{ text: formatBytes(item.size) }, { text: prettyType(item.type) }]
-  }
-
-  private bind(): void {
-    if (this.off || !this.queue) return
-    this.off = this.queue.subscribe(() => this.requestUpdate())
   }
 
   private onThumbError = (event: Event): void => {
@@ -530,11 +520,11 @@ export class ItemRow extends LitElement {
     )
   }
 
-  private download = (): void => this.queue.download(this.item)
+  private download = (): void => this.queue.value?.download(this.item)
 
-  private retry = (): void => this.queue.retry(this.item)
+  private retry = (): void => this.queue.value?.retry(this.item)
 
-  private removeItem = (): void => this.queue.remove(this.item)
+  private removeItem = (): void => this.queue.value?.remove(this.item)
 }
 
 customElements.define('item-row', ItemRow)

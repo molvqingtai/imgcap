@@ -1,9 +1,12 @@
-import { LitElement, css, html } from 'lit'
-import type { I18n } from '../core/i18n'
-import { PRESETS_KB, type Settings } from '../core/settings'
+import { ContextConsumer } from '@lit/context'
+import { css, html } from 'lit'
+import { PRESETS_KB } from '../core/settings'
+import { strings } from '../core/strings'
 import type { Format, Unit } from '../core/types'
 import './choice-picker'
 import type { PickerOption } from './choice-picker'
+import { settingsContext } from './context'
+import { AppElement } from './element'
 import { icon } from './icons'
 import { controls, reset } from './styles'
 
@@ -23,10 +26,8 @@ const FORMATS: PickerOption[] = [
 ]
 
 /** Target size, presets and output format — one strip above the queue. */
-export class SettingsBar extends LitElement {
+export class SettingsBar extends AppElement {
   static properties = {
-    settings: { attribute: false },
-    i18n: { attribute: false },
     text: { state: true },
   }
 
@@ -223,44 +224,33 @@ export class SettingsBar extends LitElement {
     `,
   ]
 
-  settings!: Settings
-  i18n!: I18n
   text = ''
 
-  private offSettings?: () => void
-  private offI18n?: () => void
+  private settings = new ContextConsumer(this, { context: settingsContext, subscribe: true })
+
+  /* The field is the one thing that cannot read its value from a signal: while
+     it is focused the user is typing, so the text stays theirs. */
   private seeded = false
 
-  connectedCallback(): void {
-    super.connectedCallback()
-    this.bind()
-  }
-
-  disconnectedCallback(): void {
-    this.offSettings?.()
-    this.offI18n?.()
-    this.offSettings = undefined
-    this.offI18n = undefined
-    super.disconnectedCallback()
-  }
-
   willUpdate(): void {
-    this.bind()
-    if (!this.seeded && this.settings) {
+    const settings = this.settings.value
+    if (!this.seeded && settings) {
       this.seeded = true
-      this.text = this.settings.formatAmount()
+      this.text = settings.amountText.get()
     }
   }
 
   render() {
-    const t = (key: string, vars?: Record<string, unknown>) => this.i18n.t(key, vars)
-    const bytes = this.settings.bytes
-    const preset = this.settings.matchingPreset()
+    const settings = this.settings.value
+    if (!settings) return html``
+
+    const bytes = settings.bytes.get()
+    const preset = settings.preset.get()
 
     return html`
-      <section class="settings" aria-label=${t('settings')}>
+      <section class="settings" aria-label=${strings.settings()}>
         <div class="setting">
-          <label class="setting__label" for="target">${t('target')}</label>
+          <label class="setting__label" for="target">${strings.target()}</label>
           <div class="target">
             <input
               class="target__input"
@@ -270,22 +260,23 @@ export class SettingsBar extends LitElement {
               min="1"
               max="500000"
               step="any"
-              .value=${this.text}
+              .value=${this.inputFocused ? this.text : settings.amountText.get()}
               @input=${this.onInput}
+              @focus=${this.onFocus}
               @blur=${this.onBlur}
             />
             <choice-picker
               layout="unit"
               .options=${UNITS}
-              .value=${this.settings.unit}
-              aria-label=${t('unit')}
+              .value=${settings.unit.get()}
+              aria-label=${strings.unit()}
               @pick=${this.onPickUnit}
             ></choice-picker>
           </div>
         </div>
 
         <div class="setting setting--presets">
-          <span class="setting__label" id="presetsLabel">${t('presets')}</span>
+          <span class="setting__label" id="presetsLabel">${strings.presets()}</span>
           <div class="chips" role="group" aria-labelledby="presetsLabel">
             ${PRESETS_KB.map(
               (kb) => html`
@@ -293,7 +284,7 @@ export class SettingsBar extends LitElement {
                   class="chip"
                   type="button"
                   aria-pressed=${String(bytes === kb * 1024)}
-                  @click=${() => this.settings.applyPreset(kb)}
+                  @click=${() => settings.applyPreset(kb)}
                 >
                   ${PRESET_TEXT[kb] ?? String(kb)}
                 </button>
@@ -303,25 +294,25 @@ export class SettingsBar extends LitElement {
           <choice-picker
             layout="presets"
             .options=${[
-              { value: '', label: t('presetNone') },
+              { value: '', label: strings.presetNone() },
               ...PRESETS_KB.map((kb) => ({
                 value: String(kb),
                 label: `${PRESET_TEXT[kb] ?? kb} KB`,
               })),
             ]}
             .value=${preset}
-            aria-label=${t('presets')}
+            aria-label=${strings.presets()}
             @pick=${this.onPickPreset}
           ></choice-picker>
         </div>
 
         <div class="setting">
-          <label class="setting__label" id="formatLabel">${t('format')}</label>
+          <label class="setting__label" id="formatLabel">${strings.format()}</label>
           <choice-picker
             layout="box"
             .options=${FORMATS}
-            .value=${this.settings.format}
-            aria-label=${t('format')}
+            .value=${settings.format.get()}
+            aria-label=${strings.format()}
             @pick=${this.onPickFormat}
           ></choice-picker>
         </div>
@@ -329,9 +320,9 @@ export class SettingsBar extends LitElement {
         <button
           class="iconbtn iconbtn--reset"
           type="button"
-          aria-label=${t('reset')}
-          title=${t('reset')}
-          @click=${() => this.settings.reset()}
+          aria-label=${strings.reset()}
+          title=${strings.reset()}
+          @click=${() => settings.reset()}
         >
           ${icon('reset')}
         </button>
@@ -339,53 +330,46 @@ export class SettingsBar extends LitElement {
         <div class="settings__end">
           <button class="btn btn--ink" type="button" @click=${this.requestFiles}>
             ${icon('plus', 'icon')}
-            <span>${t('add')}</span>
+            <span>${strings.add()}</span>
           </button>
         </div>
       </section>
     `
   }
 
-  private get inputEl(): HTMLInputElement | null {
-    return this.renderRoot.querySelector<HTMLInputElement>('.target__input')
-  }
+  private inputFocused = false
 
-  private bind(): void {
-    if (!this.offSettings && this.settings)
-      this.offSettings = this.settings.subscribe(this.onSettingsChange)
-    if (!this.offI18n && this.i18n) this.offI18n = this.i18n.subscribe(() => this.requestUpdate())
-  }
-
-  private onSettingsChange = (): void => {
-    const input = this.inputEl
-    if (!input || (this.renderRoot as ShadowRoot).activeElement !== input)
-      this.text = this.settings.formatAmount()
-    this.requestUpdate()
+  private onFocus = (): void => {
+    this.inputFocused = true
   }
 
   private onInput = (event: Event): void => {
     const input = event.target as HTMLInputElement
     this.text = input.value
     const value = Number.parseFloat(input.value)
-    this.settings.setAmount(Number.isFinite(value) && value > 0 ? value : 0)
+    this.settings.value?.setAmount(Number.isFinite(value) && value > 0 ? value : 0)
   }
 
   private onBlur = (): void => {
-    this.settings.normalizeAmount()
-    this.text = this.settings.formatAmount()
+    this.inputFocused = false
+    const settings = this.settings.value
+    if (!settings) return
+    settings.normalizeAmount()
+    this.text = settings.amountText.get()
+    this.requestUpdate()
   }
 
   private onPickUnit = (event: CustomEvent<{ value: string }>): void => {
-    this.settings.setUnit(event.detail.value as Unit)
+    this.settings.value?.setUnit(event.detail.value as Unit)
   }
 
   private onPickFormat = (event: CustomEvent<{ value: string }>): void => {
-    this.settings.setFormat(event.detail.value as Format)
+    this.settings.value?.setFormat(event.detail.value as Format)
   }
 
   private onPickPreset = (event: CustomEvent<{ value: string }>): void => {
     if (!event.detail.value) return
-    this.settings.applyPreset(Number(event.detail.value))
+    this.settings.value?.applyPreset(Number(event.detail.value))
   }
 
   private requestFiles = (): void => {

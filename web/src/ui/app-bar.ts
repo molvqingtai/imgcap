@@ -1,22 +1,22 @@
-import { LitElement, css, html } from 'lit'
-import type { I18n } from '../core/i18n'
-import type { Lang } from '../core/types'
+import { css, html } from 'lit'
+import { changeLocale, getLocale } from '../core/locale'
+import { strings } from '../core/strings'
 import { brandMark } from './brand-mark'
 import './choice-picker'
 import type { PickerOption } from './choice-picker'
+import { AppElement } from './element'
 import { icon } from './icons'
 import { controls, reset } from './styles'
 
 const LANGUAGES: PickerOption[] = [
   { value: 'en', label: 'English', short: 'EN' },
-  { value: 'zh', label: '中文', short: 'ZH' },
+  { value: 'zh-CN', label: '中文', short: 'ZH' },
   { value: 'ja', label: '日本語', short: 'JA' },
 ]
 
 /** The top strip: the mark, the name, and the way out to the source. */
-export class AppBar extends LitElement {
+export class AppBar extends AppElement {
   static properties = {
-    i18n: { attribute: false },
     stuck: { type: Boolean, reflect: true },
   }
 
@@ -111,32 +111,20 @@ export class AppBar extends LitElement {
     `,
   ]
 
-  i18n!: I18n
   stuck = false
-
-  private off?: () => void
 
   connectedCallback(): void {
     super.connectedCallback()
     window.addEventListener('scroll', this.syncScroll, { passive: true })
     this.syncScroll()
-    this.bind()
   }
 
   disconnectedCallback(): void {
     window.removeEventListener('scroll', this.syncScroll)
-    this.off?.()
-    this.off = undefined
     super.disconnectedCallback()
   }
 
-  willUpdate(): void {
-    this.bind()
-  }
-
   render() {
-    const t = (key: string, vars?: Record<string, unknown>) => this.i18n.t(key, vars)
-
     return html`
       <header class="bar">
         <a class="brand" href="./" aria-label="ImgCap">
@@ -144,7 +132,7 @@ export class AppBar extends LitElement {
           <span class="brand__word">ImgCap</span>
         </a>
         <span class="bar__rule" aria-hidden="true"></span>
-        <span class="bar__note">${t('note')}</span>
+        <span class="bar__note">${strings.note()}</span>
 
         <div class="bar__end">
           <span class="bar__credit">by molvqingtai</span>
@@ -153,15 +141,15 @@ export class AppBar extends LitElement {
             href="https://github.com/molvqingtai/imgcap"
             target="_blank"
             rel="noreferrer"
-            aria-label=${t('github')}
+            aria-label=${strings.github()}
           >
             ${icon('github')}
           </a>
           <choice-picker
             layout="plain"
             .options=${LANGUAGES}
-            .value=${this.i18n.lang}
-            aria-label=${t('lang')}
+            .value=${getLocale()}
+            aria-label=${strings.lang()}
             @pick=${this.onPickLanguage}
           ></choice-picker>
         </div>
@@ -169,13 +157,8 @@ export class AppBar extends LitElement {
     `
   }
 
-  private bind(): void {
-    if (this.off || !this.i18n) return
-    this.off = this.i18n.subscribe(() => this.requestUpdate())
-  }
-
   private onPickLanguage = (event: CustomEvent<{ value: string }>): void => {
-    this.i18n.setLang(event.detail.value as Lang)
+    changeLocale(event.detail.value)
   }
 
   private syncScroll = (): void => {

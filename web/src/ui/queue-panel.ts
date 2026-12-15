@@ -1,9 +1,11 @@
-import { LitElement, css, html, nothing } from 'lit'
+import { ContextConsumer } from '@lit/context'
+import { css, html, nothing } from 'lit'
 import { repeat } from 'lit/directives/repeat.js'
-import type { I18n } from '../core/i18n'
-import type { Queue } from '../core/queue'
+import { strings } from '../core/strings'
+import { queueContext } from './context'
 import './drop-zone'
 import type { DropZone } from './drop-zone'
+import { AppElement } from './element'
 import './item-row'
 import './queue-status'
 import { reset } from './styles'
@@ -19,12 +21,7 @@ function nameRows(list: HTMLElement | null): void {
 }
 
 /** The panel that holds the drop target, the rows and the status bar. */
-export class QueuePanel extends LitElement {
-  static properties = {
-    queue: { attribute: false },
-    i18n: { attribute: false },
-  }
-
+export class QueuePanel extends AppElement {
   static styles = [
     reset,
     css`
@@ -71,54 +68,49 @@ export class QueuePanel extends LitElement {
     `,
   ]
 
-  queue!: Queue
-  i18n!: I18n
-
-  private off?: () => void
-  private offI18n?: () => void
+  private queue = new ContextConsumer(this, { context: queueContext, subscribe: true })
   private ids = new Set<number>()
   private transition: ViewTransition | null = null
 
-  connectedCallback(): void {
-    super.connectedCallback()
-    this.bind()
-  }
-
-  disconnectedCallback(): void {
-    this.off?.()
-    this.offI18n?.()
-    this.off = undefined
-    this.offI18n = undefined
-    super.disconnectedCallback()
-  }
-
-  willUpdate(): void {
-    this.bind()
-  }
-
   render() {
-    const items = this.queue.items
+    const items = this.queue.value?.items.get() ?? []
     const empty = items.length === 0
     if (this.hasAttribute('empty') !== empty) this.toggleAttribute('empty', empty)
 
     return html`
-      ${empty ? html`<drop-zone .i18n=${this.i18n}></drop-zone>` : nothing}
-      <ul class="list" role="list" aria-label=${this.i18n.t('queue')} ?hidden=${empty}>
+      ${empty ? html`<drop-zone></drop-zone>` : nothing}
+      <ul class="list" role="list" aria-label=${strings.queue()} ?hidden=${empty}>
         ${repeat(
           items,
           (item) => item.id,
-          (item) => html`
-            <item-row
-              role="listitem"
-              .item=${item}
-              .queue=${this.queue}
-              .i18n=${this.i18n}
-            ></item-row>
-          `,
+          (item) => html`<item-row role="listitem" .item=${item}></item-row>`,
         )}
       </ul>
-      <queue-status .queue=${this.queue} .i18n=${this.i18n}></queue-status>
+      <queue-status></queue-status>
     `
+  }
+
+  /* Rows come and go with a view transition so the eye can follow which one
+     left; the ids tell whether this render is such a change. */
+  updated(): void {
+    const items = this.queue.value?.items.get() ?? []
+    const ids = new Set(items.map((item) => item.id))
+    const changed = ids.size !== this.ids.size || [...ids].some((id) => !this.ids.has(id))
+    if (!changed) return
+    this.ids = ids
+    if (!document.startViewTransition) return
+
+    const transition = document.startViewTransition(async () => {
+      await this.commit()
+    })
+    transition.ready.catch(() => {})
+    transition.finished
+      .catch(() => {})
+      .then(() => {
+        if (this.transition !== transition) return
+        this.transition = null
+        nameRows(this.listEl)
+      })
   }
 
   focusPicker(): void {
@@ -127,37 +119,6 @@ export class QueuePanel extends LitElement {
 
   private get listEl(): HTMLElement | null {
     return this.renderRoot.querySelector<HTMLElement>('.list')
-  }
-
-  private bind(): void {
-    if (!this.off && this.queue) this.off = this.queue.subscribe(this.onQueueChange)
-    if (!this.offI18n && this.i18n) this.offI18n = this.i18n.subscribe(() => this.requestUpdate())
-  }
-
-  private onQueueChange = (): void => {
-    const ids = new Set(this.queue.items.map((item) => item.id))
-    const added = [...ids].some((id) => !this.ids.has(id))
-    const removed = [...this.ids].some((id) => !ids.has(id))
-
-    if ((added || removed) && document.startViewTransition) {
-      this.transition = document.startViewTransition(async () => {
-        await this.commit()
-        this.ids = ids
-      })
-      const transition = this.transition
-      /* A newer transition cancels this one; nothing to do but stay quiet. */
-      transition.ready.catch(() => {})
-      transition.finished
-        .catch(() => {})
-        .then(() => {
-          if (this.transition !== transition) return
-          this.transition = null
-          nameRows(this.listEl)
-        })
-    } else {
-      this.ids = ids
-      this.requestUpdate()
-    }
   }
 
   private async commit(): Promise<void> {

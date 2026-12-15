@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+<file target-language="zh-CN" source-language="en" original="lit-localize-inputs" datatype="plaintext">
+<body>
+<trans-unit id="title">
+  <source>ImgCap — image compressor</source>
+  <target>ImgCap — 图片压缩</target>
+</trans-unit>
+<trans-unit id="skip">
+  <source>Skip to the file picker</source>
+  <target>跳到文件选择</target>
+</trans-unit>
+<trans-unit id="note">
+  <source>Image compressor</source>
+  <target>图片压缩</target>
+</trans-unit>
+<trans-unit id="github">
+  <source>Source on GitHub</source>
+  <target>GitHub 源码</target>
+</trans-unit>
+<trans-unit id="lang">
+  <source>Language</source>
+  <target>语言</target>
+</trans-unit>
+<trans-unit id="settings">
+  <source>Compression settings</source>
+  <target>压缩设置</target>
+</trans-unit>
+<trans-unit id="target">
+  <source>Target size</source>
+  <target>目标体积</target>
+</trans-unit>
+<trans-unit id="unit">
+  <source>Unit</source>
+  <target>单位</target>
+</trans-unit>
+<trans-unit id="presets">
+  <source>Presets</source>
+  <target>预设</target>
+</trans-unit>
+<trans-unit id="presetNone">
+  <source>None</source>
+  <target>无</target>
+</trans-unit>
+<trans-unit id="format">
+  <source>Format</source>
+  <target>格式</target>
+</trans-unit>
+<trans-unit id="reset">
+  <source>Reset settings</source>
+  <target>重置设置</target>
+</trans-unit>
+<trans-unit id="add">
+  <source>Add images</source>
+  <target>添加图片</target>
+</trans-unit>
+<trans-unit id="queue">
+  <source>Queue</source>
+  <target>队列</target>
+</trans-unit>
+<trans-unit id="dropAria">
+  <source>Add images. Drop files, browse, or paste from the clipboard.</source>
+  <target>添加图片。可以拖入文件、选择文件，或从剪贴板粘贴。</target>
+</trans-unit>
+<trans-unit id="dropTitle">
+  <source>Drop images here</source>
+  <target>把图片拖到这里</target>
+</trans-unit>
+<trans-unit id="dropBrowse">
+  <source>Browse files</source>
+  <target>选择文件</target>
+</trans-unit>
+<trans-unit id="dropPaste">
+  <source>paste with</source>
+  <target>粘贴</target>
+</trans-unit>
+<trans-unit id="upTo">
+  <source>up to 80 files</source>
+  <target>· 最多 80 个文件</target>
+</trans-unit>
+<trans-unit id="foot">
+  <source>Everything runs locally in your browser — images are never uploaded.</source>
+  <target>一切都在浏览器本地完成 — 图片不会上传。</target>
+</trans-unit>
+<trans-unit id="dragDrop">
+  <source>Drop to compress</source>
+  <target>松开即可压缩</target>
+</trans-unit>
+<trans-unit id="cmpSub">
+  <source>Drag the divider to compare</source>
+  <target>拖动分割线对比</target>
+</trans-unit>
+<trans-unit id="close">
+  <source>Close</source>
+  <target>关闭</target>
+</trans-unit>
+<trans-unit id="original">
+  <source>Original</source>
+  <target>原图</target>
+</trans-unit>
+<trans-unit id="compressed">
+  <source>Compressed</source>
+  <target>压缩后</target>
+</trans-unit>
+<trans-unit id="reveal">
+  <source>Reveal compressed image</source>
+  <target>拖动查看压缩后图片</target>
+</trans-unit>
+<trans-unit id="download">
+  <source>Download</source>
+  <target>下载</target>
+</trans-unit>
+<trans-unit id="clear">
+  <source>Clear the queue</source>
+  <target>清空队列</target>
+</trans-unit>
+<trans-unit id="rowDownload">
+  <source>Download</source>
+  <target>下载</target>
+</trans-unit>
+<trans-unit id="rowRetry">
+  <source>Try again</source>
+  <target>重试</target>
+</trans-unit>
+<trans-unit id="rowRemove">
+  <source>Remove</source>
+  <target>移除</target>
+</trans-unit>
+<trans-unit id="queued">
+  <source>Queued</source>
+  <target>排队中</target>
+</trans-unit>
+<trans-unit id="working">
+  <source>Working</source>
+  <target>处理中</target>
+</trans-unit>
+<trans-unit id="done">
+  <source>Done</source>
+  <target>完成</target>
+</trans-unit>
+<trans-unit id="outdated">
+  <source>Outdated</source>
+  <target>待更新</target>
+</trans-unit>
+<trans-unit id="failed">
+  <source>Failed</source>
+  <target>失败</target>
+</trans-unit>
+<trans-unit id="empty">
+  <source>No images yet</source>
+  <target>还没有图片</target>
+</trans-unit>
+<trans-unit id="countImagesOne">
+  <source><x id="0" equiv-text="${n}"/> image</source>
+  <target><x id="0" equiv-text="${n}"/> 张图片</target>
+</trans-unit>
+<trans-unit id="countImages">
+  <source><x id="0" equiv-text="${n}"/> images</source>
+  <target><x id="0" equiv-text="${n}"/> 张图片</target>
+</trans-unit>
+<trans-unit id="countWord">
+  <source> compressed</source>
+  <target> 已压缩</target>
+</trans-unit>
+<trans-unit id="countWordDone">
+  <source> · <x id="0" equiv-text="${done}"/> compressed</source>
+  <target> · <x id="0" equiv-text="${done}"/> 已压缩</target>
+</trans-unit>
+<trans-unit id="running">
+  <source> · <x id="0" equiv-text="${n}"/> running</source>
+  <target> · <x id="0" equiv-text="${n}"/> 个处理中</target>
+</trans-unit>
+<trans-unit id="failedCount">
+  <source> · <x id="0" equiv-text="${n}"/> failed</source>
+  <target> · <x id="0" equiv-text="${n}"/> 个失败</target>
+</trans-unit>
+<trans-unit id="withinTarget">
+  <source>· within target</source>
+  <target>· 已在目标内</target>
+</trans-unit>
+<trans-unit id="couldNotRead">
+  <source><x id="0" equiv-text="${n}"/> could not be read</source>
+  <target><x id="0" equiv-text="${n}"/> 个无法读取</target>
+</trans-unit>
+<trans-unit id="waiting">
+  <source>Waiting for the first pass</source>
+  <target>等待首次压缩</target>
+</trans-unit>
+<trans-unit id="reapplyTo">
+  <source>Re-apply to <x id="0" equiv-text="${n}"/></source>
+  <target>重新应用到 <x id="0" equiv-text="${n}"/></target>
+</trans-unit>
+<trans-unit id="downloadAll">
+  <source>Download all</source>
+  <target>全部下载</target>
+</trans-unit>
+<trans-unit id="packing">
+  <source>Packing <x id="0" equiv-text="${done}"/>/<x id="1" equiv-text="${total}"/></source>
+  <target>打包 <x id="0" equiv-text="${done}"/>/<x id="1" equiv-text="${total}"/></target>
+</trans-unit>
+<trans-unit id="tooMany">
+  <source>Only 80 images can be queued at once. Add the rest after clearing.</source>
+  <target>一次最多排队 80 张图片，清空后再添加其余的。</target>
+</trans-unit>
+<trans-unit id="duplicatesOne">
+  <source><x id="0" equiv-text="${n}"/> duplicate skipped.</source>
+  <target>已跳过 <x id="0" equiv-text="${n}"/> 个重复文件。</target>
+</trans-unit>
+<trans-unit id="duplicates">
+  <source><x id="0" equiv-text="${n}"/> duplicates skipped.</source>
+  <target>已跳过 <x id="0" equiv-text="${n}"/> 个重复文件。</target>
+</trans-unit>
+<trans-unit id="rejectedOne">
+  <source><x id="0" equiv-text="${n}"/> file could not be queued.</source>
+  <target><x id="0" equiv-text="${n}"/> 个文件无法加入队列。</target>
+</trans-unit>
+<trans-unit id="rejected">
+  <source><x id="0" equiv-text="${n}"/> files could not be queued.</source>
+  <target><x id="0" equiv-text="${n}"/> 个文件无法加入队列。</target>
+</trans-unit>
+<trans-unit id="reapplyFirst">
+  <source>Re-apply the current settings before downloading.</source>
+  <target>下载前请先按当前设置重新应用。</target>
+</trans-unit>
+<trans-unit id="packedOne">
+  <source>Packed <x id="0" equiv-text="${n}"/> image into one ZIP<x id="1" equiv-text="${suffix}"/>.</source>
+  <target>已把 <x id="0" equiv-text="${n}"/> 张图片打包为一个 ZIP<x id="1" equiv-text="${suffix}"/>。</target>
+</trans-unit>
+<trans-unit id="packed">
+  <source>Packed <x id="0" equiv-text="${n}"/> images into one ZIP<x id="1" equiv-text="${suffix}"/>.</source>
+  <target>已把 <x id="0" equiv-text="${n}"/> 张图片打包为一个 ZIP<x id="1" equiv-text="${suffix}"/>。</target>
+</trans-unit>
+<trans-unit id="packedSuffix">
+  <source> (<x id="0" equiv-text="${n}"/> awaiting re-apply)</source>
+  <target>（<x id="0" equiv-text="${n}"/> 个待重新应用）</target>
+</trans-unit>
+<trans-unit id="zipFailed">
+  <source>Could not build the ZIP: <x id="0" equiv-text="${reason}"/></source>
+  <target>无法生成 ZIP：<x id="0" equiv-text="${reason}"/></target>
+</trans-unit>
+<trans-unit id="metaFrom">
+  <source>from <x id="0" equiv-text="${w}"/>×<x id="1" equiv-text="${h}"/></source>
+  <target>原 <x id="0" equiv-text="${w}"/>×<x id="1" equiv-text="${h}"/></target>
+</trans-unit>
+<trans-unit id="kept">
+  <source>skipped</source>
+  <target>跳过</target>
+</trans-unit>
+<trans-unit id="errUnsupported">
+  <source>Unsupported format — use JPG, PNG, WebP or AVIF.</source>
+  <target>不支持的格式 — 请使用 JPG、PNG、WebP 或 AVIF。</target>
+</trans-unit>
+<trans-unit id="errEmpty">
+  <source>This file is empty.</source>
+  <target>这个文件是空的。</target>
+</trans-unit>
+<trans-unit id="errTooLarge">
+  <source>Larger than 200 MB.</source>
+  <target>超过 200 MB。</target>
+</trans-unit>
+<trans-unit id="errFailed">
+  <source>Compression failed.</source>
+  <target>压缩失败。</target>
+</trans-unit>
+<trans-unit id="statOriginal">
+  <source>Original</source>
+  <target>原图</target>
+</trans-unit>
+<trans-unit id="statOutput">
+  <source>Output</source>
+  <target>输出</target>
+</trans-unit>
+<trans-unit id="statSaved">
+  <source>Saved</source>
+  <target>节省</target>
+</trans-unit>
+<trans-unit id="statDimensions">
+  <source>Dimensions</source>
+  <target>尺寸</target>
+</trans-unit>
+<trans-unit id="statResolution">
+  <source>Resolution</source>
+  <target>分辨率</target>
+</trans-unit>
+<trans-unit id="statFormat">
+  <source>Format</source>
+  <target>格式</target>
+</trans-unit>
+<trans-unit id="statTarget">
+  <source>Target</source>
+  <target>目标</target>
+</trans-unit>
+<trans-unit id="savedDown">
+  <source>−<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></source>
+  <target>−<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></target>
+</trans-unit>
+<trans-unit id="savedUp">
+  <source>+<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></source>
+  <target>+<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></target>
+</trans-unit>
+<trans-unit id="savedNone">
+  <source>none</source>
+  <target>无</target>
+</trans-unit>
+</body>
+</file>
+</xliff>

@@ -1,14 +1,15 @@
-import { outputName, SUPPORTED_TYPES } from './engine'
+import { computed, signal } from '@lit-labs/signals'
 import { saveBlob, stamp } from './download'
-import type { I18n } from './i18n'
+import { outputName, SUPPORTED_TYPES } from './engine'
 import { WorkerPool } from './pool'
 import type { Settings } from './settings'
-import type { Item, Result } from './types'
+import { strings } from './strings'
+import { dropThumbnail } from './thumbs'
+import type { Issue, Item, ItemStatus } from './types'
 import { buildZip, sanitizeName, uniqueName } from './zip'
 
 const MAX_FILES = 80
 const MAX_BYTES = 200 * 1024 * 1024
-const THUMB_WIDTH = 96
 
 export type ToastTone = 'info' | 'warn' | 'error'
 
@@ -16,238 +17,142 @@ export interface QueueHooks {
   toast(message: string, tone?: ToastTone): void
 }
 
-/** The queue: what was dropped, what is running, what came out. */
+/** The queue: what was dropped, what is running, what came out. The list is a
+    signal of immutable items; every change swaps in a new item and a new list. */
 export class Queue {
-  items: Item[] = []
-  running = 0
-  zipping = false
-  packing: { done: number; total: number } | null = null
+  readonly items = signal<readonly Item[]>([])
+  readonly zipping = signal(false)
+  readonly packing = signal<{ done: number; total: number } | null>(null)
+
+  readonly working = computed(() => this.items.get().filter((item) => item.state === 'working'))
 
   private seq = 0
   private pool = new WorkerPool()
-  private listeners = new Set<() => void>()
+  private previews = new Map<number, string>()
 
   constructor(
     private settings: Settings,
-    private i18n: I18n,
     private hooks: QueueHooks,
   ) {}
 
-  subscribe(listener: () => void): () => void {
-    this.listeners.add(listener)
-    return () => this.listeners.delete(listener)
+  /* ------------------------------------------------------------------ */
+  /* reading                                                            */
+  /* ------------------------------------------------------------------ */
+
+  /** The state a row shows, stale when the settings moved past its result. */
+  status(item: Item): ItemStatus {
+    return item.state === 'done' && item.resultSignature !== this.settings.signature.get()
+      ? 'stale'
+      : item.state
   }
 
-  /* ---------------------------------------------------------------- */
-  /* adding                                                            */
-  /* ---------------------------------------------------------------- */
+  canRetry(item: Item): boolean {
+    return SUPPORTED_TYPES.includes(item.type) && item.size > 0 && item.size <= MAX_BYTES
+  }
+
+  fileName(item: Item): string {
+    if (!item.result) return item.name
+    return item.result.keptOriginal ? item.name : outputName(item.name, item.result.type)
+  }
+
+  /** Preview url for the compare dialog; the original file, decoded once. */
+  previewUrl(item: Item): string {
+    let url = this.previews.get(item.id)
+    if (!url) {
+      url = URL.createObjectURL(item.file)
+      this.previews.set(item.id, url)
+    }
+    return url
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* changing                                                           */
+  /* ------------------------------------------------------------------ */
 
   addFiles(fileList: ArrayLike<File> | File[] | null | undefined): void {
     const files = Array.from(fileList || [])
     if (!files.length) return
 
+    const items = [...this.items.get()]
     let duplicates = 0
     let overflow = 0
     let rejected = 0
-    const appended: Item[] = []
+    let appended = 0
 
     for (const file of files) {
-      if (this.items.length >= MAX_FILES) {
+      if (items.length >= MAX_FILES) {
         overflow++
         continue
       }
 
       const key = `${file.name}:${file.size}:${file.type}`
-      if (this.items.some((item) => item.key === key)) {
+      if (items.some((item) => item.key === key)) {
         duplicates++
         continue
       }
 
-      const item: Item = {
+      const issue: Issue | null = !SUPPORTED_TYPES.includes(file.type)
+        ? 'unsupported'
+        : file.size === 0
+          ? 'empty'
+          : file.size > MAX_BYTES
+            ? 'tooLarge'
+            : null
+      if (issue) rejected++
+
+      items.push({
         id: ++this.seq,
         key,
         file,
         name: file.name || `image-${this.seq}`,
         size: file.size,
         type: file.type,
-        state: 'queued',
+        state: issue ? 'error' : 'queued',
         result: null,
         resultSignature: '',
+        issue,
         error: '',
-        stale: false,
-        thumbUrl: '',
         outUrl: '',
-        previewUrl: '',
-        removed: false,
-      }
-
-      if (!SUPPORTED_TYPES.includes(item.type)) {
-        item.state = 'error'
-        item.error = this.i18n.t('errUnsupported')
-        rejected++
-      } else if (file.size === 0) {
-        item.state = 'error'
-        item.error = this.i18n.t('errEmpty')
-        rejected++
-      } else if (file.size > MAX_BYTES) {
-        item.state = 'error'
-        item.error = this.i18n.t('errTooLarge')
-        rejected++
-      }
-
-      this.items.push(item)
-      appended.push(item)
+      })
+      appended++
     }
 
-    if (overflow) this.hooks.toast(this.i18n.t('tooMany'), 'warn')
-    if (duplicates) this.hooks.toast(this.i18n.t('duplicates', { n: duplicates }), 'info')
-    if (rejected) this.hooks.toast(this.i18n.t('rejected', { n: rejected }), 'warn')
-    if (!appended.length) return
+    if (overflow) this.hooks.toast(strings.tooMany(), 'warn')
+    if (duplicates) this.hooks.toast(strings.duplicates(duplicates), 'info')
+    if (rejected) this.hooks.toast(strings.rejected(rejected), 'warn')
+    if (!appended) return
 
-    this.emit()
-    for (const item of appended) void this.makeThumb(item)
+    this.items.set(items)
     this.pump()
   }
 
-  /* ------------------------------------------------------------------ */
-  /* items                                                              */
-  /* ------------------------------------------------------------------ */
-
-  canRetry(item: Item): boolean {
-    return SUPPORTED_TYPES.includes(item.type) && item.size > 0 && item.size <= MAX_BYTES
-  }
-
   remove(item: Item): void {
-    item.removed = true
     this.release(item)
-    const index = this.items.indexOf(item)
-    if (index >= 0) this.items.splice(index, 1)
-    this.emit()
+    this.items.set(this.items.get().filter((other) => other.id !== item.id))
   }
 
   retry(item: Item): void {
-    item.state = 'queued'
-    item.error = ''
-    this.emit()
+    this.patch(item.id, { state: 'queued', error: '' })
     this.pump()
   }
 
   clear(): void {
-    for (const item of this.items) {
-      item.removed = true
-      this.release(item)
-    }
-    this.items = []
-    this.emit()
+    for (const item of this.items.get()) this.release(item)
+    this.items.set([])
   }
 
+  /** Runs everything again that the current settings have overtaken. */
   retryStale(): void {
-    for (const item of this.items) {
-      if (item.stale || (item.state === 'error' && this.canRetry(item))) {
-        item.state = 'queued'
-        item.error = ''
-        item.stale = false
-      }
-    }
-    this.emit()
+    this.items.set(
+      this.items
+        .get()
+        .map((item) =>
+          this.status(item) === 'stale' || (item.state === 'error' && this.canRetry(item))
+            ? { ...item, state: 'queued', error: '', issue: null }
+            : item,
+        ),
+    )
     this.pump()
-  }
-
-  /** A result no longer matches the settings on screen. */
-  markStale(): void {
-    const current = this.settings.signature
-    let changed = false
-    for (const item of this.items) {
-      if (item.state !== 'done') continue
-      const stale = item.resultSignature !== current
-      if (item.stale !== stale) {
-        item.stale = stale
-        changed = true
-      }
-    }
-    if (changed) this.emit()
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* compression                                                        */
-  /* ------------------------------------------------------------------ */
-
-  private pump(): void {
-    while (this.running < this.pool.concurrency) {
-      const next = this.items.find((item) => item.state === 'queued')
-      if (!next) break
-      void this.runItem(next)
-    }
-  }
-
-  private async runItem(item: Item): Promise<void> {
-    this.running++
-    item.state = 'working'
-    item.error = ''
-    this.emit()
-
-    const options = this.settings.options
-    const signature = this.settings.signature
-
-    try {
-      const result: Result = await this.pool.compress(item.file, options)
-      if (item.removed) return
-      if (item.outUrl) URL.revokeObjectURL(item.outUrl)
-      item.result = result
-      item.resultSignature = signature
-      item.outUrl = URL.createObjectURL(result.blob)
-      item.state = 'done'
-      item.stale = false
-    } catch (error) {
-      if (item.removed) return
-      item.state = 'error'
-      item.error = (error as Error)?.message || this.i18n.t('errFailed')
-    } finally {
-      this.running--
-      if (!item.removed) {
-        this.emit()
-        this.pump()
-      }
-    }
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* thumbnails                                                         */
-  /* ------------------------------------------------------------------ */
-
-  /* Decoding a 12 megapixel photo to paint a 34px square is the single most
-     expensive thing a long queue does, and it happens again every time a row
-     scrolls into view. Render one small bitmap instead and keep the original
-     file for the compare dialog. */
-  private async makeThumb(item: Item): Promise<void> {
-    if (!SUPPORTED_TYPES.includes(item.type)) return
-
-    try {
-      const bitmap = await createImageBitmap(item.file, {
-        resizeWidth: THUMB_WIDTH,
-        resizeQuality: 'low',
-      })
-      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height)
-      canvas.getContext('2d')?.drawImage(bitmap, 0, 0)
-      bitmap.close()
-
-      const blob = await canvas.convertToBlob({ type: 'image/webp', quality: 0.8 })
-      if (item.removed) return
-      item.thumbUrl = URL.createObjectURL(blob)
-      this.emit()
-    } catch {
-      /* Keep the placeholder: pointing the <img> at a huge original is what
-         paints a broken-image icon while the browser chews on the decode. */
-    }
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* downloads                                                          */
-  /* ------------------------------------------------------------------ */
-
-  fileName(item: Item): string {
-    if (!item.result) return item.name
-    return item.result.keptOriginal ? item.name : outputName(item.name, item.result.type)
   }
 
   download(item: Item): void {
@@ -256,17 +161,16 @@ export class Queue {
   }
 
   async downloadAll(): Promise<void> {
-    const signatureNow = this.settings.signature
-    const all = this.items.filter((item) => item.result)
+    const signatureNow = this.settings.signature.get()
+    const all = this.items.get().filter((item) => item.result)
     const ready = all.filter((item) => item.resultSignature === signatureNow)
     const skipped = all.length - ready.length
-    if (!ready.length || this.zipping) {
-      if (all.length) this.hooks.toast(this.i18n.t('reapplyFirst'), 'warn')
+    if (!ready.length || this.zipping.get()) {
+      if (all.length) this.hooks.toast(strings.reapplyFirst(), 'warn')
       return
     }
 
-    this.zipping = true
-    this.emit()
+    this.zipping.set(true)
 
     try {
       const used = new Set<string>()
@@ -275,46 +179,78 @@ export class Queue {
         blob: item.result!.blob,
       }))
 
-      const zip = await buildZip(entries, (done, total) => {
-        this.packing = { done, total }
-        this.emit()
-      })
+      const zip = await buildZip(entries, (done, total) => this.packing.set({ done, total }))
 
       saveBlob(zip, `imgcap-${stamp()}.zip`)
-      const suffix = skipped ? this.i18n.t('packedSuffix', { n: skipped }) : ''
-      this.hooks.toast(this.i18n.t('packed', { n: entries.length, suffix }))
+      this.hooks.toast(strings.packed(entries.length, skipped ? strings.packedSuffix(skipped) : ''))
     } catch (error) {
-      this.hooks.toast(
-        this.i18n.t('zipFailed', { msg: (error as Error)?.message || 'unknown' }),
-        'error',
-      )
+      this.hooks.toast(strings.zipFailed((error as Error)?.message || 'unknown'), 'error')
     } finally {
-      this.zipping = false
-      this.packing = null
-      this.emit()
+      this.zipping.set(false)
+      this.packing.set(null)
     }
-  }
-
-  /** Preview url for the compare dialog; the original file, decoded once. */
-  previewUrl(item: Item): string {
-    if (!item.previewUrl) item.previewUrl = URL.createObjectURL(item.file)
-    return item.previewUrl
   }
 
   terminate(): void {
     this.pool.terminate()
   }
 
-  private release(item: Item): void {
-    if (item.thumbUrl) URL.revokeObjectURL(item.thumbUrl)
-    if (item.previewUrl) URL.revokeObjectURL(item.previewUrl)
-    if (item.outUrl) URL.revokeObjectURL(item.outUrl)
-    item.thumbUrl = ''
-    item.previewUrl = ''
-    item.outUrl = ''
+  /* ------------------------------------------------------------------ */
+  /* compression                                                        */
+  /* ------------------------------------------------------------------ */
+
+  private pump(): void {
+    while (this.working.get().length < this.pool.concurrency) {
+      const next = this.items.get().find((item) => item.state === 'queued')
+      if (!next) break
+      void this.runItem(next)
+    }
   }
 
-  private emit(): void {
-    for (const listener of this.listeners) listener()
+  /* Runs synchronously up to the first await, so the item is already marked
+     working when pump() looks for the next one. */
+  private async runItem(item: Item): Promise<void> {
+    this.patch(item.id, { state: 'working', error: '' })
+
+    const options = this.settings.options.get()
+    const signature = this.settings.signature.get()
+
+    try {
+      const result = await this.pool.compress(item.file, options)
+      const current = this.find(item.id)
+      if (!current) return
+      if (current.outUrl) URL.revokeObjectURL(current.outUrl)
+      this.patch(item.id, {
+        state: 'done',
+        result,
+        resultSignature: signature,
+        outUrl: URL.createObjectURL(result.blob),
+      })
+    } catch (error) {
+      if (!this.find(item.id)) return
+      this.patch(item.id, { state: 'error', error: (error as Error)?.message || '' })
+    } finally {
+      this.pump()
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* plumbing                                                           */
+  /* ------------------------------------------------------------------ */
+
+  private find(id: number): Item | undefined {
+    return this.items.get().find((item) => item.id === id)
+  }
+
+  private patch(id: number, change: Partial<Item>): void {
+    this.items.set(this.items.get().map((item) => (item.id === id ? { ...item, ...change } : item)))
+  }
+
+  private release(item: Item): void {
+    if (item.outUrl) URL.revokeObjectURL(item.outUrl)
+    const preview = this.previews.get(item.id)
+    if (preview) URL.revokeObjectURL(preview)
+    this.previews.delete(item.id)
+    dropThumbnail(item.file)
   }
 }

@@ -1,7 +1,9 @@
-import { LitElement, css, html } from 'lit'
+import { ContextConsumer } from '@lit/context'
+import { css, html } from 'lit'
 import { formatBytes, percentLabel, percentValue } from '../core/format'
-import type { I18n } from '../core/i18n'
-import type { Queue } from '../core/queue'
+import { strings } from '../core/strings'
+import { queueContext } from './context'
+import { AppElement } from './element'
 import { icon } from './icons'
 import { controls, reset } from './styles'
 
@@ -11,12 +13,7 @@ interface TotalsPart {
 }
 
 /** The bar at the foot of the queue: how much, how far, and the two buttons. */
-export class QueueStatus extends LitElement {
-  static properties = {
-    queue: { attribute: false },
-    i18n: { attribute: false },
-  }
-
+export class QueueStatus extends AppElement {
   static styles = [
     reset,
     controls,
@@ -141,49 +138,27 @@ export class QueueStatus extends LitElement {
     `,
   ]
 
-  queue!: Queue
-  i18n!: I18n
-
-  private off?: () => void
-  private offI18n?: () => void
-
-  connectedCallback(): void {
-    super.connectedCallback()
-    this.bind()
-  }
-
-  disconnectedCallback(): void {
-    this.off?.()
-    this.offI18n?.()
-    this.off = undefined
-    this.offI18n = undefined
-    super.disconnectedCallback()
-  }
-
-  willUpdate(): void {
-    this.bind()
-  }
+  private queue = new ContextConsumer(this, { context: queueContext, subscribe: true })
 
   render() {
-    const t = (key: string, vars?: Record<string, unknown>) => this.i18n.t(key, vars)
-    const queue = this.queue
-    const items = queue.items
+    const queue = this.queue.value
+    if (!queue) return html`<div class="status"></div>`
+
+    const items = queue.items.get()
     const done = items.filter((item) => item.state === 'done')
-    const stale = done.filter((item) => item.stale)
+    const stale = done.filter((item) => queue.status(item) === 'stale')
     const working = items.filter((item) => item.state === 'working').length
     const failed = items.filter((item) => item.state === 'error').length
 
     // "compressed" is the word that gives way first when the bar is narrow;
     // the running and failed counts stay.
     const complete = done.length === items.length
-    const counts = `${working ? t('running', { n: working }) : ''}${failed ? t('failedCount', { n: failed }) : ''}`
-    const countText = t('countBase', {
-      n: items.length,
-      done: done.length,
-      total: items.length,
-      complete,
-    })
-    const wordText = t('countWord', { done: done.length, complete })
+    const counts = `${working ? strings.running(working) : ''}${failed ? strings.failedCount(failed) : ''}`
+    const countText = complete
+      ? strings.countImages(items.length)
+      : `${done.length}/${items.length}`
+    const wordText = complete ? strings.countWordDone(done.length) : strings.countWord()
+    const packing = queue.packing.get()
 
     return html`
       <div class="status">
@@ -191,7 +166,7 @@ export class QueueStatus extends LitElement {
           <span class="status__count">
             ${
               items.length === 0
-                ? t('empty')
+                ? strings.empty()
                 : html`<span>${countText}</span><span class="count__word">${wordText}</span
                     ><span>${counts}</span>`
             }
@@ -203,27 +178,29 @@ export class QueueStatus extends LitElement {
             class="btn btn--lime"
             type="button"
             ?hidden=${stale.length === 0}
-            @click=${() => this.queue.retryStale()}
+            @click=${() => queue.retryStale()}
           >
             ${icon('refresh', 'icon')}
-            <span>${t('reapplyTo', { n: stale.length })}</span>
+            <span>${strings.reapplyTo(stale.length)}</span>
           </button>
           <button
             class="btn btn--ink"
             type="button"
-            ?disabled=${!done.length || queue.zipping}
-            @click=${() => this.queue.downloadAll()}
+            ?disabled=${!done.length || queue.zipping.get()}
+            @click=${() => queue.downloadAll()}
           >
             ${icon('download', 'icon')}
-            <span>${queue.packing ? t('packing', queue.packing) : t('downloadAll')}</span>
+            <span
+              >${packing ? strings.packing(packing.done, packing.total) : strings.downloadAll()}</span
+            >
           </button>
           <button
             class="btn btn--soft btn--icon"
             type="button"
-            ?disabled=${!items.length || queue.zipping}
-            aria-label=${t('clear')}
-            title=${t('clear')}
-            @click=${() => this.queue.clear()}
+            ?disabled=${!items.length || queue.zipping.get()}
+            aria-label=${strings.clear()}
+            title=${strings.clear()}
+            @click=${() => queue.clear()}
           >
             ${icon('broom', 'icon')}
           </button>
@@ -232,8 +209,11 @@ export class QueueStatus extends LitElement {
     `
   }
 
-  private totals(done: Queue['items'], failed: number, total: number) {
-    const t = (key: string, vars?: Record<string, unknown>) => this.i18n.t(key, vars)
+  private totals(
+    done: readonly { size: number; result: { blob: Blob } | null }[],
+    failed: number,
+    total: number,
+  ) {
     const parts: TotalsPart[] = []
 
     const totalIn = done.reduce((sum, item) => sum + item.size, 0)
@@ -250,19 +230,14 @@ export class QueueStatus extends LitElement {
       parts.push({ text: `· ${percentLabel(percent)}`, className: diff > 0 ? 'saved' : 'larger' })
     } else if (done.length) {
       parts.push({ text: formatBytes(totalIn) })
-      parts.push({ text: t('withinTarget'), className: 'saved' })
+      parts.push({ text: strings.withinTarget(), className: 'saved' })
     } else if (failed === total && total > 0) {
-      parts.push({ text: t('couldNotRead', { n: failed }), className: 'failed' })
+      parts.push({ text: strings.couldNotRead(failed), className: 'failed' })
     } else if (total > 0) {
-      parts.push({ text: t('waiting') })
+      parts.push({ text: strings.waiting() })
     }
 
     return parts.map((part) => html`<span class=${part.className ?? ''}>${part.text}</span>`)
-  }
-
-  private bind(): void {
-    if (!this.off && this.queue) this.off = this.queue.subscribe(() => this.requestUpdate())
-    if (!this.offI18n && this.i18n) this.offI18n = this.i18n.subscribe(() => this.requestUpdate())
   }
 }
 

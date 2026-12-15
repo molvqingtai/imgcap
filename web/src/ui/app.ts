@@ -1,11 +1,14 @@
-import { LitElement, css, html } from 'lit'
-import { I18n } from '../core/i18n'
+import { ContextProvider } from '@lit/context'
+import { css, html } from 'lit'
 import { Queue } from '../core/queue'
 import { Settings } from '../core/settings'
+import { strings } from '../core/strings'
 import './app-bar'
 import './compare-dialog'
 import type { CompareDialog } from './compare-dialog'
+import { queueContext, settingsContext } from './context'
 import './drag-veil'
+import { AppElement } from './element'
 import './queue-panel'
 import type { QueuePanel } from './queue-panel'
 import './settings-bar'
@@ -13,8 +16,8 @@ import { controls, reset, visuallyHidden } from './styles'
 import './toast-region'
 import type { ToastRegion } from './toast-region'
 
-/** The page: owns the store, wires the pieces, and listens for files. */
-export class ImgcapApp extends LitElement {
+/** The page: owns the stores, wires the pieces, and listens for files. */
+export class ImgcapApp extends AppElement {
   static properties = {
     dragging: { state: true },
   }
@@ -93,26 +96,29 @@ export class ImgcapApp extends LitElement {
 
   dragging = false
 
-  private i18n = new I18n()
   private settings = new Settings()
-  private queue!: Queue
+
+  /* Provided here and consumed wherever they are needed; the elements in
+     between never see them. */
+  private provideSettings = new ContextProvider(this, {
+    context: settingsContext,
+    initialValue: this.settings,
+  })
+
+  private queue = new Queue(this.settings, {
+    toast: (message, tone) =>
+      this.renderRoot.querySelector<ToastRegion>('toast-region')?.push(message, tone),
+  })
+
+  private provideQueue = new ContextProvider(this, {
+    context: queueContext,
+    initialValue: this.queue,
+  })
 
   private depth = 0
-  private offI18n?: () => void
-  private offSettings?: () => void
-
-  constructor() {
-    super()
-    const toasts = () => this.renderRoot.querySelector<ToastRegion>('toast-region')
-    this.queue = new Queue(this.settings, this.i18n, {
-      toast: (message, tone) => toasts()?.push(message, tone),
-    })
-  }
 
   connectedCallback(): void {
     super.connectedCallback()
-    this.offI18n = this.i18n.subscribe(() => this.requestUpdate())
-    this.offSettings = this.settings.subscribe(() => this.queue.markStale())
 
     window.addEventListener('dragenter', this.onDragEnter)
     window.addEventListener('dragover', this.onDragOver)
@@ -123,8 +129,6 @@ export class ImgcapApp extends LitElement {
   }
 
   disconnectedCallback(): void {
-    this.offI18n?.()
-    this.offSettings?.()
     window.removeEventListener('dragenter', this.onDragEnter)
     window.removeEventListener('dragover', this.onDragOver)
     window.removeEventListener('dragleave', this.onDragLeave)
@@ -135,26 +139,25 @@ export class ImgcapApp extends LitElement {
   }
 
   render() {
+    /* Both providers are referenced so the fields are live; the values are
+       already in place before any child connects. */
+    void this.provideSettings
+    void this.provideQueue
+
     return html`
-      <button class="skip" type="button" @click=${this.skipToPicker}>${this.i18n.t('skip')}</button>
-      <app-bar .i18n=${this.i18n}></app-bar>
-      <settings-bar
-        .settings=${this.settings}
-        .i18n=${this.i18n}
-        @add-request=${this.openFiles}
-      ></settings-bar>
+      <button class="skip" type="button" @click=${this.skipToPicker}>${strings.skip()}</button>
+      <app-bar></app-bar>
+      <settings-bar @add-request=${this.openFiles}></settings-bar>
       <main class="app">
         <queue-panel
-          .queue=${this.queue}
-          .i18n=${this.i18n}
           @add-request=${this.openFiles}
           @compare-request=${this.onCompare}
         ></queue-panel>
       </main>
-      <footer class="foot">${this.i18n.t('foot')}</footer>
-      <compare-dialog .queue=${this.queue} .i18n=${this.i18n}></compare-dialog>
+      <footer class="foot">${strings.foot()}</footer>
+      <compare-dialog></compare-dialog>
       <toast-region></toast-region>
-      <drag-veil ?active=${this.dragging} .i18n=${this.i18n}></drag-veil>
+      <drag-veil ?active=${this.dragging}></drag-veil>
       <input
         class="visually-hidden"
         type="file"

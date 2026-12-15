@@ -1,13 +1,13 @@
-import { LitElement, css, html } from 'lit'
-import type { I18n } from '../core/i18n'
+import { css, html } from 'lit'
+import { strings } from '../core/strings'
+import { AppElement } from './element'
 import { icon } from './icons'
 import { reset } from './styles'
 
 /** Shown while files are held over the window. */
-export class DragVeil extends LitElement {
+export class DragVeil extends AppElement {
   static properties = {
     active: { type: Boolean, reflect: true },
-    i18n: { attribute: false },
   }
 
   static styles = [
@@ -58,38 +58,15 @@ export class DragVeil extends LitElement {
   ]
 
   active = false
-  i18n!: I18n
-
-  private off?: () => void
-
-  connectedCallback(): void {
-    super.connectedCallback()
-    this.bind()
-  }
-
-  disconnectedCallback(): void {
-    this.off?.()
-    this.off = undefined
-    super.disconnectedCallback()
-  }
-
-  willUpdate(): void {
-    this.bind()
-  }
 
   render() {
     return html`
       <div class="dragveil__box">
         ${icon('image')}
-        <p>${this.i18n?.t('dragDrop') ?? ''}</p>
+        <p>${strings.dragDrop()}</p>
         <span>JPG · PNG · WebP · AVIF</span>
       </div>
     `
-  }
-
-  private bind(): void {
-    if (this.off || !this.i18n) return
-    this.off = this.i18n.subscribe(() => this.requestUpdate())
   }
 }
 

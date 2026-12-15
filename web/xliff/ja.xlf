@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+<file target-language="ja" source-language="en" original="lit-localize-inputs" datatype="plaintext">
+<body>
+<trans-unit id="title">
+  <source>ImgCap — image compressor</source>
+  <target>ImgCap — 画像圧縮</target>
+</trans-unit>
+<trans-unit id="skip">
+  <source>Skip to the file picker</source>
+  <target>ファイル選択へスキップ</target>
+</trans-unit>
+<trans-unit id="note">
+  <source>Image compressor</source>
+  <target>画像圧縮</target>
+</trans-unit>
+<trans-unit id="github">
+  <source>Source on GitHub</source>
+  <target>GitHub のソース</target>
+</trans-unit>
+<trans-unit id="lang">
+  <source>Language</source>
+  <target>言語</target>
+</trans-unit>
+<trans-unit id="settings">
+  <source>Compression settings</source>
+  <target>圧縮設定</target>
+</trans-unit>
+<trans-unit id="target">
+  <source>Target size</source>
+  <target>目標サイズ</target>
+</trans-unit>
+<trans-unit id="unit">
+  <source>Unit</source>
+  <target>単位</target>
+</trans-unit>
+<trans-unit id="presets">
+  <source>Presets</source>
+  <target>プリセット</target>
+</trans-unit>
+<trans-unit id="presetNone">
+  <source>None</source>
+  <target>なし</target>
+</trans-unit>
+<trans-unit id="format">
+  <source>Format</source>
+  <target>形式</target>
+</trans-unit>
+<trans-unit id="reset">
+  <source>Reset settings</source>
+  <target>設定をリセット</target>
+</trans-unit>
+<trans-unit id="add">
+  <source>Add images</source>
+  <target>画像を追加</target>
+</trans-unit>
+<trans-unit id="queue">
+  <source>Queue</source>
+  <target>キュー</target>
+</trans-unit>
+<trans-unit id="dropAria">
+  <source>Add images. Drop files, browse, or paste from the clipboard.</source>
+  <target>画像を追加します。ドロップ、ファイル選択、貼り付けが使えます。</target>
+</trans-unit>
+<trans-unit id="dropTitle">
+  <source>Drop images here</source>
+  <target>ここに画像をドロップ</target>
+</trans-unit>
+<trans-unit id="dropBrowse">
+  <source>Browse files</source>
+  <target>ファイルを選ぶ</target>
+</trans-unit>
+<trans-unit id="dropPaste">
+  <source>paste with</source>
+  <target>貼り付け</target>
+</trans-unit>
+<trans-unit id="upTo">
+  <source>up to 80 files</source>
+  <target>· 最大 80 ファイル</target>
+</trans-unit>
+<trans-unit id="foot">
+  <source>Everything runs locally in your browser — images are never uploaded.</source>
+  <target>すべてブラウザ内で完結します — 画像はアップロードされません。</target>
+</trans-unit>
+<trans-unit id="dragDrop">
+  <source>Drop to compress</source>
+  <target>ドロップで圧縮</target>
+</trans-unit>
+<trans-unit id="cmpSub">
+  <source>Drag the divider to compare</source>
+  <target>スライダーをドラッグして比較</target>
+</trans-unit>
+<trans-unit id="close">
+  <source>Close</source>
+  <target>閉じる</target>
+</trans-unit>
+<trans-unit id="original">
+  <source>Original</source>
+  <target>元画像</target>
+</trans-unit>
+<trans-unit id="compressed">
+  <source>Compressed</source>
+  <target>圧縮後</target>
+</trans-unit>
+<trans-unit id="reveal">
+  <source>Reveal compressed image</source>
+  <target>圧縮後の画像を表示</target>
+</trans-unit>
+<trans-unit id="download">
+  <source>Download</source>
+  <target>ダウンロード</target>
+</trans-unit>
+<trans-unit id="clear">
+  <source>Clear the queue</source>
+  <target>キューを空にする</target>
+</trans-unit>
+<trans-unit id="rowDownload">
+  <source>Download</source>
+  <target>ダウンロード</target>
+</trans-unit>
+<trans-unit id="rowRetry">
+  <source>Try again</source>
+  <target>再試行</target>
+</trans-unit>
+<trans-unit id="rowRemove">
+  <source>Remove</source>
+  <target>削除</target>
+</trans-unit>
+<trans-unit id="queued">
+  <source>Queued</source>
+  <target>待機中</target>
+</trans-unit>
+<trans-unit id="working">
+  <source>Working</source>
+  <target>処理中</target>
+</trans-unit>
+<trans-unit id="done">
+  <source>Done</source>
+  <target>完了</target>
+</trans-unit>
+<trans-unit id="outdated">
+  <source>Outdated</source>
+  <target>要更新</target>
+</trans-unit>
+<trans-unit id="failed">
+  <source>Failed</source>
+  <target>失敗</target>
+</trans-unit>
+<trans-unit id="empty">
+  <source>No images yet</source>
+  <target>まだ画像がありません</target>
+</trans-unit>
+<trans-unit id="countImagesOne">
+  <source><x id="0" equiv-text="${n}"/> image</source>
+  <target><x id="0" equiv-text="${n}"/> 枚</target>
+</trans-unit>
+<trans-unit id="countImages">
+  <source><x id="0" equiv-text="${n}"/> images</source>
+  <target><x id="0" equiv-text="${n}"/> 枚</target>
+</trans-unit>
+<trans-unit id="countWord">
+  <source> compressed</source>
+  <target> 圧縮済み</target>
+</trans-unit>
+<trans-unit id="countWordDone">
+  <source> · <x id="0" equiv-text="${done}"/> compressed</source>
+  <target> · <x id="0" equiv-text="${done}"/> 圧縮済み</target>
+</trans-unit>
+<trans-unit id="running">
+  <source> · <x id="0" equiv-text="${n}"/> running</source>
+  <target> · <x id="0" equiv-text="${n}"/> 件処理中</target>
+</trans-unit>
+<trans-unit id="failedCount">
+  <source> · <x id="0" equiv-text="${n}"/> failed</source>
+  <target> · <x id="0" equiv-text="${n}"/> 件失敗</target>
+</trans-unit>
+<trans-unit id="withinTarget">
+  <source>· within target</source>
+  <target>· 目標内</target>
+</trans-unit>
+<trans-unit id="couldNotRead">
+  <source><x id="0" equiv-text="${n}"/> could not be read</source>
+  <target><x id="0" equiv-text="${n}"/> 件を読み込めません</target>
+</trans-unit>
+<trans-unit id="waiting">
+  <source>Waiting for the first pass</source>
+  <target>最初の圧縮を待機中</target>
+</trans-unit>
+<trans-unit id="reapplyTo">
+  <source>Re-apply to <x id="0" equiv-text="${n}"/></source>
+  <target><x id="0" equiv-text="${n}"/> 件に再適用</target>
+</trans-unit>
+<trans-unit id="downloadAll">
+  <source>Download all</source>
+  <target>すべてダウンロード</target>
+</trans-unit>
+<trans-unit id="packing">
+  <source>Packing <x id="0" equiv-text="${done}"/>/<x id="1" equiv-text="${total}"/></source>
+  <target>まとめ中 <x id="0" equiv-text="${done}"/>/<x id="1" equiv-text="${total}"/></target>
+</trans-unit>
+<trans-unit id="tooMany">
+  <source>Only 80 images can be queued at once. Add the rest after clearing.</source>
+  <target>一度に並べられるのは 80 枚までです。空にしてから追加してください。</target>
+</trans-unit>
+<trans-unit id="duplicatesOne">
+  <source><x id="0" equiv-text="${n}"/> duplicate skipped.</source>
+  <target><x id="0" equiv-text="${n}"/> 件の重複をスキップしました。</target>
+</trans-unit>
+<trans-unit id="duplicates">
+  <source><x id="0" equiv-text="${n}"/> duplicates skipped.</source>
+  <target><x id="0" equiv-text="${n}"/> 件の重複をスキップしました。</target>
+</trans-unit>
+<trans-unit id="rejectedOne">
+  <source><x id="0" equiv-text="${n}"/> file could not be queued.</source>
+  <target><x id="0" equiv-text="${n}"/> 件をキューに追加できませんでした。</target>
+</trans-unit>
+<trans-unit id="rejected">
+  <source><x id="0" equiv-text="${n}"/> files could not be queued.</source>
+  <target><x id="0" equiv-text="${n}"/> 件をキューに追加できませんでした。</target>
+</trans-unit>
+<trans-unit id="reapplyFirst">
+  <source>Re-apply the current settings before downloading.</source>
+  <target>ダウンロード前に現在の設定を再適用してください。</target>
+</trans-unit>
+<trans-unit id="packedOne">
+  <source>Packed <x id="0" equiv-text="${n}"/> image into one ZIP<x id="1" equiv-text="${suffix}"/>.</source>
+  <target><x id="0" equiv-text="${n}"/> 枚を 1 つの ZIP にまとめました<x id="1" equiv-text="${suffix}"/>。</target>
+</trans-unit>
+<trans-unit id="packed">
+  <source>Packed <x id="0" equiv-text="${n}"/> images into one ZIP<x id="1" equiv-text="${suffix}"/>.</source>
+  <target><x id="0" equiv-text="${n}"/> 枚を 1 つの ZIP にまとめました<x id="1" equiv-text="${suffix}"/>。</target>
+</trans-unit>
+<trans-unit id="packedSuffix">
+  <source> (<x id="0" equiv-text="${n}"/> awaiting re-apply)</source>
+  <target>（<x id="0" equiv-text="${n}"/> 件が再適用待ち）</target>
+</trans-unit>
+<trans-unit id="zipFailed">
+  <source>Could not build the ZIP: <x id="0" equiv-text="${reason}"/></source>
+  <target>ZIP を作成できませんでした：<x id="0" equiv-text="${reason}"/></target>
+</trans-unit>
+<trans-unit id="metaFrom">
+  <source>from <x id="0" equiv-text="${w}"/>×<x id="1" equiv-text="${h}"/></source>
+  <target>元 <x id="0" equiv-text="${w}"/>×<x id="1" equiv-text="${h}"/></target>
+</trans-unit>
+<trans-unit id="kept">
+  <source>skipped</source>
+  <target>スキップ</target>
+</trans-unit>
+<trans-unit id="errUnsupported">
+  <source>Unsupported format — use JPG, PNG, WebP or AVIF.</source>
+  <target>未対応の形式です — JPG・PNG・WebP・AVIF をご利用ください。</target>
+</trans-unit>
+<trans-unit id="errEmpty">
+  <source>This file is empty.</source>
+  <target>このファイルは空です。</target>
+</trans-unit>
+<trans-unit id="errTooLarge">
+  <source>Larger than 200 MB.</source>
+  <target>200 MB を超えています。</target>
+</trans-unit>
+<trans-unit id="errFailed">
+  <source>Compression failed.</source>
+  <target>圧縮に失敗しました。</target>
+</trans-unit>
+<trans-unit id="statOriginal">
+  <source>Original</source>
+  <target>元画像</target>
+</trans-unit>
+<trans-unit id="statOutput">
+  <source>Output</source>
+  <target>出力</target>
+</trans-unit>
+<trans-unit id="statSaved">
+  <source>Saved</source>
+  <target>削減</target>
+</trans-unit>
+<trans-unit id="statDimensions">
+  <source>Dimensions</source>
+  <target>寸法</target>
+</trans-unit>
+<trans-unit id="statResolution">
+  <source>Resolution</source>
+  <target>解像度</target>
+</trans-unit>
+<trans-unit id="statFormat">
+  <source>Format</source>
+  <target>形式</target>
+</trans-unit>
+<trans-unit id="statTarget">
+  <source>Target</source>
+  <target>目標</target>
+</trans-unit>
+<trans-unit id="savedDown">
+  <source>−<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></source>
+  <target>−<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></target>
+</trans-unit>
+<trans-unit id="savedUp">
+  <source>+<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></source>
+  <target>+<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></target>
+</trans-unit>
+<trans-unit id="savedNone">
+  <source>none</source>
+  <target>なし</target>
+</trans-unit>
+</body>
+</file>
+</xliff>

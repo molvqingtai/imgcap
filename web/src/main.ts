@@ -1,3 +1,4 @@
+import { startLocale } from './core/locale'
 import { injectStructuredData } from './structured-data'
 import './ui/app'
 
@@ -10,3 +11,5 @@ if (!isExtension) {
   injectStructuredData()
   navigator.serviceWorker.register('./sw.js').catch(() => {})
 }
+
+void startLocale()

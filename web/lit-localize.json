@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/lit/lit/main/packages/localize-tools/config.schema.json",
+  "sourceLocale": "en",
+  "targetLocales": [
+    "zh-CN",
+    "ja"
+  ],
+  "inputFiles": [
+    "src/core/strings.ts"
+  ],
+  "output": {
+    "mode": "runtime",
+    "outputDir": "src/generated/locales",
+    "localeCodesModule": "src/generated/locale-codes.ts",
+    "language": "ts"
+  },
+  "interchange": {
+    "format": "xliff",
+    "xliffDir": "xliff"
+  }
+}

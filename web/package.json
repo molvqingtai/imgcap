@@ -6,14 +6,21 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "localize:extract": "lit-localize extract",
+    "localize:build": "lit-localize build && oxfmt src/generated"
   },
   "dependencies": {
+    "@lit-labs/signals": "^0.3.0",
+    "@lit/context": "^1.1.6",
+    "@lit/localize": "^0.12.2",
+    "@lit/task": "^1.0.3",
     "comctx": "^2.0.2",
     "imgcap": "workspace:*",
     "lit": "^3.3.3"
   },
   "devDependencies": {
+    "@lit/localize-tools": "^0.8.2",
     "typescript": "^7.0.2",
     "vite": "8.4.3"
   }

@@ -1,8 +1,10 @@
-import { LitElement, css, html, nothing } from 'lit'
+import { ContextConsumer } from '@lit/context'
+import { css, html, nothing } from 'lit'
 import { formatBytes, percentLabel, percentValue, prettyType } from '../core/format'
-import type { I18n } from '../core/i18n'
-import type { Queue } from '../core/queue'
+import { strings } from '../core/strings'
 import type { Item } from '../core/types'
+import { queueContext } from './context'
+import { AppElement } from './element'
 import { icon } from './icons'
 import { controls, reset } from './styles'
 
@@ -13,12 +15,10 @@ interface Stat {
 }
 
 /** Before and after, dragged across the same picture. */
-export class CompareDialog extends LitElement {
+export class CompareDialog extends AppElement {
   static properties = {
     item: { state: true },
     pos: { state: true },
-    queue: { attribute: false },
-    i18n: { attribute: false },
   }
 
   static styles = [
@@ -275,33 +275,13 @@ export class CompareDialog extends LitElement {
 
   item: Item | null = null
   pos = 50
-  queue!: Queue
-  i18n!: I18n
 
-  private off?: () => void
-  private offI18n?: () => void
-
-  connectedCallback(): void {
-    super.connectedCallback()
-    this.bind()
-  }
-
-  disconnectedCallback(): void {
-    this.off?.()
-    this.offI18n?.()
-    this.off = undefined
-    this.offI18n = undefined
-    super.disconnectedCallback()
-  }
-
-  willUpdate(): void {
-    this.bind()
-  }
+  private queue = new ContextConsumer(this, { context: queueContext, subscribe: true })
 
   render() {
     if (!this.item) return nothing
-    const t = (key: string, vars?: Record<string, unknown>) => this.i18n.t(key, vars)
     const item = this.item
+    const queue = this.queue.value
 
     return html`
       <dialog
@@ -313,18 +293,18 @@ export class CompareDialog extends LitElement {
         <div class="modal__head">
           <div class="modal__title">
             <h2 id="cmpName">${item.name}</h2>
-            <p class="modal__sub">${t('cmpSub')}</p>
+            <p class="modal__sub">${strings.cmpSub()}</p>
           </div>
-          <button class="iconbtn" type="button" aria-label=${t('close')} @click=${this.close}>
+          <button class="iconbtn" type="button" aria-label=${strings.close()} @click=${this.close}>
             ${icon('close')}
           </button>
         </div>
 
         <div class="cmp" style="--pos:${this.pos}%">
-          <img class="cmp__img" src=${this.queue.previewUrl(item)} alt=${t('original')} />
-          <img class="cmp__img cmp__img--out" src=${item.outUrl} alt=${t('compressed')} />
-          <span class="cmp__tag cmp__tag--a">${t('original')}</span>
-          <span class="cmp__tag cmp__tag--b">${t('compressed')}</span>
+          <img class="cmp__img" src=${queue?.previewUrl(item) ?? ''} alt=${strings.original()} />
+          <img class="cmp__img cmp__img--out" src=${item.outUrl} alt=${strings.compressed()} />
+          <span class="cmp__tag cmp__tag--a">${strings.original()}</span>
+          <span class="cmp__tag cmp__tag--b">${strings.compressed()}</span>
           <div class="cmp__line" aria-hidden="true"><span class="cmp__handle"></span></div>
           <input
             class="cmp__range"
@@ -332,7 +312,7 @@ export class CompareDialog extends LitElement {
             min="0"
             max="100"
             .value=${String(this.pos)}
-            aria-label=${t('reveal')}
+            aria-label=${strings.reveal()}
             @input=${this.onSlide}
           />
         </div>
@@ -351,7 +331,7 @@ export class CompareDialog extends LitElement {
         <div class="modal__foot">
           <button class="btn btn--ink" type="button" @click=${this.download}>
             ${icon('download', 'icon')}
-            <span>${t('download')}</span>
+            <span>${strings.download()}</span>
           </button>
         </div>
       </dialog>
@@ -377,7 +357,6 @@ export class CompareDialog extends LitElement {
   private stats(): Stat[] {
     const item = this.item
     if (!item?.result) return []
-    const t = (key: string, vars?: Record<string, unknown>) => this.i18n.t(key, vars)
     const result = item.result
 
     const out = result.blob.size
@@ -386,36 +365,31 @@ export class CompareDialog extends LitElement {
     const resized = result.width !== result.originalWidth || result.height !== result.originalHeight
 
     return [
-      { label: t('statOriginal'), value: formatBytes(item.size) },
-      { label: t('statOutput'), value: formatBytes(out) },
+      { label: strings.statOriginal(), value: formatBytes(item.size) },
+      { label: strings.statOutput(), value: formatBytes(out) },
       {
-        label: t('statSaved'),
+        label: strings.statSaved(),
         value:
           saved > 0
-            ? t('savedDown', { size: formatBytes(saved), delta })
+            ? strings.savedDown(formatBytes(saved), delta)
             : saved < 0
-              ? t('savedUp', { size: formatBytes(-saved), delta })
-              : t('savedNone'),
+              ? strings.savedUp(formatBytes(-saved), delta)
+              : strings.savedNone(),
         tone: saved > 0 ? 'good' : saved < 0 ? 'warn' : '',
       },
       {
-        label: resized ? t('statDimensions') : t('statResolution'),
+        label: resized ? strings.statDimensions() : strings.statResolution(),
         value: `${result.width}×${result.height}`,
       },
       {
-        label: t('statFormat'),
+        label: strings.statFormat(),
         value:
           prettyType(item.type) === prettyType(result.type)
             ? prettyType(result.type)
             : `${prettyType(item.type)} → ${prettyType(result.type)}`,
       },
-      { label: t('statTarget'), value: formatBytes(result.targetBytes) },
+      { label: strings.statTarget(), value: formatBytes(result.targetBytes) },
     ]
-  }
-
-  private bind(): void {
-    if (!this.off && this.queue) this.off = this.queue.subscribe(() => this.requestUpdate())
-    if (!this.offI18n && this.i18n) this.offI18n = this.i18n.subscribe(() => this.requestUpdate())
   }
 
   private onSlide = (event: Event): void => {
@@ -431,7 +405,7 @@ export class CompareDialog extends LitElement {
   }
 
   private download = (): void => {
-    if (this.item) this.queue.download(this.item)
+    if (this.item) this.queue.value?.download(this.item)
   }
 }
 

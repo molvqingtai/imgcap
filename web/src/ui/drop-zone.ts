@@ -1,14 +1,11 @@
-import { LitElement, css, html } from 'lit'
-import type { I18n } from '../core/i18n'
+import { css, html } from 'lit'
+import { strings } from '../core/strings'
+import { AppElement } from './element'
 import { icon } from './icons'
 import { controls, reset } from './styles'
 
 /** The empty state is the drop target: the whole panel takes files. */
-export class DropZone extends LitElement {
-  static properties = {
-    i18n: { attribute: false },
-  }
-
+export class DropZone extends AppElement {
   static styles = [
     reset,
     controls,
@@ -113,57 +110,31 @@ export class DropZone extends LitElement {
     `,
   ]
 
-  i18n!: I18n
-
-  private off?: () => void
-
-  connectedCallback(): void {
-    super.connectedCallback()
-    this.bind()
-  }
-
-  disconnectedCallback(): void {
-    this.off?.()
-    this.off = undefined
-    super.disconnectedCallback()
-  }
-
-  willUpdate(): void {
-    this.bind()
-  }
-
   render() {
-    const t = (key: string, vars?: Record<string, unknown>) => this.i18n.t(key, vars)
-
     return html`
       <div
         class="drop__inner"
         id="drop"
         role="button"
         tabindex="0"
-        aria-label=${t('dropAria')}
+        aria-label=${strings.dropAria()}
         @click=${this.requestFiles}
         @keydown=${this.onKey}
       >
         <span class="drop__icon" aria-hidden="true">${icon('image')}</span>
-        <p class="drop__title">${t('dropTitle')}</p>
+        <p class="drop__title">${strings.dropTitle()}</p>
         <p class="drop__sub">
-          <span class="linkbtn">${t('dropBrowse')}</span
-          ><span class="sep" aria-hidden="true">/</span><span>${t('dropPaste')}</span>
+          <span class="linkbtn">${strings.dropBrowse()}</span
+          ><span class="sep" aria-hidden="true">/</span><span>${strings.dropPaste()}</span>
           <kbd>${icon('command')}</kbd><kbd>V</kbd>
         </p>
-        <p class="drop__formats">JPG · PNG · WebP · AVIF <span>${t('upTo')}</span></p>
+        <p class="drop__formats">JPG · PNG · WebP · AVIF <span>${strings.upTo()}</span></p>
       </div>
     `
   }
 
   focusPicker(): void {
     this.renderRoot.querySelector<HTMLElement>('.drop__inner')?.focus()
-  }
-
-  private bind(): void {
-    if (this.off || !this.i18n) return
-    this.off = this.i18n.subscribe(() => this.requestUpdate())
   }
 
   private requestFiles = (): void => {
