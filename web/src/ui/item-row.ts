@@ -1,3 +1,5 @@
+import '@m3e/web/icon-button'
+import '@m3e/web/progress-indicator'
 import { ContextConsumer } from '@lit/context'
 import { Task } from '@lit/task'
 import { css, html, nothing } from 'lit'
@@ -11,7 +13,7 @@ import { AppElement } from './element'
 import { emit } from './events'
 import { icon } from './icons'
 import { deltaOf, errorText, isResized, typeLabel } from './item-view'
-import { controls, reset } from './styles'
+import { reset } from './styles'
 
 interface Part {
   text: string
@@ -30,19 +32,18 @@ export class ItemRow extends AppElement {
 
   static styles = [
     reset,
-    controls,
     css`
       :host {
         content-visibility: auto;
-        contain-intrinsic-size: auto 58px;
+        contain-intrinsic-size: auto 72px;
         position: relative;
         display: flex;
         align-items: center;
-        gap: 6px;
-        height: 58px;
-        padding: 0 10px 0 12px;
-        border-bottom: 1px solid var(--line);
-        transition: background 0.12s ease;
+        gap: 4px;
+        height: 72px;
+        padding: 0 8px 0 16px;
+        border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 45%, transparent);
+        transition: background 0.16s var(--ease-standard);
       }
 
       :host(:last-child) {
@@ -50,14 +51,14 @@ export class ItemRow extends AppElement {
       }
 
       :host(:hover) {
-        background: var(--surface-2);
+        background: var(--surface-container-low);
       }
 
       .item__hit {
         display: grid;
-        grid-template-columns: 40px minmax(0, 1fr) 76px 224px;
+        grid-template-columns: 48px minmax(0, 1fr) auto auto;
         align-items: center;
-        gap: 12px;
+        gap: 14px;
         flex: 1;
         height: 100%;
         min-width: 0;
@@ -72,17 +73,21 @@ export class ItemRow extends AppElement {
         cursor: default;
       }
 
+      .item__hit:focus-visible {
+        outline-offset: -3px;
+        border-radius: var(--shape-md);
+      }
+
       .item__thumb {
         display: block;
-        width: 40px;
-        height: 40px;
-        border: 1px solid var(--line);
-        border-radius: var(--r-sm);
-        background: var(--surface-3);
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b9c2b2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2' ry='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/%3E%3C/svg%3E");
+        width: 48px;
+        height: 48px;
+        border-radius: var(--shape-md);
+        background-color: var(--surface-container-high);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2376786b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2' ry='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/%3E%3C/svg%3E");
         background-position: center;
         background-repeat: no-repeat;
-        background-size: 18px 18px;
+        background-size: 22px 22px;
         overflow: hidden;
       }
 
@@ -92,7 +97,7 @@ export class ItemRow extends AppElement {
         object-fit: cover;
         display: block;
         opacity: 0;
-        transition: opacity 0.16s ease;
+        transition: opacity 0.2s var(--ease-standard);
       }
 
       .item__thumb img.is-loaded {
@@ -101,57 +106,88 @@ export class ItemRow extends AppElement {
 
       .item__body {
         display: grid;
-        gap: 1px;
+        gap: 2px;
         min-width: 0;
       }
 
       .item__name {
         overflow: hidden;
-        font-size: 13px;
-        font-weight: 500;
-        letter-spacing: -0.005em;
+        color: var(--on-surface);
+        font: 500 15px/20px var(--sans);
         text-overflow: ellipsis;
         white-space: nowrap;
       }
 
       .item__meta {
         overflow: hidden;
-        font: 400 11px/1.4 var(--mono);
-        color: var(--muted);
+        color: var(--on-surface-variant);
+        font: 400 12px/16px var(--mono);
         text-overflow: ellipsis;
         white-space: nowrap;
       }
 
       .item__meta span + span::before {
-        content: ' · ';
-        color: var(--line-2);
+        content: '·';
+        margin: 0 6px;
+        color: var(--outline);
       }
 
       .item__status {
         justify-self: end;
-        padding: 3px 0;
-        font-size: 11px;
-        font-weight: 500;
-        letter-spacing: 0.01em;
-        color: var(--muted);
-        text-align: right;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 76px;
+        height: 28px;
+        padding: 0 12px;
+        border-radius: var(--shape-sm);
+        background: var(--surface-container-high);
+        color: var(--on-surface-variant);
+        font: var(--type-label-medium);
         white-space: nowrap;
       }
 
       .item__status[data-state='working'] {
-        color: var(--orange);
+        background: var(--tertiary-container);
+        color: var(--on-tertiary-container);
+      }
+
+      .item__status[data-state='working']::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        margin-right: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        animation: pulse 1.1s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.35;
+          transform: scale(0.8);
+        }
+
+        50% {
+          opacity: 1;
+          transform: scale(1);
+        }
       }
 
       .item__status[data-state='done'] {
-        color: var(--green);
+        background: var(--primary-container);
+        color: var(--on-primary-container);
       }
 
       .item__status[data-state='stale'] {
-        color: var(--amber);
+        background: var(--secondary-container);
+        color: var(--on-secondary-container);
       }
 
       .item__status[data-state='error'] {
-        color: var(--danger);
+        background: var(--error-container);
+        color: var(--on-error-container);
       }
 
       .item__numbers {
@@ -159,61 +195,65 @@ export class ItemRow extends AppElement {
         align-items: center;
         justify-content: flex-end;
         gap: 8px;
-        font: 400 12px/1 var(--mono);
+        color: var(--on-surface-variant);
+        font: 400 12px/16px var(--mono);
         font-variant-numeric: tabular-nums;
-        color: var(--ink-2);
         white-space: nowrap;
       }
 
       .item__from {
-        min-width: 58px;
+        min-width: 54px;
         text-align: right;
-        color: var(--muted);
+        color: var(--on-surface-variant);
       }
 
       .item__arrow {
-        color: var(--line-2);
+        color: var(--outline);
       }
 
       .item__to {
-        min-width: 58px;
+        min-width: 54px;
         text-align: right;
-        color: var(--ink);
+        color: var(--on-surface);
         font-weight: 500;
       }
 
       .item__delta {
-        min-width: 58px;
-        padding: 3px 0;
-        border-radius: 5px;
-        background: var(--lime-soft);
-        color: var(--lime-ink);
-        font-size: 11px;
-        font-weight: 500;
-        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 60px;
+        height: 24px;
+        padding: 0 8px;
+        border-radius: var(--shape-sm);
+        background: var(--primary-container);
+        color: var(--on-primary-container);
+        font: 500 11px/16px var(--mono);
       }
 
       .item__delta:empty {
+        padding: 0;
         background: none;
       }
 
       .item__delta.is-warn {
-        background: var(--danger-soft);
-        color: var(--danger);
+        background: var(--error-container);
+        color: var(--on-error-container);
       }
 
       :host([state='queued']) .item__delta,
       :host([state='working']) .item__delta {
+        padding: 0;
         background: none;
-        color: var(--muted);
+        color: var(--on-surface-variant);
       }
 
       :host([state='error']) {
-        background: #fffbfa;
+        background: color-mix(in srgb, var(--error-container) 32%, var(--surface-container-lowest));
       }
 
       :host([state='error']) .item__meta {
-        color: var(--danger);
+        color: var(--error);
       }
 
       :host([state='error']) .item__thumb img {
@@ -221,81 +261,74 @@ export class ItemRow extends AppElement {
       }
 
       :host([state='stale']) .item__delta {
-        background: var(--surface-3);
-        color: var(--muted);
+        padding: 0;
+        background: none;
+        color: var(--on-surface-variant);
       }
 
       :host([state='stale']) .item__to {
-        color: var(--muted);
+        color: var(--on-surface-variant);
         text-decoration: line-through;
-        text-decoration-color: var(--line-2);
+        text-decoration-color: var(--outline);
       }
 
       .item__actions {
         display: flex;
+        align-items: center;
         justify-content: flex-end;
-        width: 80px;
-        gap: 1px;
+        width: 112px;
         opacity: 0;
-        transition: opacity 0.14s ease;
+        transition: opacity 0.16s var(--ease-standard);
+      }
+
+      .item__actions m3e-icon-button {
+        --m3e-standard-icon-button-icon-color: var(--on-surface-variant);
+        --m3e-icon-button-small-container-height: 36px;
+        --m3e-icon-button-small-icon-size: 20px;
+      }
+
+      .item__actions .action--download {
+        --m3e-standard-icon-button-icon-color: var(--primary);
+      }
+
+      .item__actions .action--retry {
+        --m3e-standard-icon-button-icon-color: var(--tertiary);
+      }
+
+      .item__actions .action--remove {
+        --m3e-standard-icon-button-icon-color: var(--error);
       }
 
       :host(:hover) .item__actions,
-      :host(:focus-within) .item__actions {
+      :host(:focus-within) .item__actions,
+      :host([state='error']) .item__actions {
         opacity: 1;
       }
 
       .item__bar {
         position: absolute;
-        right: 12px;
+        right: 0;
         bottom: 0;
-        left: 12px;
-        height: 2px;
-        overflow: hidden;
-        border-radius: 2px;
-        opacity: 0;
-        pointer-events: none;
-      }
-
-      :host([state='working']) .item__bar {
-        opacity: 1;
-      }
-
-      .item__bar span {
-        display: block;
-        width: 38%;
-        height: 100%;
-        border-radius: 2px;
-        background: linear-gradient(90deg, transparent, var(--orange), transparent);
-        animation: slide 1.1s linear infinite;
-      }
-
-      @keyframes slide {
-        from {
-          transform: translateX(-100%);
-        }
-
-        to {
-          transform: translateX(320%);
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .item__bar span {
-          width: 100%;
-          background: var(--lime-2);
-        }
+        left: 0;
+        height: 4px;
+        --m3e-linear-progress-indicator-thickness: 4px;
+        --m3e-progress-indicator-color: var(--tertiary);
+        --m3e-progress-indicator-track-color: color-mix(
+          in srgb,
+          var(--tertiary-container) 70%,
+          transparent
+        );
       }
 
       @media (max-width: 780px) {
         :host {
-          contain-intrinsic-size: auto 56px;
-          height: 56px;
-          padding-left: 8px;
+          contain-intrinsic-size: auto 64px;
+          height: 64px;
+          padding-left: 12px;
         }
 
         .item__hit {
-          grid-template-columns: 36px minmax(0, 1fr) auto;
+          grid-template-columns: 40px minmax(0, 1fr) auto;
           gap: 10px;
         }
 
@@ -304,8 +337,9 @@ export class ItemRow extends AppElement {
         }
 
         .item__thumb {
-          width: 36px;
-          height: 36px;
+          width: 40px;
+          height: 40px;
+          border-radius: var(--shape-sm);
         }
 
         .item__from {
@@ -316,30 +350,47 @@ export class ItemRow extends AppElement {
           display: none;
         }
 
+        .item__to {
+          min-width: 48px;
+        }
+
         .item__delta {
-          min-width: 50px;
+          min-width: 52px;
         }
 
         .item__actions {
+          width: auto;
           opacity: 1;
+        }
+
+        .item__actions m3e-icon-button {
+          --m3e-icon-button-small-container-height: 32px;
+          --m3e-icon-button-small-icon-size: 18px;
         }
       }
 
       @media (max-width: 560px) {
+        .item__meta {
+          font-size: 11px;
+          letter-spacing: -0.2px;
+        }
+
         .item__meta .meta-from {
           display: none;
         }
 
         .item__numbers {
-          gap: 6px;
+          gap: 4px;
+          font-size: 11px;
         }
 
         .item__to {
-          min-width: 50px;
+          min-width: 40px;
         }
 
         .item__delta {
-          min-width: 46px;
+          min-width: 42px;
+          padding: 0 4px;
         }
       }
     `,
@@ -415,35 +466,36 @@ export class ItemRow extends AppElement {
         </span>
       </button>
       <span class="item__actions">
-        <button
-          class="iconbtn iconbtn--sm"
-          type="button"
+        <m3e-icon-button
+          class="action action--download"
           aria-label=${strings.rowDownload()}
           ?hidden=${!item.result}
           ?disabled=${item.state === 'error'}
           @click=${this.download}
         >
           ${icon('download')}
-        </button>
-        <button
-          class="iconbtn iconbtn--sm"
-          type="button"
+        </m3e-icon-button>
+        <m3e-icon-button
+          class="action action--retry"
           aria-label=${strings.rowRetry()}
           ?hidden=${!(item.state === 'error' && this.retryable)}
           @click=${this.retry}
         >
           ${icon('refresh')}
-        </button>
-        <button
-          class="iconbtn iconbtn--sm"
-          type="button"
+        </m3e-icon-button>
+        <m3e-icon-button
+          class="action action--remove"
           aria-label=${strings.rowRemove()}
           @click=${this.removeItem}
         >
           ${icon('close')}
-        </button>
+        </m3e-icon-button>
       </span>
-      <span class="item__bar" aria-hidden="true"><span></span></span>
+      <m3e-linear-progress-indicator
+        class="item__bar"
+        mode="indeterminate"
+        ?hidden=${status !== 'working'}
+      ></m3e-linear-progress-indicator>
     `
   }
 

@@ -1,11 +1,13 @@
+import '@m3e/web/button'
+import '@m3e/web/icon-button'
 import { ContextConsumer } from '@lit/context'
 import { css, html } from 'lit'
 import { formatBytes, percentLabel, percentValue } from '../core/format'
 import { strings } from '../i18n/strings'
 import { queueContext } from './context'
 import { AppElement } from './element'
-import { icon } from './icons'
-import { controls, reset } from './styles'
+import { icon, iconIn } from './icons'
+import { reset } from './styles'
 
 interface TotalsPart {
   text: string
@@ -16,7 +18,6 @@ interface TotalsPart {
 export class QueueStatus extends AppElement {
   static styles = [
     reset,
-    controls,
     css`
       :host {
         display: block;
@@ -26,24 +27,36 @@ export class QueueStatus extends AppElement {
         display: flex;
         align-items: center;
         gap: 16px;
-        min-height: 50px;
-        padding: 8px 10px 8px 14px;
-        border-top: 1px solid var(--line);
-        background: var(--surface-2);
+        min-height: 72px;
+        padding: 12px 16px 12px 24px;
+        border-top: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
+        background: var(--surface-container-low);
       }
 
       .status__summary {
         display: flex;
         align-items: baseline;
-        gap: 10px;
+        gap: 12px;
         min-width: 0;
-        font-size: 12px;
       }
 
       .status__count {
-        font-weight: 500;
-        color: var(--ink);
+        display: inline-flex;
+        align-items: baseline;
+        gap: 6px;
+        color: var(--on-surface);
+        font: var(--type-title-small);
         white-space: nowrap;
+      }
+
+      .status__count .count__word {
+        color: var(--on-surface-variant);
+        font: var(--type-body-medium);
+      }
+
+      .status__count > span:last-child {
+        color: var(--on-surface-variant);
+        font: var(--type-body-medium);
       }
 
       .status__totals {
@@ -51,48 +64,53 @@ export class QueueStatus extends AppElement {
         align-items: center;
         gap: 6px;
         overflow: hidden;
-        font: 400 11.5px/1 var(--mono);
-        color: var(--muted);
+        color: var(--on-surface-variant);
+        font: 400 12px/16px var(--mono);
         white-space: nowrap;
         text-overflow: ellipsis;
       }
 
       .status__totals .arrow {
-        color: var(--line-2);
+        color: var(--outline);
       }
 
       .status__totals .saved {
-        padding: 2px 5px;
-        border-radius: 4px;
-        background: var(--lime-soft);
-        color: var(--lime-ink);
+        padding: 4px 8px;
+        border-radius: var(--shape-sm);
+        background: var(--primary-container);
+        color: var(--on-primary-container);
         font-weight: 500;
       }
 
       .status__totals .larger {
-        padding: 2px 5px;
-        border-radius: 4px;
-        background: var(--danger-soft);
-        color: var(--danger);
+        padding: 4px 8px;
+        border-radius: var(--shape-sm);
+        background: var(--error-container);
+        color: var(--on-error-container);
         font-weight: 500;
       }
 
       .status__totals .failed {
-        color: var(--danger);
+        color: var(--error);
       }
 
       .status__actions {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
         margin-left: auto;
+      }
+
+      .status__actions m3e-button {
+        --m3e-button-leading-space: 20px;
+        --m3e-button-trailing-space: 20px;
       }
 
       @media (max-width: 780px) {
         .status {
           flex-wrap: wrap;
-          gap: 8px 12px;
-          padding: 10px;
+          gap: 10px 12px;
+          padding: 12px 14px;
         }
 
         .status__totals .arrow,
@@ -126,12 +144,13 @@ export class QueueStatus extends AppElement {
           margin-left: 0;
         }
 
-        .status__actions .btn {
+        .status__actions m3e-button {
           flex: 1;
-          justify-content: center;
+          --m3e-button-leading-space: 12px;
+          --m3e-button-trailing-space: 12px;
         }
 
-        .status__actions .btn--icon {
+        .status__actions m3e-icon-button {
           flex: 0 0 auto;
         }
       }
@@ -174,36 +193,36 @@ export class QueueStatus extends AppElement {
           <span class="status__totals">${this.totals(done, failed, items.length)}</span>
         </div>
         <div class="status__actions">
-          <button
-            class="btn btn--lime"
-            type="button"
+          <m3e-button
+            class="btn--lime"
+            variant="tonal"
             ?hidden=${stale.length === 0}
             @click=${() => queue.retryStale()}
           >
-            ${icon('refresh', 'icon')}
+            ${iconIn('refresh', 'icon')}
             <span>${strings.reapplyTo(stale.length)}</span>
-          </button>
-          <button
-            class="btn btn--ink"
-            type="button"
+          </m3e-button>
+          <m3e-button
+            class="btn--ink"
+            variant="filled"
             ?disabled=${!done.length || queue.zipping.get()}
             @click=${() => queue.downloadAll()}
           >
-            ${icon('download', 'icon')}
+            ${iconIn('download', 'icon')}
             <span
               >${packing ? strings.packing(packing.done, packing.total) : strings.downloadAll()}</span
             >
-          </button>
-          <button
-            class="btn btn--soft btn--icon"
-            type="button"
+          </m3e-button>
+          <m3e-icon-button
+            class="btn--soft btn--icon"
+            variant="outlined"
             ?disabled=${!items.length || queue.zipping.get()}
             aria-label=${strings.clear()}
             title=${strings.clear()}
             @click=${() => queue.clear()}
           >
-            ${icon('broom', 'icon')}
-          </button>
+            ${icon('broom')}
+          </m3e-icon-button>
         </div>
       </div>
     `

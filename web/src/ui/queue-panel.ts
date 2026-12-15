@@ -23,7 +23,7 @@ function nameRows(list: HTMLElement | null): void {
 /** The panel that holds the drop target, the rows and the status bar. */
 export class QueuePanel extends AppElement {
   static properties = {
-    empty: { state: true, reflect: true },
+    empty: { reflect: true },
   }
 
   static styles = [
@@ -35,29 +35,42 @@ export class QueuePanel extends AppElement {
         flex-direction: column;
         min-height: 0;
         max-height: 100%;
-        border: 1px solid var(--line);
-        border-radius: var(--r-lg);
-        background: var(--surface);
-        box-shadow: var(--shadow-1);
+        border-radius: var(--shape-2xl);
+        background: var(--surface-container-lowest);
+        box-shadow: var(--elev-1);
         overflow: hidden;
       }
 
       :host([empty]) {
-        border-style: dashed;
-        border-color: var(--line-2);
+        background: var(--surface-container-low);
         box-shadow: none;
+      }
+
+      .queue__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 20px 24px 8px;
+      }
+
+      .queue__title {
+        margin: 0;
+        color: var(--on-surface);
+        font: var(--type-title-large);
+        letter-spacing: -0.2px;
       }
 
       .list {
         flex: 1;
         min-height: 0;
         margin: 0;
-        padding: 0;
+        padding: 4px 0 8px;
         overflow-y: auto;
         overscroll-behavior: contain;
         list-style: none;
         scrollbar-width: thin;
-        scrollbar-color: var(--line-2) transparent;
+        scrollbar-color: var(--outline-variant) transparent;
       }
 
       .list::-webkit-scrollbar {
@@ -65,9 +78,10 @@ export class QueuePanel extends AppElement {
       }
 
       .list::-webkit-scrollbar-thumb {
-        background: var(--line-2);
-        border: 3px solid var(--surface);
+        background: var(--outline-variant);
+        border: 3px solid transparent;
         border-radius: 8px;
+        background-clip: padding-box;
       }
     `,
   ]
@@ -88,7 +102,11 @@ export class QueuePanel extends AppElement {
     const empty = rows.length === 0
 
     return html`
-      ${empty ? html`<drop-zone></drop-zone>` : nothing}
+      ${
+        empty
+          ? html`<drop-zone></drop-zone>`
+          : html`<div class="queue__head"><h2 class="queue__title">${strings.queue()}</h2></div>`
+      }
       <ul class="list" role="list" aria-label=${strings.queue()} ?hidden=${empty}>
         ${repeat(
           rows,
@@ -103,7 +121,7 @@ export class QueuePanel extends AppElement {
             ></item-row>`,
         )}
       </ul>
-      <queue-status></queue-status>
+      ${empty ? nothing : html`<queue-status></queue-status>`}
     `
   }
 

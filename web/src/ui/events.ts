@@ -1,7 +1,6 @@
 import type { Item } from '../core/types'
 
 export interface EventDetails {
-  pick: { value: string }
   'add-request': undefined
   'compare-request': { item: Item }
 }

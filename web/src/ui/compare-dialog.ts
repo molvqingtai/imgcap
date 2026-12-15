@@ -1,3 +1,5 @@
+import '@m3e/web/button'
+import '@m3e/web/dialog'
 import { ContextConsumer } from '@lit/context'
 import { css, html, nothing } from 'lit'
 import { formatBytes } from '../core/format'
@@ -5,9 +7,14 @@ import { strings } from '../i18n/strings'
 import type { Item } from '../core/types'
 import { queueContext } from './context'
 import { AppElement } from './element'
-import { icon } from './icons'
+import { iconIn } from './icons'
 import { deltaOf, isResized, typeLabel } from './item-view'
-import { controls, reset } from './styles'
+import { reset } from './styles'
+
+interface M3eDialog extends HTMLElement {
+  show(): Promise<void>
+  hide(): Promise<void>
+}
 
 interface Stat {
   label: string
@@ -24,76 +31,58 @@ export class CompareDialog extends AppElement {
 
   static styles = [
     reset,
-    controls,
     css`
       .modal {
-        width: min(880px, calc(100vw - 32px));
-        max-height: calc(100svh - 40px);
-        padding: 0;
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        background: var(--surface);
-        color: var(--ink);
-        box-shadow: var(--shadow-3);
-        overflow: hidden;
-      }
-
-      .modal::backdrop {
-        background: rgb(17 21 19 / 38%);
-        backdrop-filter: blur(3px);
-      }
-
-      .modal[open] {
-        display: flex;
-        flex-direction: column;
-        animation: pop 0.16s ease-out;
-      }
-
-      @keyframes pop {
-        from {
-          opacity: 0;
-          transform: translateY(6px) scale(0.99);
-        }
-      }
-
-      .modal__head {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 14px 14px 12px 18px;
-        border-bottom: 1px solid var(--line);
+        --m3e-dialog-shape: var(--shape-2xl);
+        --m3e-dialog-container-color: var(--surface-container-high);
+        --m3e-dialog-color: var(--on-surface);
+        --m3e-dialog-min-width: 0px;
+        --m3e-dialog-max-width: min(940px, calc(100vw - 32px));
+        --m3e-dialog-max-height: min(780px, calc(100svh - 32px));
+        --m3e-dialog-scrim-color: var(--scrim, #000000);
+        --m3e-dialog-scrim-opacity: 34%;
+        --m3e-dialog-header-color: var(--on-surface);
       }
 
       .modal__title {
         min-width: 0;
+        flex: 1;
       }
 
       .modal__title h2 {
         margin: 0;
         overflow: hidden;
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: -0.015em;
+        color: var(--on-surface);
+        font: var(--type-title-large);
+        letter-spacing: -0.2px;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
 
       .modal__sub {
-        margin: 2px 0 0;
-        font: 400 11px/1.4 var(--mono);
-        color: var(--muted);
+        margin: 4px 0 0;
+        color: var(--on-surface-variant);
+        font: var(--type-body-medium);
       }
 
-      .modal__head .iconbtn {
-        margin-left: auto;
+      .modal__body {
+        display: grid;
+        gap: 16px;
+        width: min(860px, calc(100vw - 80px));
       }
 
       .cmp {
         --pos: 50%;
         position: relative;
         flex: 0 1 auto;
-        height: clamp(220px, 52svh, 460px);
-        background: repeating-conic-gradient(#f2f5ec 0% 25%, #fdfefb 0% 50%) 50% / 14px 14px;
+        height: clamp(220px, 50svh, 460px);
+        margin: 0;
+        border-radius: var(--shape-lg);
+        background: repeating-conic-gradient(
+            var(--surface-container-low) 0% 25%,
+            var(--surface-container-lowest) 0% 50%
+          )
+          50% / 16px 16px;
         overflow: hidden;
         touch-action: none;
       }
@@ -115,25 +104,25 @@ export class CompareDialog extends AppElement {
 
       .cmp__tag {
         position: absolute;
-        top: 10px;
+        top: 12px;
         z-index: 2;
-        padding: 3px 7px;
-        border-radius: 5px;
-        background: rgb(255 255 255 / 92%);
-        box-shadow: var(--shadow-1);
-        font: 500 10px/1.6 var(--mono);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: var(--ink-2);
+        padding: 6px 12px;
+        border-radius: var(--shape-full);
+        background: color-mix(in srgb, var(--surface-container-lowest) 88%, transparent);
+        box-shadow: var(--elev-1);
+        color: var(--on-surface);
+        font: var(--type-label-medium);
+        letter-spacing: 0.2px;
         pointer-events: none;
+        backdrop-filter: blur(8px);
       }
 
       .cmp__tag--a {
-        left: 10px;
+        left: 12px;
       }
 
       .cmp__tag--b {
-        right: 10px;
+        right: 12px;
       }
 
       .cmp__line {
@@ -144,8 +133,8 @@ export class CompareDialog extends AppElement {
         z-index: 2;
         width: 2px;
         margin-left: -1px;
-        background: var(--surface);
-        box-shadow: 0 0 0 1px rgb(17 21 19 / 12%);
+        background: var(--surface-container-lowest);
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--scrim) 14%, transparent);
         pointer-events: none;
       }
 
@@ -155,13 +144,14 @@ export class CompareDialog extends AppElement {
         left: 50%;
         display: grid;
         place-items: center;
-        width: 34px;
-        height: 34px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
-        background: var(--surface);
+        background: var(--surface-container-lowest);
+        color: var(--primary);
         box-shadow:
-          0 1px 3px rgb(17 21 19 / 22%),
-          0 0 0 1px rgb(17 21 19 / 6%);
+          0 0 0 1px color-mix(in srgb, var(--scrim) 8%, transparent),
+          var(--elev-2);
         transform: translate(-50%, -50%);
       }
 
@@ -171,17 +161,17 @@ export class CompareDialog extends AppElement {
         position: absolute;
         width: 0;
         height: 0;
-        border-block: 4px solid transparent;
+        border-block: 5px solid transparent;
       }
 
       .cmp__handle::before {
-        left: 8px;
-        border-right: 5px solid var(--ink-2);
+        left: 9px;
+        border-right: 6px solid currentColor;
       }
 
       .cmp__handle::after {
-        right: 8px;
-        border-left: 5px solid var(--ink-2);
+        right: 9px;
+        border-left: 6px solid currentColor;
       }
 
       .cmp__range {
@@ -199,76 +189,75 @@ export class CompareDialog extends AppElement {
 
       .stats {
         display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 1px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.45fr) minmax(
+            0,
+            1.15fr
+          ) minmax(0, 0.9fr) minmax(0, 0.9fr);
+        gap: 8px;
         margin: 0;
         padding: 0;
-        border-top: 1px solid var(--line);
-        background: var(--line);
+        border: 0;
+        background: none;
       }
 
       .stat {
         display: grid;
-        gap: 3px;
-        padding: 11px 12px;
-        background: var(--surface);
+        align-content: start;
+        gap: 4px;
+        min-width: 0;
+        padding: 12px;
+        border-radius: var(--shape-md);
+        background: var(--surface-container-low);
       }
 
       .stat dt {
-        font: 500 10px/1 var(--sans);
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-        color: var(--muted);
+        color: var(--on-surface-variant);
+        font: var(--type-label-medium);
+        letter-spacing: 0.2px;
       }
 
       .stat dd {
         margin: 0;
-        font: 500 13px/1 var(--mono);
+        color: var(--on-surface);
+        font: 500 13px/18px var(--mono);
         font-variant-numeric: tabular-nums;
-        color: var(--ink);
       }
 
       .stat dd.good {
-        color: var(--lime-ink);
+        color: var(--primary);
       }
 
       .stat dd.warn {
-        color: var(--danger);
+        color: var(--error);
       }
 
-      .modal__foot {
+      .modal__actions {
         display: flex;
         align-items: center;
         justify-content: flex-end;
         gap: 8px;
-        padding: 12px 14px 12px 18px;
-        border-top: 1px solid var(--line);
-        background: var(--surface-2);
       }
 
       @media (max-width: 780px) {
+        .modal {
+          --m3e-dialog-max-width: calc(100vw - 16px);
+          --m3e-dialog-max-height: calc(100svh - 16px);
+        }
+
+        .modal__body {
+          width: calc(100vw - 64px);
+        }
+
+        .cmp {
+          height: clamp(200px, 46svh, 420px);
+        }
+
         .stats {
           grid-template-columns: repeat(3, minmax(0, 1fr));
         }
 
-        .modal {
-          width: calc(100vw - 16px);
-          max-height: calc(100svh - 16px);
-        }
-
-        .modal__head,
-        .modal__foot {
-          padding-left: 14px;
-        }
-
-        .modal__foot .btn--ink {
+        .modal__actions m3e-button {
           flex: 1;
-          justify-content: center;
-        }
-
-        .cmp {
-          min-height: 200px;
-          max-height: 46svh;
         }
       }
     `,
@@ -285,61 +274,59 @@ export class CompareDialog extends AppElement {
     const queue = this.queue.value
 
     return html`
-      <dialog
+      <m3e-dialog
         class="modal"
-        aria-labelledby="cmpName"
-        @click=${this.onBackdrop}
-        @close=${this.onClose}
+        dismissible
+        close-label=${strings.close()}
+        @closed=${this.onDialogClosed}
       >
-        <div class="modal__head">
-          <div class="modal__title">
-            <h2 id="cmpName">${item.name}</h2>
-            <p class="modal__sub">${strings.cmpSub()}</p>
+        ${iconIn('close', 'close-icon')}
+        <div slot="header" class="modal__title">
+          <h2 id="cmpName">${item.name}</h2>
+          <p class="modal__sub">${strings.cmpSub()}</p>
+        </div>
+
+        <div class="modal__body">
+          <div class="cmp" style="--pos:${this.pos}%">
+            <img class="cmp__img" src=${queue?.previewUrl(item) ?? ''} alt=${strings.original()} />
+            <img
+              class="cmp__img cmp__img--out"
+              src=${queue?.resultUrl(item) ?? ''}
+              alt=${strings.compressed()}
+            />
+            <span class="cmp__tag cmp__tag--a">${strings.original()}</span>
+            <span class="cmp__tag cmp__tag--b">${strings.compressed()}</span>
+            <div class="cmp__line" aria-hidden="true"><span class="cmp__handle"></span></div>
+            <input
+              class="cmp__range"
+              type="range"
+              min="0"
+              max="100"
+              .value=${String(this.pos)}
+              aria-label=${strings.reveal()}
+              @input=${this.onSlide}
+            />
           </div>
-          <button class="iconbtn" type="button" aria-label=${strings.close()} @click=${this.close}>
-            ${icon('close')}
-          </button>
+
+          <dl class="stats">
+            ${this.stats().map(
+              (stat) => html`
+                <div class="stat">
+                  <dt>${stat.label}</dt>
+                  <dd class=${stat.tone ?? ''}>${stat.value}</dd>
+                </div>
+              `,
+            )}
+          </dl>
         </div>
 
-        <div class="cmp" style="--pos:${this.pos}%">
-          <img class="cmp__img" src=${queue?.previewUrl(item) ?? ''} alt=${strings.original()} />
-          <img
-            class="cmp__img cmp__img--out"
-            src=${queue?.resultUrl(item) ?? ''}
-            alt=${strings.compressed()}
-          />
-          <span class="cmp__tag cmp__tag--a">${strings.original()}</span>
-          <span class="cmp__tag cmp__tag--b">${strings.compressed()}</span>
-          <div class="cmp__line" aria-hidden="true"><span class="cmp__handle"></span></div>
-          <input
-            class="cmp__range"
-            type="range"
-            min="0"
-            max="100"
-            .value=${String(this.pos)}
-            aria-label=${strings.reveal()}
-            @input=${this.onSlide}
-          />
-        </div>
-
-        <dl class="stats">
-          ${this.stats().map(
-            (stat) => html`
-              <div class="stat">
-                <dt>${stat.label}</dt>
-                <dd class=${stat.tone ?? ''}>${stat.value}</dd>
-              </div>
-            `,
-          )}
-        </dl>
-
-        <div class="modal__foot">
-          <button class="btn btn--ink" type="button" @click=${this.download}>
-            ${icon('download', 'icon')}
+        <div slot="actions" class="modal__actions" end>
+          <m3e-button variant="filled" @click=${this.download}>
+            ${iconIn('download', 'icon')}
             <span>${strings.download()}</span>
-          </button>
+          </m3e-button>
         </div>
-      </dialog>
+      </m3e-dialog>
     `
   }
 
@@ -347,16 +334,15 @@ export class CompareDialog extends AppElement {
     this.item = item
     this.pos = 50
     await this.updateComplete
-    const dialog = this.dialog
-    if (dialog && !dialog.open) dialog.showModal()
+    await this.dialog?.show()
   }
 
   close = (): void => {
-    this.dialog?.close()
+    void this.dialog?.hide()
   }
 
-  private get dialog(): HTMLDialogElement | null {
-    return this.renderRoot.querySelector<HTMLDialogElement>('.modal')
+  private get dialog(): M3eDialog | null {
+    return this.renderRoot.querySelector<M3eDialog>('m3e-dialog')
   }
 
   private stats(): Stat[] {
@@ -395,11 +381,7 @@ export class CompareDialog extends AppElement {
     this.pos = Number((event.target as HTMLInputElement).value)
   }
 
-  private onBackdrop = (event: MouseEvent): void => {
-    if (event.target === this.dialog) this.close()
-  }
-
-  private onClose = (): void => {
+  private onDialogClosed = (): void => {
     this.item = null
   }
 

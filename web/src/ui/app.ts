@@ -44,12 +44,12 @@ export class ImgcapApp extends AppElement {
         top: 8px;
         left: 8px;
         z-index: 100;
-        padding: 8px 12px;
+        padding: 8px 16px;
         border: 0;
-        background: var(--ink);
-        color: #fff;
-        border-radius: var(--r-sm);
-        font-size: 13px;
+        border-radius: var(--shape-full);
+        background: var(--inverse-surface);
+        color: var(--inverse-on-surface);
+        font: var(--type-label-large);
         text-decoration: none;
         cursor: pointer;
         transform: translateY(-160%);
@@ -65,15 +65,15 @@ export class ImgcapApp extends AppElement {
         min-height: 0;
         width: min(var(--shell), 100% - 32px);
         margin-inline: auto;
-        padding: 12px 0 16px;
+        padding: 12px 0 12px;
       }
 
       .foot {
         width: min(var(--shell), 100% - 32px);
         margin-inline: auto;
-        padding: 0 0 10px;
-        font-size: 11px;
-        color: var(--muted);
+        padding: 0 0 12px;
+        color: var(--on-surface-variant);
+        font: var(--type-label-small);
         text-align: center;
       }
 
@@ -83,8 +83,8 @@ export class ImgcapApp extends AppElement {
         }
 
         .foot {
-          padding: 0 0 8px;
-          padding-bottom: calc(8px + env(safe-area-inset-bottom));
+          padding: 0 0 10px;
+          padding-bottom: calc(10px + env(safe-area-inset-bottom));
         }
 
         .app,

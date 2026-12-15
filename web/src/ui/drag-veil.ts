@@ -20,11 +20,13 @@ export class DragVeil extends AppElement {
         z-index: 70;
         display: none;
         place-items: center;
-        background: rgb(244 246 242 / 45%);
+        background: color-mix(in srgb, var(--scrim) 32%, transparent);
+        backdrop-filter: blur(4px);
       }
 
       :host([active]) {
         display: grid;
+        animation: veil-in 0.16s var(--ease-standard);
       }
 
       .dragveil__box {
@@ -32,28 +34,54 @@ export class DragVeil extends AppElement {
         justify-items: center;
         gap: 6px;
         padding: 52px 76px;
-        border: 2px dashed var(--lime-2);
-        border-radius: 18px;
-        background: var(--surface);
-        box-shadow: var(--shadow-2);
+        border: 2px dashed var(--primary);
+        border-radius: var(--shape-3xl);
+        background: var(--surface-container-high);
+        box-shadow: var(--elev-3);
+        animation: box-in 0.26s var(--ease-emphasized);
       }
 
-      .dragveil__box svg {
-        width: 26px;
-        height: 26px;
-        color: var(--lime-ink);
+      .dragveil__icon {
+        display: grid;
+        place-items: center;
+        width: 88px;
+        height: 88px;
+        margin-bottom: 12px;
+        border-radius: var(--shape-2xl);
+        background: var(--primary-container);
+        color: var(--on-primary-container);
+      }
+
+      .dragveil__icon svg {
+        width: 42px;
+        height: 42px;
+        stroke-width: 1.6;
       }
 
       .dragveil__box p {
-        margin: 2px 0 0;
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: -0.015em;
+        margin: 0;
+        color: var(--on-surface);
+        font: var(--type-headline-small);
+        letter-spacing: -0.2px;
       }
 
-      .dragveil__box span {
-        font: 400 11px/1 var(--mono);
-        color: var(--muted);
+      .dragveil__box p + span {
+        color: var(--on-surface-variant);
+        font: var(--type-label-medium);
+        letter-spacing: 0.3px;
+      }
+
+      @keyframes veil-in {
+        from {
+          opacity: 0;
+        }
+      }
+
+      @keyframes box-in {
+        from {
+          opacity: 0;
+          transform: scale(0.94);
+        }
       }
     `,
   ]
@@ -63,7 +91,7 @@ export class DragVeil extends AppElement {
   render() {
     return html`
       <div class="dragveil__box">
-        ${icon('image')}
+        <span class="dragveil__icon">${icon('image')}</span>
         <p>${strings.dragDrop()}</p>
         <span>${FORMAT_SUMMARY}</span>
       </div>

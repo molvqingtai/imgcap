@@ -1,30 +1,24 @@
+import '@m3e/web/button'
+import '@m3e/web/chips'
+import '@m3e/web/form-field'
+import '@m3e/web/icon-button'
+import '@m3e/web/option'
+import '@m3e/web/select'
 import { ContextConsumer } from '@lit/context'
 import { css, html } from 'lit'
 import { FORMATS } from '../core/formats'
 import { PRESETS_KB } from '../core/settings'
 import { strings } from '../i18n/strings'
 import type { Format, Unit } from '../core/types'
-import './choice-picker'
-import type { PickerOption } from './choice-picker'
-import { emit, type AppEvent } from './events'
+import { emit } from './events'
 import { settingsContext } from './context'
 import { AppElement } from './element'
-import { icon } from './icons'
-import { controls, reset } from './styles'
+import { icon, iconIn } from './icons'
+import { reset } from './styles'
 
 const PRESET_TEXT: Record<number, string> = { 1024: '1 MB', 2048: '2 MB' }
 
-const UNITS: PickerOption[] = [
-  { value: 'KB', label: 'KB' },
-  { value: 'MB', label: 'MB' },
-]
-
-const FORMAT_OPTIONS: PickerOption[] = [
-  { value: 'keep', label: 'Auto' },
-  ...FORMATS.map((format) => ({ value: format.mime, label: format.label })),
-]
-
-/** Target size, presets and output format — one strip above the queue. */
+/** Target size, presets and output format — one M3 toolbar above the queue. */
 export class SettingsBar extends AppElement {
   static properties = {
     text: { state: true },
@@ -33,192 +27,132 @@ export class SettingsBar extends AppElement {
 
   static styles = [
     reset,
-    controls,
     css`
       :host {
         display: block;
       }
 
       .settings {
-        display: flex;
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr) 152px auto;
+        grid-template-areas: 'target presets format actions';
         align-items: center;
-        gap: 20px;
+        gap: 12px 16px;
         width: min(var(--shell), 100% - 32px);
-        margin: 12px auto 0;
-        padding: 10px 14px;
-        border: 1px solid var(--line);
-        border-radius: var(--r-lg);
-        background: var(--surface);
-        box-shadow: var(--shadow-1);
+        margin: 16px auto 0;
+        padding: 12px 16px;
+        border: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
+        border-radius: var(--shape-2xl);
+        background: var(--surface-container-low);
       }
 
-      .setting {
-        display: flex;
-        align-items: center;
-        gap: 8px;
+      m3e-form-field {
+        --m3e-form-field-width: 100%;
+        min-width: 0;
       }
 
-      .setting__label {
-        font: 500 11px/1 var(--sans);
-        text-transform: uppercase;
-        letter-spacing: 0.07em;
-        color: var(--muted);
-        white-space: nowrap;
+      .field--target {
+        grid-area: target;
       }
 
-      .target {
-        position: relative;
-        display: flex;
-        align-items: stretch;
-        height: 30px;
-        border: 1px solid var(--line-2);
-        border-radius: var(--r-sm);
-        background: var(--surface);
-        transition: border-color 0.14s ease;
-      }
-
-      .target:focus-within {
-        border-color: var(--ink);
+      .field--format {
+        grid-area: format;
       }
 
       .target__input {
-        width: 64px;
-        padding: 0 8px;
-        border: 0;
-        background: none;
-        font: 500 13px/1 var(--mono);
-        color: var(--ink);
+        font: 500 15px/24px var(--mono);
         font-variant-numeric: tabular-nums;
       }
 
-      .target__input:focus {
-        outline: none;
+      .unit {
+        width: 68px;
+        --m3e-select-icon-size: 20px;
+        --m3e-form-field-font-size: 14px;
       }
 
-      .chips {
+      .presets {
+        grid-area: presets;
         display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .presets__label {
+        flex: none;
+        color: var(--on-surface-variant);
+        font: var(--type-label-medium);
+        white-space: nowrap;
+      }
+
+      m3e-filter-chip-set {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      m3e-filter-chip {
+        --m3e-chip-container-height: 32px;
+      }
+
+      .actions {
+        grid-area: actions;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
         gap: 4px;
       }
 
-      .chip {
-        height: 26px;
-        min-width: 34px;
-        padding: 0 8px;
-        border: 1px solid transparent;
-        border-radius: 7px;
-        background: var(--surface-3);
-        color: var(--ink-2);
-        font: 500 11px/1 var(--mono);
-        font-variant-numeric: tabular-nums;
-        cursor: pointer;
-        transition:
-          background 0.14s ease,
-          color 0.14s ease;
-      }
-
-      .chip:hover {
-        background: #e8eddf;
-      }
-
-      .chip[aria-pressed='true'] {
-        border-color: var(--ink);
-        background: var(--ink);
-        color: var(--lime);
-      }
-
-      /* the preset list box only exists where the chips do not fit */
-      choice-picker[layout='presets'] {
-        display: none;
-      }
-
-      .settings__end {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-left: auto;
-      }
-
-      .iconbtn--reset {
-        margin-left: -6px;
-      }
-
-      .iconbtn--reset:hover {
-        color: var(--ink);
-      }
-
-      @media (max-width: 1060px) {
+      @media (max-width: 1080px) {
         .settings {
-          flex-wrap: wrap;
-          gap: 10px 18px;
-        }
-
-        .settings__end {
-          margin-left: auto;
+          grid-template-columns: minmax(0, 1fr) 152px auto;
+          grid-template-areas:
+            'target format actions'
+            'presets presets presets';
         }
       }
 
       @media (max-width: 780px) {
         .settings {
           width: min(var(--shell), 100% - 20px);
-          margin: 10px 10px 0;
-          gap: 10px 18px;
-          padding: 10px;
-        }
-
-        .iconbtn--reset {
-          display: none;
-        }
-
-        .setting {
-          flex: 1 1 0;
-          min-width: 0;
-        }
-
-        .chips {
-          display: none;
-        }
-
-        choice-picker[layout='presets'] {
-          display: flex;
-        }
-
-        .target {
-          min-width: 0;
-        }
-
-        .target__input {
-          flex: 1;
-          width: auto;
-          min-width: 0;
-        }
-
-        .settings__end {
-          order: 4;
+          margin-top: 12px;
+          padding: 12px;
+          gap: 10px 12px;
         }
       }
 
-      @media (max-width: 560px) {
+      @media (max-width: 640px) {
         .settings {
-          align-items: flex-end;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          grid-template-areas:
+            'target format'
+            'presets presets'
+            'actions actions';
         }
 
-        .setting {
-          flex-direction: column;
-          align-items: stretch;
-          gap: 4px;
+        .presets__label {
+          display: none;
         }
 
-        .setting__label {
-          font-size: 10px;
+        .actions {
+          justify-content: stretch;
         }
 
-        .settings__end {
-          width: 100%;
-        }
-
-        .settings__end .btn {
+        .actions m3e-button {
           flex: 1;
-          justify-content: center;
+        }
+
+        m3e-filter-chip-set {
+          gap: 6px;
+        }
+
+        m3e-filter-chip {
+          --m3e-chip-padding-start: 10px;
+          --m3e-chip-padding-end: 10px;
+          --m3e-chip-with-icon-padding-start: 6px;
+          --m3e-chip-spacing: 4px;
         }
       }
     `,
@@ -234,93 +168,82 @@ export class SettingsBar extends AppElement {
     if (!settings) return html``
 
     const bytes = settings.bytes.get()
-    const preset = settings.preset.get()
+    const unit = settings.unit.get()
+    const format = settings.format.get()
 
     return html`
       <section class="settings" aria-label=${strings.settings()}>
-        <div class="setting">
-          <label class="setting__label" for="target">${strings.target()}</label>
-          <div class="target">
-            <input
-              class="target__input"
-              id="target"
-              type="number"
-              inputmode="decimal"
-              min="1"
-              max="500000"
-              step="any"
-              .value=${this.focused ? this.text : settings.amountText.get()}
-              @input=${this.onInput}
-              @focus=${this.onFocus}
-              @blur=${this.onBlur}
-            />
-            <choice-picker
-              layout="unit"
-              .options=${UNITS}
-              .value=${settings.unit.get()}
-              aria-label=${strings.unit()}
-              @pick=${this.onPickUnit}
-            ></choice-picker>
-          </div>
-        </div>
+        <m3e-form-field class="field--target" variant="outlined" hide-subscript="always">
+          <label slot="label" for="target">${strings.target()}</label>
+          <input
+            class="target__input"
+            id="target"
+            type="number"
+            inputmode="decimal"
+            min="1"
+            max="500000"
+            step="any"
+            .value=${this.focused ? this.text : settings.amountText.get()}
+            @input=${this.onInput}
+            @focus=${this.onFocus}
+            @blur=${this.onBlur}
+          />
+          <m3e-select
+            slot="suffix"
+            class="unit"
+            hide-selection-indicator
+            .value=${unit}
+            aria-label=${strings.unit()}
+            @change=${this.onUnitChange}
+          >
+            <m3e-option value="KB">KB</m3e-option>
+            <m3e-option value="MB">MB</m3e-option>
+          </m3e-select>
+        </m3e-form-field>
 
-        <div class="setting setting--presets">
-          <span class="setting__label" id="presetsLabel">${strings.presets()}</span>
-          <div class="chips" role="group" aria-labelledby="presetsLabel">
-            ${PRESETS_KB.map(
-              (kb) => html`
-                <button
-                  class="chip"
-                  type="button"
-                  aria-pressed=${String(bytes === kb * 1024)}
-                  @click=${() => settings.applyPreset(kb)}
+        <div class="presets">
+          <span class="presets__label" id="presets-label">${strings.presets()}</span>
+          <m3e-filter-chip-set aria-labelledby="presets-label" hide-selection-indicator>
+            ${PRESETS_KB.map((kb) => {
+              const selected = bytes === kb * 1024
+              return html`
+                <m3e-filter-chip
+                  value=${String(kb)}
+                  .selected=${selected}
+                  @change=${() => settings.applyPreset(kb)}
                 >
-                  ${PRESET_TEXT[kb] ?? String(kb)}
-                </button>
-              `,
-            )}
-          </div>
-          <choice-picker
-            layout="presets"
-            .options=${[
-              { value: '', label: strings.presetNone() },
-              ...PRESETS_KB.map((kb) => ({
-                value: String(kb),
-                label: PRESET_TEXT[kb] ?? `${kb} KB`,
-              })),
-            ]}
-            .value=${preset}
-            aria-label=${strings.presets()}
-            @pick=${this.onPickPreset}
-          ></choice-picker>
+                  ${selected ? iconIn('check', 'icon') : ''} ${PRESET_TEXT[kb] ?? String(kb)}
+                </m3e-filter-chip>
+              `
+            })}
+          </m3e-filter-chip-set>
         </div>
 
-        <div class="setting">
-          <label class="setting__label" id="formatLabel">${strings.format()}</label>
-          <choice-picker
-            layout="box"
-            .options=${FORMAT_OPTIONS}
-            .value=${settings.format.get()}
-            aria-label=${strings.format()}
-            @pick=${this.onPickFormat}
-          ></choice-picker>
-        </div>
+        <m3e-form-field class="field--format" variant="outlined" hide-subscript="always">
+          <label slot="label" for="format">${strings.format()}</label>
+          <m3e-select
+            id="format"
+            hide-selection-indicator
+            .value=${format}
+            @change=${this.onFormatChange}
+          >
+            <m3e-option value="keep">Auto</m3e-option>
+            ${FORMATS.map((item) => html`<m3e-option value=${item.mime}>${item.label}</m3e-option>`)}
+          </m3e-select>
+        </m3e-form-field>
 
-        <button
-          class="iconbtn iconbtn--reset"
-          type="button"
-          aria-label=${strings.reset()}
-          title=${strings.reset()}
-          @click=${() => settings.reset()}
-        >
-          ${icon('reset')}
-        </button>
-
-        <div class="settings__end">
-          <button class="btn btn--ink" type="button" @click=${this.requestFiles}>
-            ${icon('plus', 'icon')}
+        <div class="actions">
+          <m3e-icon-button
+            aria-label=${strings.reset()}
+            title=${strings.reset()}
+            @click=${() => settings.reset()}
+          >
+            ${icon('reset')}
+          </m3e-icon-button>
+          <m3e-button variant="filled" @click=${this.requestFiles}>
+            ${iconIn('plus', 'icon')}
             <span>${strings.add()}</span>
-          </button>
+          </m3e-button>
         </div>
       </section>
     `
@@ -345,17 +268,18 @@ export class SettingsBar extends AppElement {
     this.settings.value?.normalizeAmount()
   }
 
-  private onPickUnit = (event: AppEvent<'pick'>): void => {
-    this.settings.value?.setUnit(event.detail.value as Unit)
+  private onUnitChange = (event: Event): void => {
+    const value = (
+      event.currentTarget as HTMLElement & { value?: string | readonly string[] | null }
+    ).value
+    if (value === 'KB' || value === 'MB') this.settings.value?.setUnit(value as Unit)
   }
 
-  private onPickFormat = (event: AppEvent<'pick'>): void => {
-    this.settings.value?.setFormat(event.detail.value as Format)
-  }
-
-  private onPickPreset = (event: AppEvent<'pick'>): void => {
-    if (!event.detail.value) return
-    this.settings.value?.applyPreset(Number(event.detail.value))
+  private onFormatChange = (event: Event): void => {
+    const value = (
+      event.currentTarget as HTMLElement & { value?: string | readonly string[] | null }
+    ).value
+    if (typeof value === 'string') this.settings.value?.setFormat(value as Format)
   }
 
   private requestFiles = (): void => {

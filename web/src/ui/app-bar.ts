@@ -1,21 +1,22 @@
+import '@m3e/web/app-bar'
+import '@m3e/web/button'
+import '@m3e/web/icon-button'
+import '@m3e/web/menu'
 import { css, html } from 'lit'
 import { changeLocale, getLocale } from '../i18n/locale'
 import { strings } from '../i18n/strings'
 import { brandMark } from './brand-mark'
-import './choice-picker'
-import type { PickerOption } from './choice-picker'
 import { AppElement } from './element'
-import type { AppEvent } from './events'
-import { icon } from './icons'
-import { controls, reset } from './styles'
+import { icon, iconIn } from './icons'
+import { reset } from './styles'
 
-const LANGUAGES: PickerOption[] = [
+const LANGUAGES = [
   { value: 'en', label: 'English', short: 'EN' },
   { value: 'zh-CN', label: '中文', short: 'ZH' },
   { value: 'ja', label: '日本語', short: 'JA' },
 ]
 
-/** The top strip: the mark, the name, and the way out to the source. */
+/** The top app bar: the mark, the name, and the way out to the source. */
 export class AppBar extends AppElement {
   static properties = {
     stuck: { type: Boolean, reflect: true },
@@ -23,89 +24,96 @@ export class AppBar extends AppElement {
 
   static styles = [
     reset,
-    controls,
     css`
       :host {
         display: block;
         position: sticky;
         top: 0;
         z-index: 40;
-      }
-
-      .bar {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        height: calc(var(--bar-h) + env(safe-area-inset-top));
-        padding: env(safe-area-inset-top) 16px 0;
         background: var(--surface);
+        transition: background 0.18s var(--ease-standard);
       }
 
-      :host([stuck]) .bar {
-        box-shadow:
-          0 1px 0 var(--line),
-          var(--shadow-2);
+      :host([stuck]) {
+        background: var(--surface-container);
+        box-shadow: var(--elev-1);
+      }
+
+      m3e-app-bar {
+        --m3e-app-bar-container-color: transparent;
+        --m3e-app-bar-small-container-height: var(--bar-h);
+        --m3e-app-bar-padding-left: 16px;
+        --m3e-app-bar-padding-right: 12px;
       }
 
       .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
+        display: inline-grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
         text-decoration: none;
+        border-radius: var(--shape-full);
       }
 
       .brand__mark {
         display: grid;
         place-items: center;
-        width: 36px;
-        height: 36px;
+        width: 40px;
+        height: 40px;
       }
 
       .brand__mark svg {
-        width: 36px;
-        height: 36px;
+        width: 40px;
+        height: 40px;
+        stroke: none;
       }
 
       .brand__word {
-        font-size: 14px;
-        font-weight: 600;
-        letter-spacing: -0.015em;
-      }
-
-      .bar__rule {
-        width: 1px;
-        height: 16px;
-        background: var(--line);
+        color: var(--on-surface);
+        font: var(--type-title-large);
+        letter-spacing: -0.3px;
       }
 
       .bar__note {
-        font: 400 12px/1 var(--mono);
-        color: var(--muted);
-        letter-spacing: 0.01em;
+        color: var(--on-surface-variant);
+        font: var(--type-label-medium);
       }
 
       .bar__end {
         display: flex;
         align-items: center;
-        gap: 6px;
-        margin-left: auto;
+        gap: 4px;
       }
 
       .bar__credit {
-        margin-right: 4px;
+        margin-right: 6px;
+        color: var(--on-surface-variant);
         font: 400 11px/1 var(--mono);
-        color: var(--muted);
+      }
+
+      .lang-btn {
+        --m3e-text-button-label-text-color: var(--on-surface-variant);
+        --m3e-text-button-label-text-font-size: 12px;
+        --m3e-text-button-label-text-tracking: 0.06em;
+        min-width: 48px;
+      }
+
+      m3e-menu {
+        --m3e-menu-container-min-width: 176px;
       }
 
       @media (max-width: 780px) {
-        .bar {
-          padding: 0 10px;
-          gap: 8px;
+        :host {
+          --m3e-app-bar-padding-left: 8px;
+        }
+
+        m3e-app-bar {
+          --m3e-app-bar-padding-left: 8px;
+          --m3e-app-bar-padding-right: 6px;
         }
 
         .bar__note,
-        .bar__credit,
-        .bar__rule {
+        .bar__credit {
           display: none;
         }
       }
@@ -126,40 +134,46 @@ export class AppBar extends AppElement {
   }
 
   render() {
-    return html`
-      <header class="bar">
-        <a class="brand" href="./" aria-label="ImgCap">
-          <span class="brand__mark">${brandMark()}</span>
-          <span class="brand__word">ImgCap</span>
-        </a>
-        <span class="bar__rule" aria-hidden="true"></span>
-        <span class="bar__note">${strings.note()}</span>
+    const locale = getLocale()
+    const current = LANGUAGES.find((language) => language.value === locale) ?? LANGUAGES[0]
 
-        <div class="bar__end">
+    return html`
+      <m3e-app-bar>
+        <a class="brand" slot="leading" href="./" aria-label="ImgCap">
+          <span class="brand__mark">${brandMark()}</span>
+        </a>
+        <span slot="title" class="brand__word">ImgCap</span>
+        <span slot="subtitle" class="bar__note">${strings.note()}</span>
+        <div slot="trailing" class="bar__end">
           <span class="bar__credit">by molvqingtai</span>
-          <a
-            class="iconbtn"
+          <m3e-icon-button
             href="https://github.com/molvqingtai/imgcap"
             target="_blank"
             rel="noreferrer"
             aria-label=${strings.github()}
           >
             ${icon('github')}
-          </a>
-          <choice-picker
-            layout="plain"
-            .options=${LANGUAGES}
-            .value=${getLocale()}
-            aria-label=${strings.lang()}
-            @pick=${this.onPickLanguage}
-          ></choice-picker>
+          </m3e-icon-button>
+          <m3e-button class="lang-btn" variant="text" size="small">
+            <m3e-menu-trigger for="lang-menu">${current.short}</m3e-menu-trigger>
+          </m3e-button>
         </div>
-      </header>
+      </m3e-app-bar>
+
+      <m3e-menu id="lang-menu" position-x="after" position-y="below">
+        ${LANGUAGES.map(
+          (language) => html`
+            <m3e-menu-item @click=${() => this.chooseLanguage(language.value)}>
+              ${language.value === locale ? iconIn('check', 'icon') : ''} ${language.label}
+            </m3e-menu-item>
+          `,
+        )}
+      </m3e-menu>
     `
   }
 
-  private onPickLanguage = (event: AppEvent<'pick'>): void => {
-    changeLocale(event.detail.value)
+  private chooseLanguage(locale: string): void {
+    changeLocale(locale)
   }
 
   private syncScroll = (): void => {

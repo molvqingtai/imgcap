@@ -1,3 +1,4 @@
+import '@m3e/web/theme'
 import { startLocale } from './i18n/locale'
 import { injectJsonLd } from './json-ld'
 import './ui/app'

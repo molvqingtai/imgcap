@@ -57,3 +57,7 @@ const VIEWBOX: Partial<Record<IconName, string>> = { github: '0 0 16 16' }
 
 export const icon = (name: IconName, className = ''): SVGTemplateResult =>
   svg`<svg class=${className} aria-hidden="true" viewBox=${VIEWBOX[name] ?? '0 0 24 24'}>${CONTENT[name]()}</svg>`
+
+/** The same mark with a slot attribute, for the m3e buttons and chips. */
+export const iconIn = (name: IconName, slot: string, className = ''): SVGTemplateResult =>
+  svg`<svg slot=${slot} class=${className} aria-hidden="true" viewBox=${VIEWBOX[name] ?? '0 0 24 24'}>${CONTENT[name]()}</svg>`
