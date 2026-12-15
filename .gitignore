@@ -141,3 +141,4 @@ vite.config.ts.timestamp-*
 # Vercel deploy output
 /public/
 .vercel
+.output
