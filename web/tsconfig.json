@@ -7,7 +7,8 @@
       "ES2022",
       "DOM",
       "DOM.Iterable",
-      "WebWorker"
+      "WebWorker",
+      "ESNext.Disposable"
     ],
     "strict": true,
     "noUnusedLocals": true,

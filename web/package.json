@@ -9,7 +9,7 @@
     "check": "tsc --noEmit"
   },
   "dependencies": {
-    "comctx": "^1.7.7",
+    "comctx": "^2.0.2",
     "imgcap": "workspace:*",
     "lit": "^3.3.3"
   },

@@ -31,10 +31,10 @@ const [, inject] = defineProxy(
   }),
   {
     namespace: NAMESPACE,
-    heartbeatInterval: 250,
+    readinessInterval: 250,
     /* A multi-megapixel encode blocks the worker's event loop, so the ping
        can go unanswered for far longer than a network timeout would allow. */
-    heartbeatTimeout: 3 * 60 * 1000,
+    readinessTimeout: 3 * 60 * 1000,
     transfer: true,
   },
 )

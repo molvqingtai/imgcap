@@ -32,8 +32,8 @@ const [provide] = defineProxy(
   }),
   {
     namespace: 'imgcap:compress',
-    heartbeatInterval: 250,
-    heartbeatTimeout: 3 * 60 * 1000,
+    readinessInterval: 250,
+    readinessTimeout: 3 * 60 * 1000,
     transfer: true,
   },
 )

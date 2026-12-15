@@ -82,8 +82,8 @@ importers:
   web:
     dependencies:
       comctx:
-        specifier: ^1.7.7
-        version: 1.7.7
+        specifier: ^2.0.2
+        version: 2.0.2
       imgcap:
         specifier: workspace:*
         version: link:..
@@ -1401,8 +1401,8 @@ packages:
   color-name@1.1.4:
     resolution: {integrity: sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==}
 
-  comctx@1.7.7:
-    resolution: {integrity: sha512-ul2WAOR50T9IB9DixjZrUNZgXOjNuSeLnvUKIDLHzDOHc/uwBD7r7q7Xlb7YpI5M+yR4qbJQOblYYIbjQhy0VA==}
+  comctx@2.0.2:
+    resolution: {integrity: sha512-dCY3TAnx+32L67A3xvXWoxTNjP/YpOP6JecQhQsVNV+hvdV7mcHWoJnA3nWcUAsYlhibyBdJAEiHcAU+a/hFbg==}
 
   compare-func@2.0.0:
     resolution: {integrity: sha512-zHig5N+tPWARooBnb0Zx1MFcdfpyJrfTJ3Y5L+IFvUm8rM74hHz66z0gw0x4tijh5CorKkKUCnW82R2vmpeCRA==}
@@ -4650,7 +4650,7 @@ snapshots:
 
   color-name@1.1.4: {}
 
-  comctx@1.7.7: {}
+  comctx@2.0.2: {}
 
   compare-func@2.0.0:
     dependencies:
