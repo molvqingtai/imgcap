@@ -27,7 +27,9 @@ export class Queue {
 
   /** The queue as rows render it: each item with the state it is shown in. */
   readonly rows = computed(() =>
-    this.items.get().map((item) => ({ item, state: this.status(item) })),
+    this.items
+      .get()
+      .map((item) => ({ item, state: this.status(item), retryable: this.canRetry(item) })),
   )
 
   private seq = 0

@@ -24,6 +24,7 @@ export class ItemRow extends AppElement {
     item: { attribute: false },
     /* Mirrored onto the host, where the styles below select on it. */
     state: { reflect: true },
+    retryable: { attribute: false },
     loaded: { state: true },
   }
 
@@ -346,6 +347,7 @@ export class ItemRow extends AppElement {
 
   item!: Item
   state!: ItemStatus
+  retryable = false
   loaded = false
 
   private queue = new ContextConsumer(this, { context: queueContext, subscribe: true })
@@ -364,13 +366,10 @@ export class ItemRow extends AppElement {
 
   render() {
     const item = this.item
-    const queue = this.queue.value
     const status = this.state
     const result = item.state === 'done' ? item.result : null
 
     const delta = result ? deltaOf(item, result) : { text: '', warn: false }
-
-    const canRetry = queue ? queue.canRetry(item) : false
 
     return html`
       <button
@@ -430,7 +429,7 @@ export class ItemRow extends AppElement {
           class="iconbtn iconbtn--sm"
           type="button"
           aria-label=${strings.rowRetry()}
-          ?hidden=${!(item.state === 'error' && canRetry)}
+          ?hidden=${!(item.state === 'error' && this.retryable)}
           @click=${this.retry}
         >
           ${icon('refresh')}

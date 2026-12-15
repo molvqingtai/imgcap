@@ -342,10 +342,7 @@ export class SettingsBar extends AppElement {
 
   private onBlur = (): void => {
     this.focused = false
-    const settings = this.settings.value
-    if (!settings) return
-    settings.normalizeAmount()
-    this.text = settings.amountText.get()
+    this.settings.value?.normalizeAmount()
   }
 
   private onPickUnit = (event: AppEvent<'pick'>): void => {

@@ -1,28 +1,8 @@
 import { defineProxy, type Adapter } from 'comctx'
-import { PROXY_OPTIONS, type Compressor } from './protocol'
+import { messageAdapter, PROXY_OPTIONS, type Compressor } from './protocol'
 import type { CompressOptions, CompressOutcome } from './types'
 
 const CONCURRENCY = Math.min(4, Math.max(2, (navigator.hardwareConcurrency || 4) - 1))
-
-class PageAdapter implements Adapter {
-  constructor(private worker: Worker) {}
-
-  sendMessage = (message: any, transfer: Transferable[]): void => {
-    this.worker.postMessage(message, transfer)
-  }
-
-  onMessage = (callback: (message: any) => void): (() => void) => {
-    const handler = (event: MessageEvent) => callback(event.data)
-    this.worker.addEventListener('message', handler)
-    return () => this.worker.removeEventListener('message', handler)
-  };
-
-  /* comctx's injector proxy is disposable: disposing it drops the listeners it
-     registered and then calls this, so a retired slot leaves nothing behind. */
-  [Symbol.dispose](): void {
-    this.worker.terminate()
-  }
-}
 
 const [, inject] = defineProxy(
   (): Compressor => ({
@@ -72,7 +52,13 @@ export class WorkerPool {
         type: 'module',
         name: `imgcap-${i}`,
       })
-      this.entries.push({ proxy: inject(new PageAdapter(worker)), busy: 0 })
+      const adapter: Adapter = {
+        ...messageAdapter(worker),
+        /* comctx's injector proxy is disposable: disposing it drops the
+           listeners it registered and then calls this. */
+        [Symbol.dispose]: () => worker.terminate(),
+      }
+      this.entries.push({ proxy: inject(adapter), busy: 0 })
     }
   }
 }

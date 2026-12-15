@@ -1,24 +1,6 @@
-import { defineProxy, type Adapter } from 'comctx'
+import { defineProxy } from 'comctx'
 import { compress } from './engine'
-import { PROXY_OPTIONS, type Compressor } from './protocol'
-
-/**
- * comctx needs a thin adapter per context. Inside a worker the global
- * `self` already speaks postMessage, so the adapter is three lines.
- */
-class WorkerAdapter implements Adapter {
-  constructor(private scope: DedicatedWorkerGlobalScope) {}
-
-  sendMessage = (message: any, transfer: Transferable[]): void => {
-    this.scope.postMessage(message, transfer)
-  }
-
-  onMessage = (callback: (message: any) => void): (() => void) => {
-    const handler = (event: MessageEvent) => callback(event.data)
-    this.scope.addEventListener('message', handler)
-    return () => this.scope.removeEventListener('message', handler)
-  }
-}
+import { messageAdapter, PROXY_OPTIONS, type Compressor } from './protocol'
 
 /**
  * The provider side. `compress` is the only method the page can call;
@@ -31,4 +13,4 @@ const [provide] = defineProxy(
   PROXY_OPTIONS,
 )
 
-provide(new WorkerAdapter(self as unknown as DedicatedWorkerGlobalScope))
+provide(messageAdapter(self as unknown as DedicatedWorkerGlobalScope))

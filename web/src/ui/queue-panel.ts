@@ -22,6 +22,10 @@ function nameRows(list: HTMLElement | null): void {
 
 /** The panel that holds the drop target, the rows and the status bar. */
 export class QueuePanel extends AppElement {
+  static properties = {
+    empty: { state: true, reflect: true },
+  }
+
   static styles = [
     reset,
     css`
@@ -68,14 +72,20 @@ export class QueuePanel extends AppElement {
     `,
   ]
 
+  empty = false
+
   private queue = new ContextConsumer(this, { context: queueContext, subscribe: true })
   private ids = new Set<number>()
   private transition: ViewTransition | null = null
 
+  willUpdate(): void {
+    const empty = (this.queue.value?.rows.get() ?? []).length === 0
+    if (this.empty !== empty) this.empty = empty
+  }
+
   render() {
     const rows = this.queue.value?.rows.get() ?? []
     const empty = rows.length === 0
-    if (this.hasAttribute('empty') !== empty) this.toggleAttribute('empty', empty)
 
     return html`
       ${empty ? html`<drop-zone></drop-zone>` : nothing}
@@ -89,6 +99,7 @@ export class QueuePanel extends AppElement {
               data-id=${row.item.id}
               .item=${row.item}
               .state=${row.state}
+              .retryable=${row.retryable}
             ></item-row>`,
         )}
       </ul>
