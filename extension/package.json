@@ -4,14 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "parcel build src/manifest.json src/index.html src/worker.ts --dist-dir dist --public-url ./ --no-content-hash --no-source-maps --no-cache",
+    "build": "rolldown -c",
     "check": "tsc --noEmit"
   },
   "devDependencies": {
-    "@parcel/config-default": "2.16.4",
-    "@parcel/transformer-webextension": "2.16.4",
     "@types/chrome": "^0.3.10",
-    "parcel": "^2.16.4",
+    "rolldown": "1.5.0",
     "typescript": "^5.8.3"
   }
 }
