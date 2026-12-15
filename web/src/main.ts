@@ -1,5 +1,5 @@
 import { startLocale } from './core/locale'
-import { injectStructuredData } from './structured-data'
+import { injectJsonLd } from './json-ld'
 import './ui/app'
 
 /* The worker only makes sense for the page served over http(s); inside the
@@ -8,7 +8,7 @@ const isExtension =
   location.protocol === 'chrome-extension:' || location.protocol === 'moz-extension:'
 
 if (!isExtension) {
-  injectStructuredData()
+  injectJsonLd()
   navigator.serviceWorker.register('./sw.js').catch(() => {})
 }
 

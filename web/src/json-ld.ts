@@ -1,6 +1,7 @@
 /**
- * The search engines' copy of the page's facts. Kept out of index.html so the
- * extension page, which refuses inline scripts, can share the same document.
+ * The search engines' copy of the page's facts, as a JSON-LD block. Kept out
+ * of index.html so the extension page, which refuses inline scripts, can
+ * share the same document.
  */
 const DATA = {
   '@context': 'https://schema.org',
@@ -15,7 +16,7 @@ const DATA = {
   license: 'https://opensource.org/licenses/MIT',
 }
 
-export function injectStructuredData(): void {
+export function injectJsonLd(): void {
   const script = document.createElement('script')
   script.type = 'application/ld+json'
   script.textContent = JSON.stringify(DATA)

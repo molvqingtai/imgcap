@@ -10,8 +10,8 @@
   ],
   "output": {
     "mode": "runtime",
-    "outputDir": "src/generated/locales",
-    "localeCodesModule": "src/generated/locale-codes.ts",
+    "outputDir": "src/locales",
+    "localeCodesModule": "src/locales/index.ts",
     "language": "ts"
   },
   "interchange": {
