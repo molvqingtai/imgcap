@@ -364,14 +364,11 @@ kbd {
   place-items: center;
   width: 26px;
   height: 26px;
-  border-radius: 7px;
-  background: var(--ink);
-  color: var(--lime);
 }
 
 .brand__mark svg {
-  width: 16px;
-  height: 16px;
+  width: 26px;
+  height: 26px;
 }
 
 .brand__word {

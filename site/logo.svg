@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="256" height="256" role="img" aria-label="ImgCap">
+  <title>ImgCap</title>
+  <rect width="32" height="32" rx="8" fill="#c8f45a"/>
+  <g fill="none" stroke="#0b0d0c" stroke-width="2.2" stroke-linecap="round">
+    <path d="M11.2 6.4H8.9a2.5 2.5 0 0 0-2.5 2.5v2.3"/>
+    <path d="M20.8 6.4h2.3a2.5 2.5 0 0 1 2.5 2.5v2.3"/>
+    <path d="M25.6 20.8v2.3a2.5 2.5 0 0 1-2.5 2.5h-2.3"/>
+    <path d="M11.2 25.6H8.9a2.5 2.5 0 0 1-2.5-2.5v-2.3"/>
+  </g>
+  <rect x="12.6" y="12.6" width="6.8" height="6.8" rx="1.8" fill="#0b0d0c"/>
+</svg>
