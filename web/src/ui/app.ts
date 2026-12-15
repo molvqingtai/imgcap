@@ -98,24 +98,20 @@ export class ImgcapApp extends AppElement {
 
   private settings = new Settings()
 
-  /* Provided here and consumed wherever they are needed; the elements in
-     between never see them. */
-  private provideSettings = new ContextProvider(this, {
-    context: settingsContext,
-    initialValue: this.settings,
-  })
-
   private queue = new Queue(this.settings, {
     toast: (message, tone) =>
       this.renderRoot.querySelector<ToastRegion>('toast-region')?.push(message, tone),
   })
 
-  private provideQueue = new ContextProvider(this, {
-    context: queueContext,
-    initialValue: this.queue,
-  })
-
   private depth = 0
+
+  constructor() {
+    super()
+    /* Both stores are provided from here, so the elements below reach them
+       through the context protocol instead of being handed down. */
+    new ContextProvider(this, { context: settingsContext, initialValue: this.settings })
+    new ContextProvider(this, { context: queueContext, initialValue: this.queue })
+  }
 
   connectedCallback(): void {
     super.connectedCallback()
@@ -139,11 +135,6 @@ export class ImgcapApp extends AppElement {
   }
 
   render() {
-    /* Both providers are referenced so the fields are live; the values are
-       already in place before any child connects. */
-    void this.provideSettings
-    void this.provideQueue
-
     return html`
       <button class="skip" type="button" @click=${this.skipToPicker}>${strings.skip()}</button>
       <app-bar></app-bar>

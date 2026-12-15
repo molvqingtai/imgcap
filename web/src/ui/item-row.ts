@@ -4,7 +4,7 @@ import { css, html, nothing } from 'lit'
 import { formatBytes, percentLabel, percentValue, prettyType } from '../core/format'
 import { strings } from '../core/strings'
 import { thumbnail, dropThumbnail } from '../core/thumbs'
-import type { Item } from '../core/types'
+import type { Item, ItemStatus } from '../core/types'
 import { queueContext } from './context'
 import { AppElement } from './element'
 import { icon } from './icons'
@@ -19,6 +19,8 @@ interface Part {
 export class ItemRow extends AppElement {
   static properties = {
     item: { attribute: false },
+    /* Mirrored onto the host, where the styles below select on it. */
+    state: { reflect: true },
     loaded: { state: true },
   }
 
@@ -340,6 +342,7 @@ export class ItemRow extends AppElement {
   ]
 
   item!: Item
+  state!: ItemStatus
   loaded = false
 
   private queue = new ContextConsumer(this, { context: queueContext, subscribe: true })
@@ -354,15 +357,10 @@ export class ItemRow extends AppElement {
   willUpdate(changed: Map<string, unknown>): void {
     const item = this.item
     if (!item) return
-    if (changed.has('item')) this.setAttribute('data-id', String(item.id))
-  }
-
-  /* The host carries the status: the styles key their colours off it. */
-  updated(): void {
-    const item = this.item
-    if (!item) return
+    /* Only the queue knows whether a finished result is stale. */
     const status = this.queue.value?.status(item) ?? item.state
-    if (this.getAttribute('state') !== status) this.setAttribute('state', status)
+    if (this.state !== status) this.state = status
+    if (changed.has('item')) this.setAttribute('data-id', String(item.id))
   }
 
   disconnectedCallback(): void {
@@ -373,7 +371,7 @@ export class ItemRow extends AppElement {
   render() {
     const item = this.item
     const queue = this.queue.value
-    const status = queue ? queue.status(item) : item.state
+    const status = this.state
     const t = strings
     const result = item.state === 'done' ? item.result : null
 

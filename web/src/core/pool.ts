@@ -16,6 +16,12 @@ class PageAdapter implements Adapter {
     const handler = (event: MessageEvent) => callback(event.data)
     this.worker.addEventListener('message', handler)
     return () => this.worker.removeEventListener('message', handler)
+  };
+
+  /* comctx's injector proxy is disposable: disposing it drops the listeners it
+     registered and then calls this, so a retired slot leaves nothing behind. */
+  [Symbol.dispose](): void {
+    this.worker.terminate()
   }
 }
 
@@ -40,8 +46,7 @@ const [, inject] = defineProxy(
 )
 
 interface Entry {
-  worker: Worker
-  proxy: Compressor
+  proxy: Compressor & Disposable
   busy: number
 }
 
@@ -68,13 +73,7 @@ export class WorkerPool {
   }
 
   terminate(): void {
-    for (const entry of this.entries) {
-      try {
-        entry.worker.terminate()
-      } catch {
-        /* noop */
-      }
-    }
+    for (const entry of this.entries) entry.proxy[Symbol.dispose]()
     this.entries = []
   }
 
@@ -85,7 +84,7 @@ export class WorkerPool {
         type: 'module',
         name: `imgcap-${i}`,
       })
-      this.entries.push({ worker, proxy: inject(new PageAdapter(worker)), busy: 0 })
+      this.entries.push({ proxy: inject(new PageAdapter(worker)), busy: 0 })
     }
   }
 }

@@ -29,6 +29,7 @@ const FORMATS: PickerOption[] = [
 export class SettingsBar extends AppElement {
   static properties = {
     text: { state: true },
+    focused: { state: true },
   }
 
   static styles = [
@@ -225,20 +226,9 @@ export class SettingsBar extends AppElement {
   ]
 
   text = ''
+  focused = false
 
   private settings = new ContextConsumer(this, { context: settingsContext, subscribe: true })
-
-  /* The field is the one thing that cannot read its value from a signal: while
-     it is focused the user is typing, so the text stays theirs. */
-  private seeded = false
-
-  willUpdate(): void {
-    const settings = this.settings.value
-    if (!this.seeded && settings) {
-      this.seeded = true
-      this.text = settings.amountText.get()
-    }
-  }
 
   render() {
     const settings = this.settings.value
@@ -260,7 +250,7 @@ export class SettingsBar extends AppElement {
               min="1"
               max="500000"
               step="any"
-              .value=${this.inputFocused ? this.text : settings.amountText.get()}
+              .value=${this.focused ? this.text : settings.amountText.get()}
               @input=${this.onInput}
               @focus=${this.onFocus}
               @blur=${this.onBlur}
@@ -337,10 +327,11 @@ export class SettingsBar extends AppElement {
     `
   }
 
-  private inputFocused = false
-
+  /* The field is the one thing that cannot just read a signal: while it has
+     focus the text belongs to whoever is typing. */
   private onFocus = (): void => {
-    this.inputFocused = true
+    this.text = this.settings.value?.amountText.get() ?? ''
+    this.focused = true
   }
 
   private onInput = (event: Event): void => {
@@ -351,12 +342,11 @@ export class SettingsBar extends AppElement {
   }
 
   private onBlur = (): void => {
-    this.inputFocused = false
+    this.focused = false
     const settings = this.settings.value
     if (!settings) return
     settings.normalizeAmount()
     this.text = settings.amountText.get()
-    this.requestUpdate()
   }
 
   private onPickUnit = (event: CustomEvent<{ value: string }>): void => {

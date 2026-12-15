@@ -59,13 +59,15 @@ export class ToastRegion extends LitElement {
   private seq = 0
 
   push(message: string, tone = 'info', duration = 4600): void {
-    const toast: Toast = { id: ++this.seq, message, tone, leaving: false }
-    this.toasts = [...this.toasts, toast]
+    const id = ++this.seq
+    this.toasts = [...this.toasts, { id, message, tone, leaving: false }]
     setTimeout(() => {
-      toast.leaving = true
-      this.requestUpdate()
+      /* `leaving` gets its own state so the fade can run before the drop. */
+      this.toasts = this.toasts.map((toast) =>
+        toast.id === id ? { ...toast, leaving: true } : toast,
+      )
       setTimeout(() => {
-        this.toasts = this.toasts.filter((item) => item !== toast)
+        this.toasts = this.toasts.filter((toast) => toast.id !== id)
       }, 240)
     }, duration)
   }
