@@ -64,10 +64,5 @@
   },
   "publishConfig": {
     "access": "public"
-  },
-  "pnpm": {
-    "overrides": {
-      "@lezer/lr": "1.3.14"
-    }
   }
 }

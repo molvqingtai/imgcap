@@ -2,3 +2,11 @@ packages:
   - 'core'
   - '__tests__'
   - 'site'
+
+# Parcel's json reader needs @lezer/lr 1.3: 1.4 dropped the parser dialect it calls.
+overrides:
+  '@lezer/lr': 1.3.14
+
+# Fresh browser data lands daily; the site build takes what the registry has.
+minimumReleaseAgeExclude:
+  - electron-to-chromium
