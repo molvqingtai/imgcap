@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ImgCap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 418 242" role="img" aria-label="ImgCap">
   <title>ImgCap</title>
-  <rect width="512" height="512" fill="#111513"/>
-  <g transform="translate(51.37 137.17) scale(0.9750)" fill="#c8f45a"><path fill-rule="evenodd" d="
+  <g transform="translate(-0.75 -1.00)" fill="#111513"><path fill-rule="evenodd" d="
 M210 22
 C168 22 136 5 110 5
 C84 5 69 23 74 48
