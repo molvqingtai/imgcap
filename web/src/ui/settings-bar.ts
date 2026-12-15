@@ -1,8 +1,7 @@
-import '@m3e/web/button'
-import '@m3e/web/chips'
 import '@m3e/web/form-field'
 import '@m3e/web/icon-button'
 import '@m3e/web/option'
+import '@m3e/web/segmented-button'
 import '@m3e/web/select'
 import { ContextConsumer } from '@lit/context'
 import { css, html } from 'lit'
@@ -10,10 +9,9 @@ import { FORMATS } from '../core/formats'
 import { PRESETS_KB } from '../core/settings'
 import { strings } from '../i18n/strings'
 import type { Format, Unit } from '../core/types'
-import { emit } from './events'
 import { settingsContext } from './context'
 import { AppElement } from './element'
-import { icon, iconIn } from './icons'
+import { icon } from './icons'
 import { reset } from './styles'
 
 const PRESET_TEXT: Record<number, string> = { 1024: '1 MB', 2048: '2 MB' }
@@ -34,8 +32,8 @@ export class SettingsBar extends AppElement {
 
       .settings {
         display: grid;
-        grid-template-columns: 200px minmax(0, 1fr) 152px auto;
-        grid-template-areas: 'target presets format actions';
+        grid-template-columns: 240px auto 152px minmax(16px, 1fr) 1px auto;
+        grid-template-areas: 'target presets format . rule action';
         align-items: center;
         gap: 12px 16px;
         width: min(var(--shell), 100% - 32px);
@@ -65,52 +63,65 @@ export class SettingsBar extends AppElement {
       }
 
       .unit {
-        width: 68px;
+        width: 64px;
         --m3e-select-icon-size: 20px;
         --m3e-form-field-font-size: 14px;
       }
 
       .presets {
         grid-area: presets;
-        display: flex;
-        align-items: center;
-        gap: 10px;
+        display: block;
         min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
       }
 
-      .presets__label {
+      .presets::-webkit-scrollbar {
+        display: none;
+      }
+
+      .presets__control {
+        --m3e-segmented-button-height: 32px;
+        --m3e-segmented-button-font-size: 13px;
+        --m3e-segmented-button-padding-start: 12px;
+        --m3e-segmented-button-padding-end: 12px;
+        --m3e-segmented-button-outline-color: color-mix(
+          in srgb,
+          var(--outline-variant) 78%,
+          transparent
+        );
+        --m3e-segmented-button-selected-container-color: var(--secondary-container);
+        --m3e-segmented-button-selected-label-text-color: var(--on-secondary-container);
+        display: inline-flex;
         flex: none;
-        color: var(--on-surface-variant);
-        font: var(--type-label-medium);
-        white-space: nowrap;
       }
 
-      m3e-filter-chip-set {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
-        min-width: 0;
-      }
-
-      m3e-filter-chip {
-        --m3e-chip-container-height: 32px;
+      .rule {
+        grid-area: rule;
+        justify-self: center;
+        width: 1px;
+        height: 32px;
+        background: color-mix(in srgb, var(--outline-variant) 65%, transparent);
       }
 
       .actions {
-        grid-area: actions;
+        grid-area: action;
         display: flex;
         align-items: center;
         justify-content: flex-end;
         gap: 4px;
       }
 
-      @media (max-width: 1080px) {
+      @media (max-width: 900px) {
         .settings {
-          grid-template-columns: minmax(0, 1fr) 152px auto;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
           grid-template-areas:
-            'target format actions'
+            'target format action'
             'presets presets presets';
+        }
+
+        .rule {
+          display: none;
         }
       }
 
@@ -125,34 +136,39 @@ export class SettingsBar extends AppElement {
 
       @media (max-width: 640px) {
         .settings {
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-          grid-template-areas:
-            'target format'
-            'presets presets'
-            'actions actions';
+          display: flex;
+          flex-wrap: wrap;
         }
 
-        .presets__label {
-          display: none;
+        .field--target {
+          order: 1;
+          flex: 1 1 52%;
+        }
+
+        .field--format {
+          order: 2;
+          flex: 1 1 38%;
+        }
+
+        .presets {
+          order: 3;
+          flex: 1 1 calc(100% - 52px);
         }
 
         .actions {
-          justify-content: stretch;
+          order: 4;
+          flex: 0 0 auto;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .unit {
+          width: 56px;
         }
 
-        .actions m3e-button {
-          flex: 1;
-        }
-
-        m3e-filter-chip-set {
-          gap: 6px;
-        }
-
-        m3e-filter-chip {
-          --m3e-chip-padding-start: 10px;
-          --m3e-chip-padding-end: 10px;
-          --m3e-chip-with-icon-padding-start: 6px;
-          --m3e-chip-spacing: 4px;
+        .presets__control {
+          --m3e-segmented-button-padding-start: 7px;
+          --m3e-segmented-button-padding-end: 7px;
         }
       }
     `,
@@ -202,21 +218,20 @@ export class SettingsBar extends AppElement {
         </m3e-form-field>
 
         <div class="presets">
-          <span class="presets__label" id="presets-label">${strings.presets()}</span>
-          <m3e-filter-chip-set aria-labelledby="presets-label" hide-selection-indicator>
-            ${PRESETS_KB.map((kb) => {
-              const selected = bytes === kb * 1024
-              return html`
-                <m3e-filter-chip
-                  value=${String(kb)}
-                  .selected=${selected}
-                  @change=${() => settings.applyPreset(kb)}
+          <m3e-segmented-button
+            class="presets__control"
+            hide-selection-indicator
+            aria-label=${strings.presets()}
+            @change=${this.onPresetChange}
+          >
+            ${PRESETS_KB.map(
+              (kb) => html`
+                <m3e-button-segment value=${String(kb)} .checked=${bytes === kb * 1024}
+                  >${PRESET_TEXT[kb] ?? String(kb)}</m3e-button-segment
                 >
-                  ${selected ? iconIn('check', 'icon') : ''} ${PRESET_TEXT[kb] ?? String(kb)}
-                </m3e-filter-chip>
-              `
-            })}
-          </m3e-filter-chip-set>
+              `,
+            )}
+          </m3e-segmented-button>
         </div>
 
         <m3e-form-field class="field--format" variant="outlined" hide-subscript="always">
@@ -232,6 +247,7 @@ export class SettingsBar extends AppElement {
           </m3e-select>
         </m3e-form-field>
 
+        <span class="rule" aria-hidden="true"></span>
         <div class="actions">
           <m3e-icon-button
             aria-label=${strings.reset()}
@@ -240,10 +256,6 @@ export class SettingsBar extends AppElement {
           >
             ${icon('reset')}
           </m3e-icon-button>
-          <m3e-button variant="filled" @click=${this.requestFiles}>
-            ${iconIn('plus', 'icon')}
-            <span>${strings.add()}</span>
-          </m3e-button>
         </div>
       </section>
     `
@@ -282,8 +294,13 @@ export class SettingsBar extends AppElement {
     if (typeof value === 'string') this.settings.value?.setFormat(value as Format)
   }
 
-  private requestFiles = (): void => {
-    emit(this, 'add-request', undefined)
+  private onPresetChange = (event: Event): void => {
+    const value = (
+      event.currentTarget as HTMLElement & { value?: string | readonly string[] | null }
+    ).value
+    if (typeof value !== 'string') return
+    const kb = Number.parseInt(value, 10)
+    if (Number.isFinite(kb)) this.settings.value?.applyPreset(kb)
   }
 }
 

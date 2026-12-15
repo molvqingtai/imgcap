@@ -7,6 +7,7 @@ import { changeLocale, getLocale } from '../i18n/locale'
 import { strings } from '../i18n/strings'
 import { brandMark } from './brand-mark'
 import { AppElement } from './element'
+import { emit } from './events'
 import { icon, iconIn } from './icons'
 import { reset } from './styles'
 
@@ -98,6 +99,15 @@ export class AppBar extends AppElement {
         min-width: 48px;
       }
 
+      .add--wide {
+        --m3e-button-leading-space: 16px;
+        --m3e-button-trailing-space: 20px;
+      }
+
+      .add--compact {
+        display: none;
+      }
+
       m3e-menu {
         --m3e-menu-container-min-width: 176px;
       }
@@ -115,6 +125,16 @@ export class AppBar extends AppElement {
         .bar__note,
         .bar__credit {
           display: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .add--wide {
+          display: none;
+        }
+
+        .add--compact {
+          display: inline-flex;
         }
       }
     `,
@@ -157,6 +177,19 @@ export class AppBar extends AppElement {
           <m3e-button class="lang-btn" variant="text" size="small">
             <m3e-menu-trigger for="lang-menu">${current.short}</m3e-menu-trigger>
           </m3e-button>
+          <m3e-button class="add--wide" variant="tonal" @click=${this.requestFiles}>
+            ${iconIn('plus', 'icon')}
+            <span>${strings.add()}</span>
+          </m3e-button>
+          <m3e-icon-button
+            class="add--compact"
+            variant="tonal"
+            aria-label=${strings.add()}
+            title=${strings.add()}
+            @click=${this.requestFiles}
+          >
+            ${icon('plus')}
+          </m3e-icon-button>
         </div>
       </m3e-app-bar>
 
@@ -174,6 +207,10 @@ export class AppBar extends AppElement {
 
   private chooseLanguage(locale: string): void {
     changeLocale(locale)
+  }
+
+  private requestFiles = (): void => {
+    emit(this, 'add-request', undefined)
   }
 
   private syncScroll = (): void => {

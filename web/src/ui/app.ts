@@ -138,8 +138,8 @@ export class ImgcapApp extends AppElement {
   render() {
     return html`
       <button class="skip" type="button" @click=${this.skipToPicker}>${strings.skip()}</button>
-      <app-bar></app-bar>
-      <settings-bar @add-request=${this.openFiles}></settings-bar>
+      <app-bar @add-request=${this.openFiles}></app-bar>
+      <settings-bar></settings-bar>
       <main class="app">
         <queue-panel
           @add-request=${this.openFiles}
