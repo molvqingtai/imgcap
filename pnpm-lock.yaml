@@ -111,6 +111,12 @@ importers:
 
   extension:
     devDependencies:
+      '@parcel/config-default':
+        specifier: 2.16.4
+        version: 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)
+      '@parcel/transformer-webextension':
+        specifier: 2.16.4
+        version: 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.24))
       '@types/chrome':
         specifier: ^0.3.10
         version: 0.3.10
@@ -908,6 +914,10 @@ packages:
   '@parcel/transformer-svg@2.16.4':
     resolution: {integrity: sha512-0dm4cQr/WpfQP6N0xjFtwdLTxcONDfoLgTOMk4eNUWydHipSgmLtvUk/nOc/FWkwztRScfAObtZXOiPOd3Oy9A==}
     engines: {node: '>= 16.0.0', parcel: ^2.16.4}
+
+  '@parcel/transformer-webextension@2.16.4':
+    resolution: {integrity: sha512-zCBA6Rtp9cGYX69SwTFsIgZRWGz7ViZnRP5oAzWfYRcGbCGnP7JvbeqF2stqEf7aNdjSPcXrxVXD989mxZmDBg==}
+    engines: {parcel: ^2.16.4}
 
   '@parcel/transformer-webmanifest@2.16.4':
     resolution: {integrity: sha512-VAgHURTHhgSI8LQwKIt/oGwAxwRLeWC07fKf+s9r3IX2gPHIKC+RNi1qhWFQEL2owVa5k3/J0B1L5k1/+Lmcjw==}
@@ -1831,6 +1841,10 @@ packages:
   content-disposition@0.5.2:
     resolution: {integrity: sha512-kRGRZw3bLlFISDBgwTSA1TMBFN6J6GWDeubmDE3AF+3+yXL8hTWv8r5rkLbqYXY4RjPk/EzHnClI3zQf1cFmHA==}
     engines: {node: '>= 0.6'}
+
+  content-security-policy-parser@0.6.0:
+    resolution: {integrity: sha512-wejtC/p+HLNQ7uaWgg1o3CKHhE8QXC9fJ2GCY0X82L5HUNtZSq1dmUvNSHHEb6R7LS02fpmRBq/vP8i4/+9KCg==}
+    engines: {node: '>=18.0.0'}
 
   conventional-changelog-angular@7.0.0:
     resolution: {integrity: sha512-ROjNchA9LgfNMTTFSIWPzebCwOGFdgkEq45EnvvrmSLvCtAw0HSmrCs7/ty+wAeYUZyNay0YMUNYFTRL72PkBQ==}
@@ -5271,6 +5285,17 @@ snapshots:
       - '@parcel/core'
       - napi-wasm
 
+  '@parcel/transformer-webextension@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.24))':
+    dependencies:
+      '@mischnic/json-sourcemap': 0.1.1
+      '@parcel/diagnostic': 2.16.4
+      '@parcel/plugin': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.24))
+      '@parcel/utils': 2.16.4
+      content-security-policy-parser: 0.6.0
+    transitivePeerDependencies:
+      - '@parcel/core'
+      - napi-wasm
+
   '@parcel/transformer-webmanifest@2.16.4(@parcel/core@2.16.4)':
     dependencies:
       '@mischnic/json-sourcemap': 0.1.1
@@ -6209,6 +6234,8 @@ snapshots:
       proto-list: 1.2.4
 
   content-disposition@0.5.2: {}
+
+  content-security-policy-parser@0.6.0: {}
 
   conventional-changelog-angular@7.0.0:
     dependencies:

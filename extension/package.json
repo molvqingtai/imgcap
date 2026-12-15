@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "parcel build background.ts --dist-dir dist --no-content-hash --no-source-maps --no-cache && node scripts/assemble.mjs",
+    "build": "parcel build manifest.json index.html worker.ts --dist-dir dist --public-url ./ --no-content-hash --no-source-maps --no-cache",
     "check": "tsc --noEmit"
   },
   "devDependencies": {
+    "@parcel/config-default": "2.16.4",
+    "@parcel/transformer-webextension": "2.16.4",
     "@types/chrome": "^0.3.10",
     "parcel": "^2.16.4",
     "typescript": "^5.8.3"
