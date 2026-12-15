@@ -17,97 +17,114 @@ export class DropZone extends AppElement {
         display: grid;
         place-items: center;
         flex: 1;
-        min-height: 200px;
-        color: var(--ink);
+        min-height: 260px;
+        padding: 24px;
+        color: var(--on-surface);
       }
 
       .drop__inner {
         display: grid;
         justify-items: center;
-        gap: 2px;
-        padding: 26px 30px;
-        border-radius: var(--r-lg);
+        max-width: 540px;
+        padding: 40px 44px;
+        border-radius: var(--shape-3xl);
         text-align: center;
         cursor: pointer;
-        transition: background 0.16s ease;
+        transition: background 0.2s var(--ease-standard);
       }
 
       .drop__inner:hover {
-        background: var(--surface-3);
+        background: var(--surface-container-high);
       }
 
       .drop__icon {
         display: grid;
         place-items: center;
-        width: 44px;
-        height: 44px;
-        margin-bottom: 10px;
-        border-radius: var(--r-md);
-        background: var(--lime-soft);
-        color: var(--lime-ink);
+        width: 96px;
+        height: 96px;
+        margin-bottom: 22px;
+        border-radius: var(--shape-2xl);
+        background: var(--primary-container);
+        color: var(--on-primary-container);
+        transition:
+          border-radius 0.3s var(--ease-emphasized),
+          transform 0.3s var(--ease-emphasized);
+      }
+
+      .drop__inner:hover .drop__icon {
+        border-radius: 50%;
+        transform: scale(1.04);
       }
 
       .drop__icon svg {
-        width: 21px;
-        height: 21px;
+        width: 44px;
+        height: 44px;
+        stroke-width: 1.6;
       }
 
       .drop__title {
         margin: 0;
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: -0.015em;
+        color: var(--on-surface);
+        font: var(--type-headline-small);
+        letter-spacing: -0.2px;
       }
 
       .drop__sub {
-        margin: 2px 0 0;
-        font-size: 13px;
-        color: var(--muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin: 10px 0 0;
+        color: var(--on-surface-variant);
+        font: var(--type-body-medium);
+      }
+
+      .drop__sub .linkbtn {
+        font: var(--type-label-large);
+        color: var(--primary);
       }
 
       kbd {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 19px;
-        height: 19px;
-        padding: 0 4px;
-        border: 1px solid var(--line-2);
-        border-bottom-width: 2px;
-        border-radius: 4px;
-        background: var(--surface);
+        min-width: 26px;
+        height: 26px;
+        padding: 0 6px;
+        border: 1px solid var(--outline-variant);
+        border-radius: 7px;
+        background: var(--surface-container-lowest);
         font: 500 11px/1 var(--mono);
-        color: var(--ink-2);
+        color: var(--on-surface-variant);
         vertical-align: middle;
       }
 
       .drop__sub kbd {
-        width: 20px;
+        width: 28px;
         padding: 0;
       }
 
       .drop__sub kbd + kbd {
-        margin-left: 3px;
+        margin-left: 2px;
       }
 
       .drop__sub kbd svg {
-        width: 12px;
-        height: 12px;
+        width: 13px;
+        height: 13px;
       }
 
       .drop__formats {
-        margin: 14px 0 0;
-        font: 400 11px/1 var(--mono);
-        letter-spacing: 0.04em;
-        color: var(--ink-2);
+        margin: 22px 0 0;
+        color: var(--on-surface-variant);
+        font: var(--type-label-medium);
+        letter-spacing: 0.3px;
       }
 
       .drop__formats span {
-        color: var(--line-2);
-      }
-
-      .drop__formats span + * {
-        color: var(--muted);
+        margin-left: 4px;
+        color: var(--on-surface-variant);
+        opacity: 0.72;
       }
     `,
   ]

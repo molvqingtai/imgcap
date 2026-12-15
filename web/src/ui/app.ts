@@ -30,11 +30,10 @@ export class ImgcapApp extends AppElement {
     css`
       :host {
         display: grid;
-        /* minmax(0, ...) keeps one long line from widening the whole page. */
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto minmax(0, 1fr) auto;
+        grid-template-rows: auto minmax(0, 1fr) auto;
         /* The smallest viewport, so a browser that keeps its toolbars on screen
-           never paints them over the status bar or the footer. */
+           never paints them over the footer. */
         height: 100dvh;
         height: 100svh;
       }
@@ -44,15 +43,17 @@ export class ImgcapApp extends AppElement {
         top: 8px;
         left: 8px;
         z-index: 100;
-        padding: 8px 12px;
+        padding: 10px 18px;
         border: 0;
-        background: var(--ink);
-        color: #fff;
-        border-radius: var(--r-sm);
-        font-size: 13px;
+        border-radius: var(--shape-full);
+        background: var(--primary);
+        color: var(--on-primary);
+        font: var(--type-label-large);
         text-decoration: none;
         cursor: pointer;
-        transform: translateY(-160%);
+        box-shadow: var(--elev-2);
+        transform: translateY(-180%);
+        transition: transform 0.18s var(--ease-emphasized);
       }
 
       .skip:focus {
@@ -60,36 +61,70 @@ export class ImgcapApp extends AppElement {
       }
 
       .app {
-        display: flex;
+        display: grid;
+        grid-template-columns: 348px minmax(0, 1fr);
         align-items: stretch;
+        gap: 20px;
         min-height: 0;
-        width: min(var(--shell), 100% - 32px);
+        width: min(var(--shell), 100% - 48px);
         margin-inline: auto;
-        padding: 12px 0 16px;
+        padding: 8px 0 20px;
+      }
+
+      settings-bar {
+        display: block;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--outline-variant) transparent;
       }
 
       .foot {
-        width: min(var(--shell), 100% - 32px);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 4px 10px;
+        width: min(var(--shell), 100% - 48px);
         margin-inline: auto;
-        padding: 0 0 10px;
-        font-size: 11px;
-        color: var(--muted);
+        padding: 0 0 16px;
+        font: var(--type-body-small);
+        color: var(--on-surface-variant);
         text-align: center;
       }
 
-      @media (max-width: 780px) {
+      .foot__credit {
+        color: var(--outline);
+      }
+
+      @media (max-width: 940px) {
+        :host {
+          height: auto;
+          min-height: 100svh;
+          grid-template-rows: auto auto auto;
+        }
+
         .app {
-          padding: 10px 0;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 12px;
+          width: min(var(--shell), 100% - 24px);
+          padding: 8px 0 16px;
+        }
+
+        settings-bar {
+          overflow: visible;
+        }
+
+        queue-panel {
+          height: min(62svh, 540px);
+          min-height: 380px;
         }
 
         .foot {
-          padding: 0 0 8px;
-          padding-bottom: calc(8px + env(safe-area-inset-bottom));
-        }
-
-        .app,
-        .foot {
-          width: min(var(--shell), 100% - 20px);
+          width: min(var(--shell), 100% - 24px);
+          padding: 0 0 14px;
+          padding-bottom: calc(14px + env(safe-area-inset-bottom));
         }
       }
     `,
@@ -139,14 +174,16 @@ export class ImgcapApp extends AppElement {
     return html`
       <button class="skip" type="button" @click=${this.skipToPicker}>${strings.skip()}</button>
       <app-bar></app-bar>
-      <settings-bar @add-request=${this.openFiles}></settings-bar>
       <main class="app">
+        <settings-bar @add-request=${this.openFiles}></settings-bar>
         <queue-panel
           @add-request=${this.openFiles}
           @compare-request=${this.onCompare}
         ></queue-panel>
       </main>
-      <footer class="foot">${strings.foot()}</footer>
+      <footer class="foot">
+        <span>${strings.foot()}</span><span class="foot__credit">by molvqingtai</span>
+      </footer>
       <compare-dialog></compare-dialog>
       <toast-region></toast-region>
       <drag-veil ?active=${this.dragging}></drag-veil>

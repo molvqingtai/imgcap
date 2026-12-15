@@ -24,7 +24,7 @@ const FORMAT_OPTIONS: PickerOption[] = [
   ...FORMATS.map((format) => ({ value: format.mime, label: format.label })),
 ]
 
-/** Target size, presets and output format — one strip above the queue. */
+/** Target size, presets and output format — the Material You side panel. */
 export class SettingsBar extends AppElement {
   static properties = {
     text: { state: true },
@@ -41,184 +41,219 @@ export class SettingsBar extends AppElement {
 
       .settings {
         display: flex;
+        flex-direction: column;
+        gap: 22px;
+        min-height: 100%;
+        padding: 20px;
+        border-radius: var(--shape-2xl);
+        background: var(--surface-container-low);
+      }
+
+      .settings__head {
+        display: flex;
         align-items: center;
-        gap: 20px;
-        width: min(var(--shell), 100% - 32px);
-        margin: 12px auto 0;
-        padding: 10px 14px;
-        border: 1px solid var(--line);
-        border-radius: var(--r-lg);
-        background: var(--surface);
-        box-shadow: var(--shadow-1);
+        justify-content: space-between;
+        gap: 8px;
+        margin: -4px -6px 0 4px;
+      }
+
+      .settings__title {
+        margin: 0;
+        color: var(--on-surface);
+        font: var(--type-title-large);
+        letter-spacing: -0.2px;
       }
 
       .setting {
         display: flex;
-        align-items: center;
+        flex-direction: column;
         gap: 8px;
+        min-width: 0;
       }
 
       .setting__label {
-        font: 500 11px/1 var(--sans);
-        text-transform: uppercase;
-        letter-spacing: 0.07em;
-        color: var(--muted);
-        white-space: nowrap;
+        padding-left: 4px;
+        color: var(--on-surface-variant);
+        font: var(--type-label-large);
+        letter-spacing: 0.1px;
       }
 
+      /* The prominent target field: a large tonal text field. */
       .target {
         position: relative;
         display: flex;
-        align-items: stretch;
-        height: 30px;
-        border: 1px solid var(--line-2);
-        border-radius: var(--r-sm);
-        background: var(--surface);
-        transition: border-color 0.14s ease;
+        align-items: center;
+        height: 92px;
+        padding: 0 10px 0 20px;
+        border-radius: 24px;
+        background: var(--surface-container-lowest);
+        box-shadow: inset 0 0 0 1px var(--outline-variant);
+        transition: box-shadow 0.18s var(--ease-standard);
+      }
+
+      .target:hover {
+        box-shadow: inset 0 0 0 1px var(--on-surface-variant);
       }
 
       .target:focus-within {
-        border-color: var(--ink);
+        box-shadow: inset 0 0 0 2px var(--primary);
+      }
+
+      .target__label {
+        position: absolute;
+        top: 15px;
+        left: 21px;
+        color: var(--on-surface-variant);
+        font: var(--type-label-medium);
+        letter-spacing: 0.4px;
+        pointer-events: none;
+        transition: color 0.18s var(--ease-standard);
+      }
+
+      .target:focus-within .target__label {
+        color: var(--primary);
       }
 
       .target__input {
-        width: 64px;
-        padding: 0 8px;
+        flex: 1;
+        width: 120px;
+        min-width: 0;
+        height: 100%;
+        padding: 26px 8px 0 0;
         border: 0;
         background: none;
-        font: 500 13px/1 var(--mono);
-        color: var(--ink);
+        color: var(--on-surface);
+        font: 500 32px/40px var(--sans);
+        letter-spacing: -0.5px;
         font-variant-numeric: tabular-nums;
+        appearance: textfield;
+        -moz-appearance: textfield;
       }
 
       .target__input:focus {
         outline: none;
       }
 
+      .target__input::-webkit-outer-spin-button,
+      .target__input::-webkit-inner-spin-button {
+        margin: 0;
+        -webkit-appearance: none;
+      }
+
       .chips {
         display: flex;
-        gap: 4px;
+        flex-wrap: wrap;
+        gap: 8px;
       }
 
       .chip {
-        height: 26px;
-        min-width: 34px;
-        padding: 0 8px;
-        border: 1px solid transparent;
-        border-radius: 7px;
-        background: var(--surface-3);
-        color: var(--ink-2);
-        font: 500 11px/1 var(--mono);
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 36px;
+        padding: 0 13px;
+        border: 1px solid var(--outline-variant);
+        border-radius: var(--shape-sm);
+        background: transparent;
+        color: var(--on-surface-variant);
+        font: var(--type-label-medium);
         font-variant-numeric: tabular-nums;
+        white-space: nowrap;
         cursor: pointer;
+        overflow: hidden;
+        isolation: isolate;
         transition:
-          background 0.14s ease,
-          color 0.14s ease;
+          background 0.16s var(--ease-standard),
+          border-color 0.16s var(--ease-standard),
+          color 0.16s var(--ease-standard);
       }
 
-      .chip:hover {
-        background: #e8eddf;
+      .chip::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: currentColor;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.14s var(--ease-standard);
+      }
+
+      .chip:hover::before {
+        opacity: 0.08;
       }
 
       .chip[aria-pressed='true'] {
-        border-color: var(--ink);
-        background: var(--ink);
-        color: var(--lime);
+        border-color: transparent;
+        background: var(--secondary-container);
+        color: var(--on-secondary-container);
+        padding-left: 9px;
       }
 
-      /* the preset list box only exists where the chips do not fit */
+      .chip__icon {
+        display: none;
+        width: 16px;
+        height: 16px;
+      }
+
+      .chip[aria-pressed='true'] .chip__icon {
+        display: block;
+      }
+
+      /* the preset list box is not used in the side panel */
       choice-picker[layout='presets'] {
         display: none;
       }
 
+      .setting--format choice-picker {
+        width: 100%;
+      }
+
       .settings__end {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-left: auto;
+        margin-top: auto;
+        padding-top: 4px;
       }
 
-      .iconbtn--reset {
-        margin-left: -6px;
+      .btn--add {
+        width: 100%;
+        height: 56px;
+        gap: 10px;
+        border-radius: var(--shape-xl);
+        background: var(--primary-container);
+        color: var(--on-primary-container);
+        font: var(--type-title-medium);
+        letter-spacing: 0;
       }
 
-      .iconbtn--reset:hover {
-        color: var(--ink);
+      .btn--add .icon {
+        width: 22px;
+        height: 22px;
       }
 
-      @media (max-width: 1060px) {
+      @media (max-width: 940px) {
         .settings {
-          flex-wrap: wrap;
-          gap: 10px 18px;
-        }
-
-        .settings__end {
-          margin-left: auto;
-        }
-      }
-
-      @media (max-width: 780px) {
-        .settings {
-          width: min(var(--shell), 100% - 20px);
-          margin: 10px 10px 0;
-          gap: 10px 18px;
-          padding: 10px;
-        }
-
-        .iconbtn--reset {
-          display: none;
-        }
-
-        .setting {
-          flex: 1 1 0;
-          min-width: 0;
-        }
-
-        .chips {
-          display: none;
-        }
-
-        choice-picker[layout='presets'] {
-          display: flex;
+          gap: 20px;
+          min-height: 0;
+          padding: 18px;
+          border-radius: 24px;
         }
 
         .target {
-          min-width: 0;
+          height: 84px;
         }
 
         .target__input {
-          flex: 1;
-          width: auto;
-          min-width: 0;
+          font: 500 28px/36px var(--sans);
+          padding-top: 24px;
+        }
+
+        .target__label {
+          top: 12px;
         }
 
         .settings__end {
-          order: 4;
-        }
-      }
-
-      @media (max-width: 560px) {
-        .settings {
-          align-items: flex-end;
-        }
-
-        .setting {
-          flex-direction: column;
-          align-items: stretch;
-          gap: 4px;
-        }
-
-        .setting__label {
-          font-size: 10px;
-        }
-
-        .settings__end {
-          width: 100%;
-        }
-
-        .settings__end .btn {
-          flex: 1;
-          justify-content: center;
+          margin-top: 0;
         }
       }
     `,
@@ -238,9 +273,22 @@ export class SettingsBar extends AppElement {
 
     return html`
       <section class="settings" aria-label=${strings.settings()}>
-        <div class="setting">
-          <label class="setting__label" for="target">${strings.target()}</label>
+        <div class="settings__head">
+          <h2 class="settings__title">${strings.settings()}</h2>
+          <button
+            class="iconbtn"
+            type="button"
+            aria-label=${strings.reset()}
+            title=${strings.reset()}
+            @click=${() => settings.reset()}
+          >
+            ${icon('reset')}
+          </button>
+        </div>
+
+        <div class="setting setting--target">
           <div class="target">
+            <label class="target__label" for="target">${strings.target()}</label>
             <input
               class="target__input"
               id="target"
@@ -275,7 +323,8 @@ export class SettingsBar extends AppElement {
                   aria-pressed=${String(bytes === kb * 1024)}
                   @click=${() => settings.applyPreset(kb)}
                 >
-                  ${PRESET_TEXT[kb] ?? String(kb)}
+                  ${icon('check', 'chip__icon')}
+                  <span>${PRESET_TEXT[kb] ?? String(kb)}</span>
                 </button>
               `,
             )}
@@ -295,7 +344,7 @@ export class SettingsBar extends AppElement {
           ></choice-picker>
         </div>
 
-        <div class="setting">
+        <div class="setting setting--format">
           <label class="setting__label" id="formatLabel">${strings.format()}</label>
           <choice-picker
             layout="box"
@@ -306,18 +355,8 @@ export class SettingsBar extends AppElement {
           ></choice-picker>
         </div>
 
-        <button
-          class="iconbtn iconbtn--reset"
-          type="button"
-          aria-label=${strings.reset()}
-          title=${strings.reset()}
-          @click=${() => settings.reset()}
-        >
-          ${icon('reset')}
-        </button>
-
         <div class="settings__end">
-          <button class="btn btn--ink" type="button" @click=${this.requestFiles}>
+          <button class="btn btn--add" type="button" @click=${this.requestFiles}>
             ${icon('plus', 'icon')}
             <span>${strings.add()}</span>
           </button>

@@ -35,33 +35,53 @@ export class ChoicePicker extends LitElement {
       }
 
       .pick__btn {
+        position: relative;
         display: flex;
         align-items: center;
-        gap: 3px;
-        height: 28px;
-        padding: 0 5px 0 8px;
-        border: 1px solid transparent;
-        border-radius: var(--r-md);
+        gap: 2px;
+        height: 40px;
+        padding: 0 4px 0 12px;
+        border: 0;
+        border-radius: var(--shape-full);
         background: transparent;
-        color: var(--ink-2);
-        font: inherit;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
+        color: var(--on-surface-variant);
+        font: var(--type-label-large);
+        letter-spacing: 0.2px;
         cursor: pointer;
         touch-action: manipulation;
+        overflow: hidden;
+        isolation: isolate;
+        transition:
+          background 0.16s var(--ease-standard),
+          color 0.16s var(--ease-standard),
+          box-shadow 0.16s var(--ease-standard);
       }
 
-      .pick__btn:hover,
+      .pick__btn::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: currentColor;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.14s var(--ease-standard);
+      }
+
+      .pick__btn:hover::before,
+      .pick__btn:focus-visible::before {
+        opacity: 0.08;
+      }
+
       .pick__btn[aria-expanded='true'] {
-        border-color: var(--line-2);
-        background: var(--surface-3);
+        background: var(--surface-container-high);
+        color: var(--on-surface);
       }
 
       .pick__chevron {
-        width: 13px;
-        height: 13px;
-        transition: transform 0.16s ease;
+        width: 18px;
+        height: 18px;
+        flex: none;
+        transition: transform 0.25s var(--ease-emphasized);
       }
 
       .pick__btn[aria-expanded='true'] .pick__chevron {
@@ -70,51 +90,62 @@ export class ChoicePicker extends LitElement {
 
       .pick__menu {
         position: absolute;
-        top: calc(100% + 6px);
+        top: calc(100% + 8px);
         right: 0;
         z-index: 30;
-        min-width: 148px;
+        min-width: 160px;
         margin: 0;
-        padding: 4px;
+        padding: 8px;
         list-style: none;
-        background: var(--surface);
-        border: 1px solid var(--line-2);
-        border-radius: 10px;
-        box-shadow: 0 14px 30px rgba(17, 21, 19, 0.12);
+        background: var(--surface-container);
+        border-radius: var(--shape-md);
+        box-shadow: var(--elev-2);
+        transform-origin: top right;
+        animation: menu-in 0.18s var(--ease-emphasized);
       }
 
       .pick__menu[hidden] {
         display: none;
       }
 
+      @keyframes menu-in {
+        from {
+          opacity: 0;
+          transform: scale(0.92) translateY(-4px);
+        }
+      }
+
       .pick__opt {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        padding: 7px 8px;
-        border-radius: 6px;
-        color: var(--ink-2);
-        font-size: 13px;
+        gap: 16px;
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: var(--shape-sm);
+        color: var(--on-surface);
+        font: var(--type-body-medium);
         white-space: nowrap;
         cursor: pointer;
+        transition: background 0.14s var(--ease-standard);
       }
 
       .pick__opt:hover,
       .pick__opt:focus-visible {
-        background: var(--surface-3);
+        background: color-mix(in srgb, var(--on-surface) 8%, transparent);
         outline: none;
       }
 
       .pick__opt[aria-selected='true'] {
-        color: var(--ink);
-        font-weight: 600;
+        background: var(--secondary-container);
+        color: var(--on-secondary-container);
+        font-weight: 500;
       }
 
       .pick__opt svg {
-        width: 14px;
-        height: 14px;
-        color: var(--green);
+        width: 18px;
+        height: 18px;
+        color: var(--on-secondary-container);
         opacity: 0;
       }
 
@@ -122,68 +153,99 @@ export class ChoicePicker extends LitElement {
         opacity: 1;
       }
 
-      /* boxed variant: the format and preset controls */
+      /* boxed variant: the format select in the settings panel */
+      :host([layout='box']),
+      :host([layout='presets']) {
+        display: block;
+        width: 100%;
+      }
+
       :host([layout='box']) .pick__btn,
       :host([layout='presets']) .pick__btn {
-        height: 30px;
-        padding: 0 6px 0 9px;
-        border-color: var(--line-2);
-        border-radius: var(--r-sm);
-        background: var(--surface);
-        color: var(--ink);
-        font-size: 12.5px;
-        font-weight: 500;
+        width: 100%;
+        height: 56px;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 0 14px 0 16px;
+        border-radius: var(--shape-lg);
+        background: transparent;
+        box-shadow: inset 0 0 0 1px var(--outline-variant);
+        color: var(--on-surface);
+        font: var(--type-title-medium);
         letter-spacing: 0;
       }
 
+      :host([layout='box']) .pick__btn::before,
+      :host([layout='presets']) .pick__btn::before {
+        display: none;
+      }
+
       :host([layout='box']) .pick__btn:hover,
+      :host([layout='presets']) .pick__btn:hover {
+        box-shadow: inset 0 0 0 1px var(--on-surface-variant);
+      }
+
       :host([layout='box']) .pick__btn[aria-expanded='true'],
-      :host([layout='presets']) .pick__btn:hover,
       :host([layout='presets']) .pick__btn[aria-expanded='true'] {
-        border-color: var(--line-2);
-        background: var(--surface-3);
+        background: transparent;
+        color: var(--primary);
+        box-shadow: inset 0 0 0 2px var(--primary);
       }
 
       :host([layout='box']) .pick__chevron,
       :host([layout='presets']) .pick__chevron {
-        width: 14px;
-        height: 14px;
-        color: var(--muted);
+        width: 20px;
+        height: 20px;
+        color: currentColor;
       }
 
-      /* unit variant: sits inside the target field */
+      :host([layout='box']) .pick__menu,
+      :host([layout='presets']) .pick__menu {
+        left: 0;
+        right: 0;
+        min-width: 0;
+        transform-origin: top center;
+      }
+
+      /* unit variant: the tonal pill inside the large target field */
       :host([layout='unit']) {
         height: 100%;
       }
 
       :host([layout='unit']) .pick__btn {
-        height: 100%;
-        gap: 2px;
-        padding: 0 3px 0 6px;
-        border: 0;
-        border-left: 1px solid var(--line);
-        border-radius: 0 calc(var(--r-sm) - 1px) calc(var(--r-sm) - 1px) 0;
-        background: var(--surface-2);
-        color: var(--ink-2);
-        font: 500 11px/1 var(--mono);
-        letter-spacing: 0.04em;
+        height: 40px;
+        gap: 0;
+        padding: 0 6px 0 14px;
+        border-radius: var(--shape-full);
+        background: var(--surface-container-high);
+        color: var(--on-surface-variant);
+        font: var(--type-label-large);
+        letter-spacing: 0.2px;
       }
 
-      :host([layout='unit']) .pick__btn:hover,
+      :host([layout='unit']) .pick__btn:hover {
+        background: var(--surface-container-highest);
+      }
+
+      :host([layout='unit']) .pick__btn::before {
+        display: none;
+      }
+
       :host([layout='unit']) .pick__btn[aria-expanded='true'] {
-        background: var(--surface-3);
+        background: var(--secondary-container);
+        color: var(--on-secondary-container);
       }
 
       :host([layout='unit']) .pick__chevron {
-        width: 11px;
-        height: 11px;
-        color: var(--muted);
+        width: 18px;
+        height: 18px;
       }
 
       :host([layout='unit']) .pick__menu {
-        left: 0;
-        right: auto;
-        min-width: 96px;
+        left: auto;
+        right: 0;
+        min-width: 108px;
+        transform-origin: top right;
       }
     `,
   ]

@@ -1,8 +1,8 @@
 import { css } from 'lit'
 
 /* Shared across the components: the reset every shadow root needs, and the
-   controls that show up in more than one of them. Tokens live in base.css and
-   reach every shadow root through inheritance. */
+   Material 3 controls that show up in more than one of them. Tokens live in
+   base.css and reach every shadow root through inheritance. */
 
 export const reset = css`
   *,
@@ -26,7 +26,7 @@ export const reset = css`
   }
 
   :focus-visible {
-    outline: 2px solid var(--ink);
+    outline: 3px solid var(--primary);
     outline-offset: 2px;
   }
 
@@ -55,85 +55,90 @@ export const visuallyHidden = css`
 `
 
 export const controls = css`
+  /* Material 3 buttons: filled (--ink), filled tonal (--lime), outlined (--soft) */
   .btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    height: 32px;
-    padding: 0 12px;
-    border: 1px solid var(--line-2);
-    border-radius: var(--r-sm);
-    background: var(--surface);
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: -0.005em;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: var(--shape-full);
+    background: transparent;
+    color: var(--primary);
+    font: var(--type-label-large);
+    letter-spacing: 0.1px;
     white-space: nowrap;
     cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
     transition:
-      background 0.14s ease,
-      border-color 0.14s ease,
-      transform 0.14s ease;
+      background 0.18s var(--ease-standard),
+      border-color 0.18s var(--ease-standard),
+      box-shadow 0.18s var(--ease-standard);
   }
 
-  .btn:hover:not(:disabled) {
-    background: var(--surface-3);
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.14s var(--ease-standard);
   }
 
-  .btn:active:not(:disabled) {
-    transform: translateY(1px);
+  .btn:hover:not(:disabled)::before {
+    opacity: 0.08;
+  }
+
+  .btn:focus-visible::before,
+  .btn:active:not(:disabled)::before {
+    opacity: 0.12;
   }
 
   .btn:disabled {
     cursor: not-allowed;
-    border-color: var(--line);
-    background: var(--surface-3);
-    color: var(--muted);
-    opacity: 1;
+    background: color-mix(in srgb, var(--on-surface) 12%, transparent);
+    color: color-mix(in srgb, var(--on-surface) 38%, transparent);
   }
 
   .btn .icon {
-    width: 15px;
-    height: 15px;
+    width: 18px;
+    height: 18px;
   }
 
   .btn--ink {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: #fff;
-  }
-
-  .btn--ink:hover:not(:disabled) {
-    background: #232925;
-    border-color: #232925;
+    background: var(--primary);
+    color: var(--on-primary);
   }
 
   .btn--lime {
-    border-color: var(--lime-2);
-    background: var(--lime);
-    color: var(--lime-ink);
-  }
-
-  .btn--lime:hover:not(:disabled) {
-    background: var(--lime-2);
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
   }
 
   .btn--soft {
-    border-color: var(--line-2);
-    background: var(--surface);
-    color: var(--ink-2);
+    border: 1px solid var(--outline);
+    background: transparent;
+    color: var(--primary);
   }
 
   .btn--soft:hover:not(:disabled) {
-    background: var(--surface-3);
-    color: var(--ink);
+    border-color: var(--primary);
+  }
+
+  .btn--soft:disabled {
+    border-color: transparent;
+    background: transparent;
   }
 
   .btn--icon {
-    width: 32px;
+    width: 40px;
     padding: 0;
-    justify-content: center;
-    color: var(--ink-2);
+    border-radius: 50%;
   }
 
   .btn--icon .icon {
@@ -141,60 +146,85 @@ export const controls = css`
     height: 20px;
   }
 
+  .btn--soft.btn--icon {
+    border-color: transparent;
+    color: var(--on-surface-variant);
+  }
+
+  /* Material 3 standard icon button */
   .iconbtn {
+    position: relative;
     display: inline-grid;
     place-items: center;
-    width: 30px;
-    height: 30px;
+    width: 40px;
+    height: 40px;
     padding: 0;
-    border: 1px solid transparent;
-    border-radius: var(--r-sm);
+    border: 0;
+    border-radius: 50%;
     background: transparent;
-    color: var(--ink-2);
+    color: var(--on-surface-variant);
     cursor: pointer;
-    transition:
-      background 0.14s ease,
-      color 0.14s ease;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.14s var(--ease-standard);
+  }
+
+  .iconbtn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.14s var(--ease-standard);
+  }
+
+  .iconbtn:hover:not(:disabled)::before {
+    opacity: 0.08;
+  }
+
+  .iconbtn:focus-visible::before,
+  .iconbtn:active:not(:disabled)::before {
+    opacity: 0.12;
+  }
+
+  .iconbtn:disabled {
+    color: color-mix(in srgb, var(--on-surface) 38%, transparent);
+    cursor: not-allowed;
   }
 
   .iconbtn svg {
-    width: 17px;
-    height: 17px;
-  }
-
-  .iconbtn:hover:not(:disabled) {
-    background: var(--surface-3);
-    color: var(--ink);
+    width: 20px;
+    height: 20px;
   }
 
   .iconbtn--sm {
-    width: 26px;
-    height: 26px;
+    width: 36px;
+    height: 36px;
   }
 
   .iconbtn--sm svg {
-    width: 15px;
-    height: 15px;
+    width: 18px;
+    height: 18px;
   }
 
   .linkbtn {
     padding: 0;
     border: 0;
     background: none;
-    color: var(--ink);
-    font: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--line-2);
-    text-underline-offset: 2px;
+    color: var(--primary);
+    font: var(--type-label-large);
+    text-decoration: none;
     cursor: pointer;
   }
 
   .linkbtn:hover {
-    text-decoration-color: currentColor;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .sep {
-    padding: 0 6px;
-    color: var(--line-2);
+    padding: 0 4px;
+    color: var(--outline-variant);
   }
 `

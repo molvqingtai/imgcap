@@ -37,75 +37,71 @@ export class AppBar extends AppElement {
         align-items: center;
         gap: 12px;
         height: calc(var(--bar-h) + env(safe-area-inset-top));
-        padding: env(safe-area-inset-top) 16px 0;
-        background: var(--surface);
+        padding: env(safe-area-inset-top) 24px 0;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        backdrop-filter: blur(16px);
+        transition:
+          background 0.2s var(--ease-standard),
+          box-shadow 0.2s var(--ease-standard);
       }
 
       :host([stuck]) .bar {
-        box-shadow:
-          0 1px 0 var(--line),
-          var(--shadow-2);
+        background: var(--surface-container);
+        box-shadow: var(--elev-1);
       }
 
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 12px;
+        border-radius: var(--shape-md);
         text-decoration: none;
       }
 
       .brand__mark {
         display: grid;
         place-items: center;
-        width: 36px;
-        height: 36px;
+        width: 40px;
+        height: 40px;
       }
 
       .brand__mark svg {
-        width: 36px;
-        height: 36px;
+        width: 40px;
+        height: 40px;
       }
 
       .brand__word {
-        font-size: 14px;
-        font-weight: 600;
-        letter-spacing: -0.015em;
-      }
-
-      .bar__rule {
-        width: 1px;
-        height: 16px;
-        background: var(--line);
+        font: var(--type-title-large);
+        letter-spacing: -0.2px;
+        color: var(--on-surface);
       }
 
       .bar__note {
-        font: 400 12px/1 var(--mono);
-        color: var(--muted);
-        letter-spacing: 0.01em;
+        margin-left: 2px;
+        padding: 6px 12px;
+        border-radius: var(--shape-full);
+        background: var(--surface-container-low);
+        color: var(--on-surface-variant);
+        font: var(--type-label-medium);
+        letter-spacing: 0.2px;
+        white-space: nowrap;
       }
 
       .bar__end {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 4px;
         margin-left: auto;
-      }
-
-      .bar__credit {
-        margin-right: 4px;
-        font: 400 11px/1 var(--mono);
-        color: var(--muted);
       }
 
       @media (max-width: 780px) {
         .bar {
-          padding: 0 10px;
+          padding-left: 12px;
+          padding-right: 8px;
           gap: 8px;
         }
 
-        .bar__note,
-        .bar__credit,
-        .bar__rule {
+        .bar__note {
           display: none;
         }
       }
@@ -132,11 +128,9 @@ export class AppBar extends AppElement {
           <span class="brand__mark">${brandMark()}</span>
           <span class="brand__word">ImgCap</span>
         </a>
-        <span class="bar__rule" aria-hidden="true"></span>
         <span class="bar__note">${strings.note()}</span>
 
         <div class="bar__end">
-          <span class="bar__credit">by molvqingtai</span>
           <a
             class="iconbtn"
             href="https://github.com/molvqingtai/imgcap"

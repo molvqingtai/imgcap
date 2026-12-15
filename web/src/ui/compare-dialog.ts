@@ -27,32 +27,32 @@ export class CompareDialog extends AppElement {
     controls,
     css`
       .modal {
-        width: min(880px, calc(100vw - 32px));
-        max-height: calc(100svh - 40px);
+        width: min(900px, calc(100vw - 32px));
+        max-height: calc(100svh - 32px);
         padding: 0;
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        background: var(--surface);
-        color: var(--ink);
-        box-shadow: var(--shadow-3);
+        border: 0;
+        border-radius: var(--shape-2xl);
+        background: var(--surface-container-high);
+        color: var(--on-surface);
+        box-shadow: var(--elev-3);
         overflow: hidden;
       }
 
       .modal::backdrop {
-        background: rgb(17 21 19 / 38%);
-        backdrop-filter: blur(3px);
+        background: color-mix(in srgb, var(--scrim) 34%, transparent);
+        backdrop-filter: blur(4px);
       }
 
       .modal[open] {
         display: flex;
         flex-direction: column;
-        animation: pop 0.16s ease-out;
+        animation: dialog-in 0.22s var(--ease-emphasized);
       }
 
-      @keyframes pop {
+      @keyframes dialog-in {
         from {
           opacity: 0;
-          transform: translateY(6px) scale(0.99);
+          transform: translateY(10px) scale(0.96);
         }
       }
 
@@ -60,40 +60,48 @@ export class CompareDialog extends AppElement {
         display: flex;
         align-items: flex-start;
         gap: 12px;
-        padding: 14px 14px 12px 18px;
-        border-bottom: 1px solid var(--line);
+        padding: 20px 16px 14px 24px;
       }
 
       .modal__title {
         min-width: 0;
+        flex: 1;
       }
 
       .modal__title h2 {
         margin: 0;
         overflow: hidden;
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: -0.015em;
+        color: var(--on-surface);
+        font: var(--type-title-large);
+        letter-spacing: -0.2px;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
 
       .modal__sub {
-        margin: 2px 0 0;
-        font: 400 11px/1.4 var(--mono);
-        color: var(--muted);
+        margin: 4px 0 0;
+        color: var(--on-surface-variant);
+        font: var(--type-body-medium);
       }
 
       .modal__head .iconbtn {
+        flex: none;
         margin-left: auto;
+        margin-top: -4px;
       }
 
       .cmp {
         --pos: 50%;
         position: relative;
         flex: 0 1 auto;
-        height: clamp(220px, 52svh, 460px);
-        background: repeating-conic-gradient(#f2f5ec 0% 25%, #fdfefb 0% 50%) 50% / 14px 14px;
+        height: clamp(220px, 50svh, 460px);
+        margin: 0 20px;
+        border-radius: var(--shape-lg);
+        background: repeating-conic-gradient(
+            var(--surface-container-low) 0% 25%,
+            var(--surface-container-lowest) 0% 50%
+          )
+          50% / 16px 16px;
         overflow: hidden;
         touch-action: none;
       }
@@ -115,25 +123,25 @@ export class CompareDialog extends AppElement {
 
       .cmp__tag {
         position: absolute;
-        top: 10px;
+        top: 12px;
         z-index: 2;
-        padding: 3px 7px;
-        border-radius: 5px;
-        background: rgb(255 255 255 / 92%);
-        box-shadow: var(--shadow-1);
-        font: 500 10px/1.6 var(--mono);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: var(--ink-2);
+        padding: 6px 12px;
+        border-radius: var(--shape-full);
+        background: color-mix(in srgb, var(--surface-container-lowest) 88%, transparent);
+        box-shadow: var(--elev-1);
+        color: var(--on-surface);
+        font: var(--type-label-medium);
+        letter-spacing: 0.2px;
         pointer-events: none;
+        backdrop-filter: blur(8px);
       }
 
       .cmp__tag--a {
-        left: 10px;
+        left: 12px;
       }
 
       .cmp__tag--b {
-        right: 10px;
+        right: 12px;
       }
 
       .cmp__line {
@@ -144,8 +152,8 @@ export class CompareDialog extends AppElement {
         z-index: 2;
         width: 2px;
         margin-left: -1px;
-        background: var(--surface);
-        box-shadow: 0 0 0 1px rgb(17 21 19 / 12%);
+        background: var(--surface-container-lowest);
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--scrim) 14%, transparent);
         pointer-events: none;
       }
 
@@ -155,13 +163,14 @@ export class CompareDialog extends AppElement {
         left: 50%;
         display: grid;
         place-items: center;
-        width: 34px;
-        height: 34px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
-        background: var(--surface);
+        background: var(--surface-container-lowest);
+        color: var(--primary);
         box-shadow:
-          0 1px 3px rgb(17 21 19 / 22%),
-          0 0 0 1px rgb(17 21 19 / 6%);
+          0 0 0 1px color-mix(in srgb, var(--scrim) 8%, transparent),
+          var(--elev-2);
         transform: translate(-50%, -50%);
       }
 
@@ -171,17 +180,17 @@ export class CompareDialog extends AppElement {
         position: absolute;
         width: 0;
         height: 0;
-        border-block: 4px solid transparent;
+        border-block: 5px solid transparent;
       }
 
       .cmp__handle::before {
-        left: 8px;
-        border-right: 5px solid var(--ink-2);
+        left: 9px;
+        border-right: 6px solid currentColor;
       }
 
       .cmp__handle::after {
-        right: 8px;
-        border-left: 5px solid var(--ink-2);
+        right: 9px;
+        border-left: 6px solid currentColor;
       }
 
       .cmp__range {
@@ -199,41 +208,46 @@ export class CompareDialog extends AppElement {
 
       .stats {
         display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 1px;
-        margin: 0;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.45fr) minmax(
+            0,
+            1.15fr
+          ) minmax(0, 0.9fr) minmax(0, 0.9fr);
+        gap: 8px;
+        margin: 18px 20px 0;
         padding: 0;
-        border-top: 1px solid var(--line);
-        background: var(--line);
+        border: 0;
+        background: none;
       }
 
       .stat {
         display: grid;
-        gap: 3px;
-        padding: 11px 12px;
-        background: var(--surface);
+        align-content: start;
+        gap: 4px;
+        min-width: 0;
+        padding: 12px;
+        border-radius: var(--shape-md);
+        background: var(--surface-container-low);
       }
 
       .stat dt {
-        font: 500 10px/1 var(--sans);
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-        color: var(--muted);
+        color: var(--on-surface-variant);
+        font: var(--type-label-medium);
+        letter-spacing: 0.2px;
       }
 
       .stat dd {
         margin: 0;
-        font: 500 13px/1 var(--mono);
+        color: var(--on-surface);
+        font: 500 13px/18px var(--mono);
         font-variant-numeric: tabular-nums;
-        color: var(--ink);
       }
 
       .stat dd.good {
-        color: var(--lime-ink);
+        color: var(--primary);
       }
 
       .stat dd.warn {
-        color: var(--danger);
+        color: var(--error);
       }
 
       .modal__foot {
@@ -241,34 +255,35 @@ export class CompareDialog extends AppElement {
         align-items: center;
         justify-content: flex-end;
         gap: 8px;
-        padding: 12px 14px 12px 18px;
-        border-top: 1px solid var(--line);
-        background: var(--surface-2);
+        padding: 18px 20px 20px;
       }
 
       @media (max-width: 780px) {
-        .stats {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
         .modal {
           width: calc(100vw - 16px);
           max-height: calc(100svh - 16px);
         }
 
-        .modal__head,
-        .modal__foot {
-          padding-left: 14px;
-        }
-
-        .modal__foot .btn--ink {
-          flex: 1;
-          justify-content: center;
+        .modal__head {
+          padding: 18px 12px 12px 20px;
         }
 
         .cmp {
-          min-height: 200px;
-          max-height: 46svh;
+          height: clamp(200px, 46svh, 420px);
+          margin: 0 14px;
+        }
+
+        .stats {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          margin: 14px 14px 0;
+        }
+
+        .modal__foot {
+          padding: 16px 14px 16px;
+        }
+
+        .modal__foot .btn {
+          flex: 1;
         }
       }
     `,

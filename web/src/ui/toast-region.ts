@@ -19,36 +19,62 @@ export class ToastRegion extends LitElement {
     css`
       .toasts {
         position: fixed;
-        bottom: 20px;
+        bottom: 24px;
         left: 50%;
         z-index: 60;
         display: grid;
         gap: 8px;
         justify-items: center;
+        width: max-content;
+        max-width: calc(100vw - 32px);
         transform: translateX(-50%);
         pointer-events: none;
       }
 
       .toast {
-        padding: 9px 14px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: var(--surface);
-        box-shadow: var(--shadow-2);
-        font-size: 12.5px;
-        color: var(--ink);
-        animation: toast-in 0.18s ease-out;
-        transition: opacity 0.22s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 100%;
+        padding: 14px 18px;
+        border-radius: var(--shape-md);
+        background: var(--inverse-surface);
+        color: var(--inverse-on-surface);
+        box-shadow: var(--elev-3);
+        font: var(--type-body-medium);
+        letter-spacing: 0.25px;
+        animation: toast-in 0.24s var(--ease-emphasized);
+        transition:
+          opacity 0.2s var(--ease-standard),
+          transform 0.2s var(--ease-standard);
+      }
+
+      .toast::before {
+        content: '';
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--inverse-primary);
+      }
+
+      .toast--warn::before {
+        background: var(--primary-container);
+      }
+
+      .toast--error::before {
+        background: var(--error-container);
       }
 
       .toast.is-leaving {
         opacity: 0;
+        transform: translateY(8px);
       }
 
       @keyframes toast-in {
         from {
           opacity: 0;
-          transform: translateY(6px);
+          transform: translateY(14px) scale(0.96);
         }
       }
     `,

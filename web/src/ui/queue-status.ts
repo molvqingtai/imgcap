@@ -26,24 +26,36 @@ export class QueueStatus extends AppElement {
         display: flex;
         align-items: center;
         gap: 16px;
-        min-height: 50px;
-        padding: 8px 10px 8px 14px;
-        border-top: 1px solid var(--line);
-        background: var(--surface-2);
+        min-height: 72px;
+        padding: 12px 16px 12px 24px;
+        border-top: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
+        background: var(--surface-container-low);
       }
 
       .status__summary {
         display: flex;
         align-items: baseline;
-        gap: 10px;
+        gap: 12px;
         min-width: 0;
-        font-size: 12px;
       }
 
       .status__count {
-        font-weight: 500;
-        color: var(--ink);
+        display: inline-flex;
+        align-items: baseline;
+        gap: 6px;
+        color: var(--on-surface);
+        font: var(--type-title-small);
         white-space: nowrap;
+      }
+
+      .status__count .count__word {
+        color: var(--on-surface-variant);
+        font: var(--type-body-medium);
+      }
+
+      .status__count > span:last-child {
+        color: var(--on-surface-variant);
+        font: var(--type-body-medium);
       }
 
       .status__totals {
@@ -51,48 +63,57 @@ export class QueueStatus extends AppElement {
         align-items: center;
         gap: 6px;
         overflow: hidden;
-        font: 400 11.5px/1 var(--mono);
-        color: var(--muted);
+        color: var(--on-surface-variant);
+        font: 400 12px/16px var(--mono);
         white-space: nowrap;
         text-overflow: ellipsis;
       }
 
       .status__totals .arrow {
-        color: var(--line-2);
+        color: var(--outline);
       }
 
       .status__totals .saved {
-        padding: 2px 5px;
-        border-radius: 4px;
-        background: var(--lime-soft);
-        color: var(--lime-ink);
+        padding: 4px 8px;
+        border-radius: var(--shape-sm);
+        background: var(--primary-container);
+        color: var(--on-primary-container);
         font-weight: 500;
       }
 
       .status__totals .larger {
-        padding: 2px 5px;
-        border-radius: 4px;
-        background: var(--danger-soft);
-        color: var(--danger);
+        padding: 4px 8px;
+        border-radius: var(--shape-sm);
+        background: var(--error-container);
+        color: var(--on-error-container);
         font-weight: 500;
       }
 
       .status__totals .failed {
-        color: var(--danger);
+        color: var(--error);
       }
 
       .status__actions {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
         margin-left: auto;
+      }
+
+      .status__actions .btn {
+        padding: 0 20px;
+      }
+
+      .status__actions .btn--icon {
+        width: 40px;
+        padding: 0;
       }
 
       @media (max-width: 780px) {
         .status {
           flex-wrap: wrap;
-          gap: 8px 12px;
-          padding: 10px;
+          gap: 10px 12px;
+          padding: 12px 14px;
         }
 
         .status__totals .arrow,
@@ -128,7 +149,7 @@ export class QueueStatus extends AppElement {
 
         .status__actions .btn {
           flex: 1;
-          justify-content: center;
+          padding: 0 12px;
         }
 
         .status__actions .btn--icon {
