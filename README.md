@@ -1,4 +1,4 @@
-# ImgCap
+<img src="site/logo-lockup.svg" width="240" height="63" alt="ImgCap">
 
 Automatically compress images to approximate target file size using binary search algorithm.
 
