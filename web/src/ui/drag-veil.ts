@@ -7,7 +7,7 @@ import { reset } from './styles'
 export class DragVeil extends LitElement {
   static properties = {
     active: { type: Boolean, reflect: true },
-    i18n: { attribute: false }
+    i18n: { attribute: false },
   }
 
   static styles = [
@@ -54,7 +54,7 @@ export class DragVeil extends LitElement {
         font: 400 11px/1 var(--mono);
         color: var(--muted);
       }
-    `
+    `,
   ]
 
   active = false

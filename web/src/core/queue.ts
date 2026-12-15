@@ -30,7 +30,7 @@ export class Queue {
   constructor(
     private settings: Settings,
     private i18n: I18n,
-    private hooks: QueueHooks
+    private hooks: QueueHooks,
   ) {}
 
   subscribe(listener: () => void): () => void {
@@ -78,7 +78,7 @@ export class Queue {
         thumbUrl: '',
         outUrl: '',
         previewUrl: '',
-        removed: false
+        removed: false,
       }
 
       if (!SUPPORTED_TYPES.includes(item.type)) {
@@ -223,7 +223,10 @@ export class Queue {
     if (!SUPPORTED_TYPES.includes(item.type)) return
 
     try {
-      const bitmap = await createImageBitmap(item.file, { resizeWidth: THUMB_WIDTH, resizeQuality: 'low' })
+      const bitmap = await createImageBitmap(item.file, {
+        resizeWidth: THUMB_WIDTH,
+        resizeQuality: 'low',
+      })
       const canvas = new OffscreenCanvas(bitmap.width, bitmap.height)
       canvas.getContext('2d')?.drawImage(bitmap, 0, 0)
       bitmap.close()
@@ -269,7 +272,7 @@ export class Queue {
       const used = new Set<string>()
       const entries = ready.map((item) => ({
         name: uniqueName(sanitizeName(this.fileName(item)), used),
-        blob: item.result!.blob
+        blob: item.result!.blob,
       }))
 
       const zip = await buildZip(entries, (done, total) => {
@@ -281,7 +284,10 @@ export class Queue {
       const suffix = skipped ? this.i18n.t('packedSuffix', { n: skipped }) : ''
       this.hooks.toast(this.i18n.t('packed', { n: entries.length, suffix }))
     } catch (error) {
-      this.hooks.toast(this.i18n.t('zipFailed', { msg: (error as Error)?.message || 'unknown' }), 'error')
+      this.hooks.toast(
+        this.i18n.t('zipFailed', { msg: (error as Error)?.message || 'unknown' }),
+        'error',
+      )
     } finally {
       this.zipping = false
       this.packing = null

@@ -13,11 +13,11 @@ export default defineConfig([
       cleanDir: true,
       format: 'esm',
       minify: true,
-      entryFileNames: (chunk) => (chunk.name === 'index' ? '[name]-[hash].js' : `${chunk.name}.js`)
-    }
+      entryFileNames: (chunk) => (chunk.name === 'index' ? '[name]-[hash].js' : `${chunk.name}.js`),
+    },
   },
   {
     input: { worker: 'src/core/worker.ts' },
-    output: { dir: 'dist', format: 'esm', minify: true, entryFileNames: 'worker.js' }
-  }
+    output: { dir: 'dist', format: 'esm', minify: true, entryFileNames: 'worker.js' },
+  },
 ])

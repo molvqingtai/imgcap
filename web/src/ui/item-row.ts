@@ -11,7 +11,7 @@ const STATUS_KEYS: Record<string, string> = {
   working: 'working',
   done: 'done',
   stale: 'outdated',
-  error: 'failed'
+  error: 'failed',
 }
 
 interface Part {
@@ -25,7 +25,7 @@ export class ItemRow extends LitElement {
     item: { attribute: false },
     queue: { attribute: false },
     i18n: { attribute: false },
-    loaded: { state: true }
+    loaded: { state: true },
   }
 
   static styles = [
@@ -342,7 +342,7 @@ export class ItemRow extends LitElement {
           min-width: 46px;
         }
       }
-    `
+    `,
   ]
 
   item!: Item
@@ -409,17 +409,19 @@ export class ItemRow extends LitElement {
         @click=${this.openCompare}
       >
         <span class="item__thumb">
-          ${item.thumbUrl
-            ? html`<img
-                alt=""
-                loading="lazy"
-                decoding="async"
-                src=${item.thumbUrl}
-                class=${this.loaded ? 'is-loaded' : ''}
-                @load=${() => (this.loaded = true)}
-                @error=${this.onThumbError}
-              />`
-            : nothing}
+          ${
+            item.thumbUrl
+              ? html`<img
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  src=${item.thumbUrl}
+                  class=${this.loaded ? 'is-loaded' : ''}
+                  @load=${() => (this.loaded = true)}
+                  @error=${this.onThumbError}
+                />`
+              : nothing
+          }
         </span>
         <span class="item__body">
           <span class="item__name">${item.name}</span>
@@ -427,7 +429,7 @@ export class ItemRow extends LitElement {
             ${this.describe().map((part) =>
               part.className
                 ? html`<span class=${part.className}>${part.text}</span>`
-                : html`<span>${part.text}</span>`
+                : html`<span>${part.text}</span>`,
             )}
           </span>
         </span>
@@ -485,18 +487,19 @@ export class ItemRow extends LitElement {
 
     if (item.state === 'done' && item.result) {
       const result = item.result
-      const resized = result.width !== result.originalWidth || result.height !== result.originalHeight
+      const resized =
+        result.width !== result.originalWidth || result.height !== result.originalHeight
       const inputLabel = prettyType(item.type)
       const outputLabel = prettyType(result.type)
       const parts: Part[] = [
         { text: `${result.width}×${result.height}` },
-        { text: inputLabel === outputLabel ? outputLabel : `${inputLabel} → ${outputLabel}` }
+        { text: inputLabel === outputLabel ? outputLabel : `${inputLabel} → ${outputLabel}` },
       ]
 
       if (resized) {
         parts.push({
           text: t('metaFrom', { w: result.originalWidth, h: result.originalHeight }),
-          className: 'meta-from'
+          className: 'meta-from',
         })
       }
 
@@ -519,7 +522,11 @@ export class ItemRow extends LitElement {
 
   private openCompare = (): void => {
     this.dispatchEvent(
-      new CustomEvent('compare-request', { detail: { item: this.item }, bubbles: true, composed: true })
+      new CustomEvent('compare-request', {
+        detail: { item: this.item },
+        bubbles: true,
+        composed: true,
+      }),
     )
   }
 

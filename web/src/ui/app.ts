@@ -16,7 +16,7 @@ import type { ToastRegion } from './toast-region'
 /** The page: owns the store, wires the pieces, and listens for files. */
 export class ImgcapApp extends LitElement {
   static properties = {
-    dragging: { state: true }
+    dragging: { state: true },
   }
 
   static styles = [
@@ -88,7 +88,7 @@ export class ImgcapApp extends LitElement {
           width: min(var(--shell), 100% - 20px);
         }
       }
-    `
+    `,
   ]
 
   dragging = false
@@ -105,7 +105,7 @@ export class ImgcapApp extends LitElement {
     super()
     const toasts = () => this.renderRoot.querySelector<ToastRegion>('toast-region')
     this.queue = new Queue(this.settings, this.i18n, {
-      toast: (message, tone) => toasts()?.push(message, tone)
+      toast: (message, tone) => toasts()?.push(message, tone),
     })
   }
 

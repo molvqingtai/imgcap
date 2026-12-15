@@ -14,25 +14,25 @@ describe('imgcap', () => {
       const invalidBlob = new Blob(['test'], { type: 'text/plain' })
 
       await expect(imgcap(invalidBlob, { targetSize: 10000 })).rejects.toThrow(
-        'Only PNG, JPEG, WebP and AVIF images are supported.'
+        'Only PNG, JPEG, WebP and AVIF images are supported.',
       )
     })
 
     it('should throw error for zero target size', async () => {
       await expect(imgcap(testImageBlob, { targetSize: 0 })).rejects.toThrow(
-        'Target size must be at least 1KB (1024 bytes).'
+        'Target size must be at least 1KB (1024 bytes).',
       )
     })
 
     it('should throw error for negative target size', async () => {
       await expect(imgcap(testImageBlob, { targetSize: -1000 })).rejects.toThrow(
-        'Target size must be at least 1KB (1024 bytes).'
+        'Target size must be at least 1KB (1024 bytes).',
       )
     })
 
     it('should throw error for target size less than 1KB', async () => {
       await expect(imgcap(testImageBlob, { targetSize: 512 })).rejects.toThrow(
-        'Target size must be at least 1KB (1024 bytes).'
+        'Target size must be at least 1KB (1024 bytes).',
       )
     })
 
@@ -80,7 +80,7 @@ describe('imgcap', () => {
     it('should convert to specified output format', async () => {
       const result = await imgcap(testImageBlob, {
         targetSize: 10000,
-        outputType: 'image/jpeg'
+        outputType: 'image/jpeg',
       })
 
       expect(result.type).toBe('image/jpeg')
@@ -89,7 +89,7 @@ describe('imgcap', () => {
     it('should handle PNG to WebP conversion', async () => {
       const result = await imgcap(testImageBlob, {
         targetSize: 10000,
-        outputType: 'image/webp'
+        outputType: 'image/webp',
       })
 
       expect(result.type).toBe('image/webp')
@@ -161,7 +161,9 @@ describe('imgcap', () => {
 
   describe('Performance', () => {
     it('should handle concurrent compressions', async () => {
-      const promises = Array.from({ length: 3 }, (_, i) => imgcap(testImageBlob, { targetSize: 4000 + i * 1000 }))
+      const promises = Array.from({ length: 3 }, (_, i) =>
+        imgcap(testImageBlob, { targetSize: 4000 + i * 1000 }),
+      )
 
       const results = await Promise.all(promises)
 

@@ -11,7 +11,7 @@ const PRESET_TEXT: Record<number, string> = { 1024: '1 MB', 2048: '2 MB' }
 
 const UNITS: PickerOption[] = [
   { value: 'KB', label: 'KB' },
-  { value: 'MB', label: 'MB' }
+  { value: 'MB', label: 'MB' },
 ]
 
 const FORMATS: PickerOption[] = [
@@ -19,7 +19,7 @@ const FORMATS: PickerOption[] = [
   { value: 'image/webp', label: 'WebP' },
   { value: 'image/jpeg', label: 'JPG' },
   { value: 'image/png', label: 'PNG' },
-  { value: 'image/avif', label: 'AVIF' }
+  { value: 'image/avif', label: 'AVIF' },
 ]
 
 /** Target size, presets and output format — one strip above the queue. */
@@ -27,7 +27,7 @@ export class SettingsBar extends LitElement {
   static properties = {
     settings: { attribute: false },
     i18n: { attribute: false },
-    text: { state: true }
+    text: { state: true },
   }
 
   static styles = [
@@ -220,7 +220,7 @@ export class SettingsBar extends LitElement {
           justify-content: center;
         }
       }
-    `
+    `,
   ]
 
   settings!: Settings
@@ -297,14 +297,17 @@ export class SettingsBar extends LitElement {
                 >
                   ${PRESET_TEXT[kb] ?? String(kb)}
                 </button>
-              `
+              `,
             )}
           </div>
           <choice-picker
             layout="presets"
             .options=${[
               { value: '', label: t('presetNone') },
-              ...PRESETS_KB.map((kb) => ({ value: String(kb), label: `${PRESET_TEXT[kb] ?? kb} KB` }))
+              ...PRESETS_KB.map((kb) => ({
+                value: String(kb),
+                label: `${PRESET_TEXT[kb] ?? kb} KB`,
+              })),
             ]}
             .value=${preset}
             aria-label=${t('presets')}
@@ -348,13 +351,15 @@ export class SettingsBar extends LitElement {
   }
 
   private bind(): void {
-    if (!this.offSettings && this.settings) this.offSettings = this.settings.subscribe(this.onSettingsChange)
+    if (!this.offSettings && this.settings)
+      this.offSettings = this.settings.subscribe(this.onSettingsChange)
     if (!this.offI18n && this.i18n) this.offI18n = this.i18n.subscribe(() => this.requestUpdate())
   }
 
   private onSettingsChange = (): void => {
     const input = this.inputEl
-    if (!input || (this.renderRoot as ShadowRoot).activeElement !== input) this.text = this.settings.formatAmount()
+    if (!input || (this.renderRoot as ShadowRoot).activeElement !== input)
+      this.text = this.settings.formatAmount()
     this.requestUpdate()
   }
 

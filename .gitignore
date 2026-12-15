@@ -1,5 +1,5 @@
 .DS_Store
-.eslintcache
+.oxlintcache
 __screenshots__
 
 # Logs
@@ -54,8 +54,8 @@ web_modules/
 # Optional npm cache directory
 .npm
 
-# Optional eslint cache
-.eslintcache
+# Optional oxlint cache
+.oxlintcache
 
 # Optional stylelint cache
 .stylelintcache

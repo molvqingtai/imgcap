@@ -9,7 +9,7 @@ const EXTENSIONS: Record<string, string> = {
   'image/jpeg': 'jpg',
   'image/png': 'png',
   'image/webp': 'webp',
-  'image/avif': 'avif'
+  'image/avif': 'avif',
 }
 
 export const outputName = (name: string, type: string): string => {
@@ -55,7 +55,7 @@ export async function compress(file: File, settings: Messages): Promise<Result> 
       originalWidth,
       originalHeight,
       targetBytes,
-      keptOriginal: true
+      keptOriginal: true,
     }
   }
 
@@ -76,6 +76,6 @@ export async function compress(file: File, settings: Messages): Promise<Result> 
     originalWidth,
     originalHeight,
     targetBytes,
-    keptOriginal: blob === file
+    keptOriginal: blob === file,
   }
 }

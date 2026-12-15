@@ -11,7 +11,7 @@ interface Toast {
 /** Short notes at the foot of the screen: duplicates skipped, a zip packed. */
 export class ToastRegion extends LitElement {
   static properties = {
-    toasts: { state: true }
+    toasts: { state: true },
   }
 
   static styles = [
@@ -51,7 +51,7 @@ export class ToastRegion extends LitElement {
           transform: translateY(6px);
         }
       }
-    `
+    `,
   ]
 
   toasts: Toast[] = []
@@ -75,10 +75,12 @@ export class ToastRegion extends LitElement {
       <div class="toasts" aria-live="polite" aria-atomic="false">
         ${this.toasts.map(
           (toast) => html`
-            <div class="toast ${toast.tone === 'info' ? '' : `toast--${toast.tone}`} ${toast.leaving ? 'is-leaving' : ''}">
+            <div
+              class="toast ${toast.tone === 'info' ? '' : `toast--${toast.tone}`} ${toast.leaving ? 'is-leaving' : ''}"
+            >
               ${toast.message}
             </div>
-          `
+          `,
         )}
       </div>
     `

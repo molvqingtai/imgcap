@@ -6,7 +6,7 @@ import { controls, reset } from './styles'
 /** The empty state is the drop target: the whole panel takes files. */
 export class DropZone extends LitElement {
   static properties = {
-    i18n: { attribute: false }
+    i18n: { attribute: false },
   }
 
   static styles = [
@@ -110,7 +110,7 @@ export class DropZone extends LitElement {
       .drop__formats span + * {
         color: var(--muted);
       }
-    `
+    `,
   ]
 
   i18n!: I18n
@@ -149,8 +149,7 @@ export class DropZone extends LitElement {
         <p class="drop__title">${t('dropTitle')}</p>
         <p class="drop__sub">
           <span class="linkbtn">${t('dropBrowse')}</span
-          ><span class="sep" aria-hidden="true">/</span
-          ><span>${t('dropPaste')}</span>
+          ><span class="sep" aria-hidden="true">/</span><span>${t('dropPaste')}</span>
           <kbd>${icon('command')}</kbd><kbd>V</kbd>
         </p>
         <p class="drop__formats">JPG · PNG · WebP · AVIF <span>${t('upTo')}</span></p>

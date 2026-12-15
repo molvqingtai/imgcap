@@ -77,7 +77,7 @@ export const messages: Record<Lang, Record<string, Message>> = {
     statTarget: 'Target',
     savedDown: ({ size, delta }) => `−${size} · ${delta}`,
     savedUp: ({ size, delta }) => `+${size} · ${delta}`,
-    savedNone: 'none'
+    savedNone: 'none',
   },
   zh: {
     title: 'ImgCap — 图片压缩',
@@ -151,7 +151,7 @@ export const messages: Record<Lang, Record<string, Message>> = {
     statTarget: '目标',
     savedDown: ({ size, delta }) => `−${size} · ${delta}`,
     savedUp: ({ size, delta }) => `+${size} · ${delta}`,
-    savedNone: '无'
+    savedNone: '无',
   },
   ja: {
     title: 'ImgCap — 画像圧縮',
@@ -225,6 +225,6 @@ export const messages: Record<Lang, Record<string, Message>> = {
     statTarget: '目標',
     savedDown: ({ size, delta }) => `−${size} · ${delta}`,
     savedUp: ({ size, delta }) => `+${size} · ${delta}`,
-    savedNone: 'なし'
-  }
+    savedNone: 'なし',
+  },
 }

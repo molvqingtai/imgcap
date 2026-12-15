@@ -3,7 +3,8 @@ import './ui/app'
 
 /* The worker only makes sense for the page served over http(s); inside the
    extension the files are already on disk. */
-const isExtension = location.protocol === 'chrome-extension:' || location.protocol === 'moz-extension:'
+const isExtension =
+  location.protocol === 'chrome-extension:' || location.protocol === 'moz-extension:'
 
 /* The service worker is its own bundle, built beside the page. */
 const SHELL_WORKER = ['sw', 'js'].join('.')

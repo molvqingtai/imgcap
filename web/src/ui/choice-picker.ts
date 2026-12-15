@@ -21,7 +21,7 @@ export class ChoicePicker extends LitElement {
     value: { type: String },
     ariaLabel: { attribute: 'aria-label', type: String },
     layout: { type: String },
-    open: { state: true }
+    open: { state: true },
   }
 
   static styles = [
@@ -184,7 +184,7 @@ export class ChoicePicker extends LitElement {
         right: auto;
         min-width: 96px;
       }
-    `
+    `,
   ]
 
   options: PickerOption[] = []
@@ -244,7 +244,7 @@ export class ChoicePicker extends LitElement {
               <span>${option.label}</span>
               ${icon('check')}
             </li>
-          `
+          `,
         )}
       </ul>
     `
@@ -288,7 +288,9 @@ export class ChoicePicker extends LitElement {
   private choose(value: string): void {
     this.close(true)
     if (value === this.value) return
-    this.dispatchEvent(new CustomEvent('pick', { detail: { value }, bubbles: true, composed: true }))
+    this.dispatchEvent(
+      new CustomEvent('pick', { detail: { value }, bubbles: true, composed: true }),
+    )
   }
 
   private onButtonKey = (event: KeyboardEvent): void => {

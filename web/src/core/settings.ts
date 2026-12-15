@@ -114,7 +114,9 @@ export class Settings {
 
   private load(): void {
     try {
-      const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null') as Partial<SettingsValues> | null
+      const saved = JSON.parse(
+        localStorage.getItem(SETTINGS_KEY) || 'null',
+      ) as Partial<SettingsValues> | null
       if (!saved) return
       const amount = Number(saved.amount)
       if (amount > 0) this.amount = amount
@@ -127,7 +129,10 @@ export class Settings {
 
   private persist(): void {
     try {
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify({ amount: this.amount, unit: this.unit, format: this.format }))
+      localStorage.setItem(
+        SETTINGS_KEY,
+        JSON.stringify({ amount: this.amount, unit: this.unit, format: this.format }),
+      )
     } catch {
       /* private mode */
     }

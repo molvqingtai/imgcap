@@ -32,7 +32,7 @@ const [, inject] = defineProxy(
   (): Compressor => ({
     async compress() {
       throw new Error('Not implemented on the page side.')
-    }
+    },
   }),
   {
     namespace: NAMESPACE,
@@ -40,8 +40,8 @@ const [, inject] = defineProxy(
     /* A multi-megapixel encode blocks the worker's event loop, so the ping
        can go unanswered for far longer than a network timeout would allow. */
     heartbeatTimeout: 3 * 60 * 1000,
-    transfer: true
-  }
+    transfer: true,
+  },
 )
 
 interface Entry {
@@ -60,7 +60,10 @@ export class WorkerPool {
 
   async compress(file: File, options: Messages): Promise<Result> {
     this.ensure()
-    const entry = this.entries.reduce((best, item) => (item.busy < best.busy ? item : best), this.entries[0])
+    const entry = this.entries.reduce(
+      (best, item) => (item.busy < best.busy ? item : best),
+      this.entries[0],
+    )
     entry.busy++
     try {
       return await entry.proxy.compress(file, options)
@@ -85,7 +88,7 @@ export class WorkerPool {
     for (let i = 0; i < CONCURRENCY; i++) {
       const worker = new Worker(new URL(WORKER_FILE, import.meta.url), {
         type: 'module',
-        name: `imgcap-${i}`
+        name: `imgcap-${i}`,
       })
       this.entries.push({ worker, proxy: inject(new PageAdapter(worker)), busy: 0 })
     }

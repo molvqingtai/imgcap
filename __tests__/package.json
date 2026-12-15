@@ -5,7 +5,6 @@
   "main": "index.js",
   "scripts": {
     "test": "vitest --browser.headless",
-    "lint": "eslint --fix --cache",
     "check": "tsc --noEmit",
     "postinstall": "playwright install --with-deps chromium"
   },
@@ -19,13 +18,7 @@
     "vitest": "^3.2.4",
     "@vitest/browser": "^3.2.4",
     "playwright": "^1.49.1",
-    "@eslint/js": "^9.31.0",
-    "eslint": "^9.31.0",
-    "eslint-config-prettier": "^10.1.5",
-    "eslint-plugin-prettier": "^5.5.1",
-    "globals": "^16.3.0",
-    "typescript": "^5.8.3",
-    "typescript-eslint": "^8.36.0"
+    "typescript": "^5.8.3"
   },
   "publishConfig": {
     "access": "public"

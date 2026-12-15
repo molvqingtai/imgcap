@@ -1,7 +1,11 @@
 import { type ImageType } from 'imgcap'
 
 // Helper function to create a test image blob
-export const createTestImageBlob = async (width: number = 100, height: number = 100, type: ImageType = 'image/png') => {
+export const createTestImageBlob = async (
+  width: number = 100,
+  height: number = 100,
+  type: ImageType = 'image/png',
+) => {
   const canvas = new OffscreenCanvas(width, height)
   const ctx = canvas.getContext('2d')!
 

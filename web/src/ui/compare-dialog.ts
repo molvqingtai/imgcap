@@ -18,7 +18,7 @@ export class CompareDialog extends LitElement {
     item: { state: true },
     pos: { state: true },
     queue: { attribute: false },
-    i18n: { attribute: false }
+    i18n: { attribute: false },
   }
 
   static styles = [
@@ -270,7 +270,7 @@ export class CompareDialog extends LitElement {
           max-height: 46svh;
         }
       }
-    `
+    `,
   ]
 
   item: Item | null = null
@@ -304,7 +304,12 @@ export class CompareDialog extends LitElement {
     const item = this.item
 
     return html`
-      <dialog class="modal" aria-labelledby="cmpName" @click=${this.onBackdrop} @close=${this.onClose}>
+      <dialog
+        class="modal"
+        aria-labelledby="cmpName"
+        @click=${this.onBackdrop}
+        @close=${this.onClose}
+      >
         <div class="modal__head">
           <div class="modal__title">
             <h2 id="cmpName">${item.name}</h2>
@@ -339,7 +344,7 @@ export class CompareDialog extends LitElement {
                 <dt>${stat.label}</dt>
                 <dd class=${stat.tone ?? ''}>${stat.value}</dd>
               </div>
-            `
+            `,
           )}
         </dl>
 
@@ -391,20 +396,20 @@ export class CompareDialog extends LitElement {
             : saved < 0
               ? t('savedUp', { size: formatBytes(-saved), delta })
               : t('savedNone'),
-        tone: saved > 0 ? 'good' : saved < 0 ? 'warn' : ''
+        tone: saved > 0 ? 'good' : saved < 0 ? 'warn' : '',
       },
       {
         label: resized ? t('statDimensions') : t('statResolution'),
-        value: `${result.width}×${result.height}`
+        value: `${result.width}×${result.height}`,
       },
       {
         label: t('statFormat'),
         value:
           prettyType(item.type) === prettyType(result.type)
             ? prettyType(result.type)
-            : `${prettyType(item.type)} → ${prettyType(result.type)}`
+            : `${prettyType(item.type)} → ${prettyType(result.type)}`,
       },
-      { label: t('statTarget'), value: formatBytes(result.targetBytes) }
+      { label: t('statTarget'), value: formatBytes(result.targetBytes) },
     ]
   }
 

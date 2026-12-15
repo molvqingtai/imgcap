@@ -22,7 +22,7 @@ function nameRows(list: HTMLElement | null): void {
 export class QueuePanel extends LitElement {
   static properties = {
     queue: { attribute: false },
-    i18n: { attribute: false }
+    i18n: { attribute: false },
   }
 
   static styles = [
@@ -68,7 +68,7 @@ export class QueuePanel extends LitElement {
         border: 3px solid var(--surface);
         border-radius: 8px;
       }
-    `
+    `,
   ]
 
   queue!: Queue
@@ -102,9 +102,7 @@ export class QueuePanel extends LitElement {
     if (this.hasAttribute('empty') !== empty) this.toggleAttribute('empty', empty)
 
     return html`
-      ${empty
-        ? html`<drop-zone .i18n=${this.i18n}></drop-zone>`
-        : nothing}
+      ${empty ? html`<drop-zone .i18n=${this.i18n}></drop-zone>` : nothing}
       <ul class="list" role="list" aria-label=${this.i18n.t('queue')} ?hidden=${empty}>
         ${repeat(
           items,
@@ -116,7 +114,7 @@ export class QueuePanel extends LitElement {
               .queue=${this.queue}
               .i18n=${this.i18n}
             ></item-row>
-          `
+          `,
         )}
       </ul>
       <queue-status .queue=${this.queue} .i18n=${this.i18n}></queue-status>

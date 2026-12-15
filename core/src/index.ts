@@ -15,7 +15,7 @@ const compress = async (
   low: number,
   high: number,
   outputType: ImageType,
-  bestBlob?: Blob
+  bestBlob?: Blob,
 ): Promise<Blob> => {
   // Calculate the middle quality value
   const mid = (low + high) / 2
@@ -28,7 +28,17 @@ const compress = async (
   const offscreenContext = offscreenCanvas.getContext('2d')!
 
   // Draw the scaled image
-  offscreenContext.drawImage(imageBitmap, 0, 0, imageBitmap.width, imageBitmap.height, 0, 0, width, height)
+  offscreenContext.drawImage(
+    imageBitmap,
+    0,
+    0,
+    imageBitmap.width,
+    imageBitmap.height,
+    0,
+    0,
+    width,
+    height,
+  )
 
   const outputBlob = await offscreenCanvas.convertToBlob({ type: outputType, quality: mid })
 

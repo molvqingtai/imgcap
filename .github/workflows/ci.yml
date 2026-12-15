@@ -50,6 +50,8 @@ jobs:
         timeout-minutes: 10
       - run: pnpm run lint
         timeout-minutes: 10
+      - run: pnpm run format:check
+        timeout-minutes: 10
       - run: pnpm run check
 
   tests:

@@ -19,7 +19,7 @@ sw.addEventListener('install', (event) => {
     caches
       .open(CACHE)
       .then((cache) => cache.addAll(SHELL))
-      .then(() => sw.skipWaiting())
+      .then(() => sw.skipWaiting()),
   )
 })
 
@@ -29,7 +29,7 @@ sw.addEventListener('activate', (event) => {
       const keys = await caches.keys()
       await Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))
       await sw.clients.claim()
-    })()
+    })(),
   )
 })
 
@@ -56,6 +56,6 @@ sw.addEventListener('fetch', (event) => {
         }
         throw error
       }
-    })()
+    })(),
   )
 })

@@ -12,7 +12,7 @@ const DATA = {
   description:
     'Compress JPG, PNG, WebP and AVIF images to a target file size entirely in the browser. Nothing is uploaded.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  license: 'https://opensource.org/licenses/MIT'
+  license: 'https://opensource.org/licenses/MIT',
 }
 
 export function injectStructuredData(): void {

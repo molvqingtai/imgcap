@@ -27,7 +27,10 @@ const crc32 = (bytes: Uint8Array): number => {
 
 const dosTime = (date: Date): { time: number; date: number } => ({
   time: (date.getHours() << 11) | (date.getMinutes() << 5) | (date.getSeconds() >> 1),
-  date: ((Math.max(1980, date.getFullYear()) - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate()
+  date:
+    ((Math.max(1980, date.getFullYear()) - 1980) << 9) |
+    ((date.getMonth() + 1) << 5) |
+    date.getDate(),
 })
 
 export const sanitizeName = (name: string, fallback = 'image'): string => {
@@ -71,7 +74,7 @@ export interface ZipEntry {
  */
 export async function buildZip(
   entries: ZipEntry[],
-  onProgress?: (done: number, total: number) => void
+  onProgress?: (done: number, total: number) => void,
 ): Promise<Blob> {
   const encoder = new TextEncoder()
   const chunks: Uint8Array[] = []

@@ -14,7 +14,7 @@ interface TotalsPart {
 export class QueueStatus extends LitElement {
   static properties = {
     queue: { attribute: false },
-    i18n: { attribute: false }
+    i18n: { attribute: false },
   }
 
   static styles = [
@@ -138,7 +138,7 @@ export class QueueStatus extends LitElement {
           flex: 0 0 auto;
         }
       }
-    `
+    `,
   ]
 
   queue!: Queue
@@ -177,18 +177,24 @@ export class QueueStatus extends LitElement {
     // the running and failed counts stay.
     const complete = done.length === items.length
     const counts = `${working ? t('running', { n: working }) : ''}${failed ? t('failedCount', { n: failed }) : ''}`
-    const countText = t('countBase', { n: items.length, done: done.length, total: items.length, complete })
+    const countText = t('countBase', {
+      n: items.length,
+      done: done.length,
+      total: items.length,
+      complete,
+    })
     const wordText = t('countWord', { done: done.length, complete })
 
     return html`
       <div class="status">
         <div class="status__summary" aria-live="polite">
           <span class="status__count">
-            ${items.length === 0
-              ? t('empty')
-              : html`<span>${countText}</span><span class="count__word">${wordText}</span><span
-                  >${counts}</span
-                >`}
+            ${
+              items.length === 0
+                ? t('empty')
+                : html`<span>${countText}</span><span class="count__word">${wordText}</span
+                    ><span>${counts}</span>`
+            }
           </span>
           <span class="status__totals">${this.totals(done, failed, items.length)}</span>
         </div>

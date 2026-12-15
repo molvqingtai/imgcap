@@ -10,14 +10,14 @@ import { controls, reset } from './styles'
 const LANGUAGES: PickerOption[] = [
   { value: 'en', label: 'English', short: 'EN' },
   { value: 'zh', label: '中文', short: 'ZH' },
-  { value: 'ja', label: '日本語', short: 'JA' }
+  { value: 'ja', label: '日本語', short: 'JA' },
 ]
 
 /** The top strip: the mark, the name, and the way out to the source. */
 export class AppBar extends LitElement {
   static properties = {
     i18n: { attribute: false },
-    stuck: { type: Boolean, reflect: true }
+    stuck: { type: Boolean, reflect: true },
   }
 
   static styles = [
@@ -41,7 +41,9 @@ export class AppBar extends LitElement {
       }
 
       :host([stuck]) .bar {
-        box-shadow: 0 1px 0 var(--line), var(--shadow-2);
+        box-shadow:
+          0 1px 0 var(--line),
+          var(--shadow-2);
       }
 
       .brand {
@@ -106,7 +108,7 @@ export class AppBar extends LitElement {
           display: none;
         }
       }
-    `
+    `,
   ]
 
   i18n!: I18n

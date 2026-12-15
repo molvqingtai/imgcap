@@ -14,20 +14,20 @@ export default defineConfig([
         copy: [
           { from: 'src/icons', to: 'icons' },
           { from: '../web/public/fonts', to: 'fonts' },
-          { from: 'src/manifest.json' }
-        ]
-      })
+          { from: 'src/manifest.json' },
+        ],
+      }),
     ],
     output: {
       dir: 'dist',
       cleanDir: true,
       format: 'esm',
       minify: true,
-      entryFileNames: (chunk) => (chunk.name === 'index' ? '[name]-[hash].js' : `${chunk.name}.js`)
-    }
+      entryFileNames: (chunk) => (chunk.name === 'index' ? '[name]-[hash].js' : `${chunk.name}.js`),
+    },
   },
   {
     input: { worker: '../web/src/core/worker.ts' },
-    output: { dir: 'dist', format: 'esm', minify: true, entryFileNames: 'worker.js' }
-  }
+    output: { dir: 'dist', format: 'esm', minify: true, entryFileNames: 'worker.js' },
+  },
 ])

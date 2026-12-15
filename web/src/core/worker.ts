@@ -28,14 +28,14 @@ const [provide] = defineProxy(
   () => ({
     async compress(file: File, settings: Messages): Promise<Result> {
       return compress(file, settings)
-    }
+    },
   }),
   {
     namespace: 'imgcap:compress',
     heartbeatInterval: 250,
     heartbeatTimeout: 3 * 60 * 1000,
-    transfer: true
-  }
+    transfer: true,
+  },
 )
 
 provide(new WorkerAdapter(self as unknown as DedicatedWorkerGlobalScope))
