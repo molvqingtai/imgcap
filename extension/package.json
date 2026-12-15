@@ -4,12 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "rolldown -c",
+    "build": "vite build",
     "check": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",
-    "rolldown": "1.5.0",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "vite": "8.4.3"
   }
 }

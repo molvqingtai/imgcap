@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "rolldown -c --watch",
-    "build": "rolldown -c",
+    "dev": "vite",
+    "build": "vite build",
     "check": "tsc --noEmit"
   },
   "dependencies": {
@@ -14,7 +14,7 @@
     "lit": "^3.3.3"
   },
   "devDependencies": {
-    "rolldown": "1.5.0",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "vite": "8.4.3"
   }
 }
