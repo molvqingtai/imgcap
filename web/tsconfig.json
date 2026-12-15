@@ -18,9 +18,5 @@
     "verbatimModuleSyntax": true,
     "useDefineForClassFields": true
   },
-  "include": [
-    "src",
-    "sw.ts",
-    "worker.ts"
-  ]
+  "include": ["src"]
 }

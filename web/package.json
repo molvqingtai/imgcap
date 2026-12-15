@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "parcel index.html --dist-dir dist --no-cache",
-    "build": "parcel build index.html sw.ts worker.ts --dist-dir dist --no-content-hash --no-source-maps --no-cache",
+    "dev": "parcel src/index.html --dist-dir dist --no-cache",
+    "build": "parcel build src/index.html src/sw.ts src/worker.ts --dist-dir dist --no-content-hash --no-source-maps --no-cache",
     "check": "tsc --noEmit"
   },
   "dependencies": {
