@@ -61,7 +61,7 @@ jobs:
     # The image ships the browser, so nothing is downloaded here. The tag must
     # match playwright in __tests__/package.json; bump it together with the dep.
     container:
-      image: mcr.microsoft.com/playwright:v1.54.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
       options: --user 1001
     steps:
       - uses: actions/checkout@v4

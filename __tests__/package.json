@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Automatically compress images to approximate target file size using binary search algorithm.",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "test": "vitest --browser.headless",
     "check": "tsc --noEmit",
@@ -15,10 +16,10 @@
     "imgcap": "workspace:*"
   },
   "devDependencies": {
-    "vitest": "^3.2.4",
-    "@vitest/browser": "^3.2.4",
-    "playwright": "^1.49.1",
-    "typescript": "^5.8.3"
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "1.66.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "publishConfig": {
     "access": "public"

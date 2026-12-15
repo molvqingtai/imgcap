@@ -98,7 +98,7 @@ const compress = async (
  * // Result: ~297-303KB in WebP format
  * ```
  */
-export const imgcap = async (input: Blob, options: Options) => {
+export const imgcap = async (input: Blob, options: Options): Promise<Blob> => {
   const { targetSize } = options
 
   if (!['image/jpeg', 'image/png', 'image/webp', 'image/avif'].includes(input.type)) {

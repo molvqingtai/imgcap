@@ -77,7 +77,7 @@ export async function buildZip(
   onProgress?: (done: number, total: number) => void,
 ): Promise<Blob> {
   const encoder = new TextEncoder()
-  const chunks: Uint8Array[] = []
+  const chunks: BlobPart[] = []
   const central: Uint8Array[] = []
   const stamp = dosTime(new Date())
   let offset = 0
