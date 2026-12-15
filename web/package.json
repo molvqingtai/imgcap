@@ -1,0 +1,19 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "parcel index.html --dist-dir dist --no-cache",
+    "build": "parcel build index.html sw.ts worker.ts --dist-dir dist --no-content-hash --no-source-maps --no-cache",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@parcel/packager-raw-url": "2.16.4",
+    "parcel": "^2.16.4",
+    "typescript": "^5.8.3"
+  }
+}

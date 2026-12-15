@@ -109,7 +109,19 @@ importers:
         specifier: ^8.36.0
         version: 8.36.0(eslint@9.31.0(jiti@2.4.2))(typescript@5.8.3)
 
-  site:
+  extension:
+    devDependencies:
+      '@types/chrome':
+        specifier: ^0.3.10
+        version: 0.3.10
+      parcel:
+        specifier: ^2.16.4
+        version: 2.16.4(@swc/helpers@0.5.24)
+      typescript:
+        specifier: ^5.8.3
+        version: 5.8.3
+
+  web:
     dependencies:
       lit:
         specifier: ^3.3.3
@@ -117,10 +129,7 @@ importers:
     devDependencies:
       '@parcel/packager-raw-url':
         specifier: 2.16.4
-        version: 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.24))
-      '@types/chrome':
-        specifier: ^0.3.10
-        version: 0.3.10
+        version: 2.16.4(@parcel/core@2.16.4)
       parcel:
         specifier: ^2.16.4
         version: 2.16.4(@swc/helpers@0.5.24)
@@ -4955,14 +4964,6 @@ snapshots:
       '@parcel/utils': 2.16.4
       globals: 13.24.0
       nullthrows: 1.1.1
-    transitivePeerDependencies:
-      - '@parcel/core'
-      - napi-wasm
-
-  '@parcel/packager-raw-url@2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.24))':
-    dependencies:
-      '@parcel/plugin': 2.16.4(@parcel/core@2.16.4(@swc/helpers@0.5.24))
-      '@parcel/utils': 2.16.4
     transitivePeerDependencies:
       - '@parcel/core'
       - napi-wasm

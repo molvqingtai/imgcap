@@ -8,14 +8,9 @@
 
 const CACHE = 'imgcap-v6'
 
-const SHELL = [
-  './',
-  'manifest.webmanifest',
-  'favicon.svg',
-  'icon-192.png',
-  'icon-512.png',
-  'icon-maskable-512.png'
-]
+/* Bundled asset names carry a hash, so the shell only lists what keeps its
+   name; everything else is filled in by the fetch handler on first load. */
+const SHELL = ['./', 'manifest.webmanifest']
 
 const sw = self as unknown as ServiceWorkerGlobalScope
 

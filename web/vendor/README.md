@@ -12,6 +12,6 @@ committed here as ESM builds so the site builds without the network:
 the Web Worker that runs it. Refresh both with:
 
 ```shell
-curl -sL -o site/vendor/imgcap.js https://unpkg.com/imgcap@latest/core/dist/index.js
-curl -sL -o site/vendor/comctx.js https://unpkg.com/comctx@latest/core/dist/index.js
+curl -sL -o web/vendor/imgcap.js https://unpkg.com/imgcap@latest/core/dist/index.js
+curl -sL -o web/vendor/comctx.js https://unpkg.com/comctx@latest/core/dist/index.js
 ```

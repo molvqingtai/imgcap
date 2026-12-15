@@ -3,16 +3,14 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "lib": ["ES2022", "DOM", "DOM.Iterable", "WebWorker"],
+    "lib": ["ES2022", "DOM"],
     "types": ["chrome"],
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "allowJs": false,
-    "verbatimModuleSyntax": true,
-    "useDefineForClassFields": true
+    "verbatimModuleSyntax": true
   },
-  "include": ["src", "sw.ts"]
+  "include": ["background.ts"]
 }

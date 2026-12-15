@@ -1,0 +1,15 @@
+{
+  "name": "extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "parcel build background.ts --dist-dir dist --no-content-hash --no-source-maps --no-cache && node scripts/assemble.mjs",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "parcel": "^2.16.4",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,7 +1,8 @@
 packages:
   - 'core'
   - '__tests__'
-  - 'site'
+  - 'web'
+  - 'extension'
 
 # Parcel's json reader needs @lezer/lr 1.3: 1.4 dropped the parser dialect it calls.
 overrides:

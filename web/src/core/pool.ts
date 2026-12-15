@@ -5,6 +5,11 @@ const NAMESPACE = 'imgcap:compress'
 
 const CONCURRENCY = Math.min(4, Math.max(2, (navigator.hardwareConcurrency || 4) - 1))
 
+/* The worker is its own bundle, built beside the page. The name is assembled at
+   run time so the bundler leaves this as a plain URL lookup instead of pulling
+   the file into the page's dependency graph. */
+const WORKER_FILE = ['worker', 'js'].join('.')
+
 class PageAdapter implements Adapter {
   constructor(private worker: Worker) {}
 
@@ -78,7 +83,7 @@ export class WorkerPool {
   private ensure(): void {
     if (this.entries.length) return
     for (let i = 0; i < CONCURRENCY; i++) {
-      const worker = new Worker(new URL('./worker.ts', import.meta.url), {
+      const worker = new Worker(new URL(WORKER_FILE, import.meta.url), {
         type: 'module',
         name: `imgcap-${i}`
       })
