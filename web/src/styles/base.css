@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: 'Inter';
-  src: url('../assets/fonts/inter.woff2') format('woff2');
+  src: url('/fonts/inter.woff2') format('woff2');
   font-weight: 400 700;
   font-display: swap;
   font-style: normal;
@@ -12,7 +12,7 @@
 
 @font-face {
   font-family: 'JetBrains Mono';
-  src: url('../assets/fonts/mono.woff2') format('woff2');
+  src: url('/fonts/mono.woff2') format('woff2');
   font-weight: 400 600;
   font-display: swap;
   font-style: normal;

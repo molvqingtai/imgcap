@@ -16,7 +16,7 @@
     "skipLibCheck": true,
     "allowJs": false,
     "verbatimModuleSyntax": true,
-    "useDefineForClassFields": true
+    "useDefineForClassFields": false
   },
   "include": ["src"]
 }

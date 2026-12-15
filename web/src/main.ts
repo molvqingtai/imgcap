@@ -1,4 +1,3 @@
-import './styles/base.css'
 import { injectStructuredData } from './structured-data'
 import './ui/app'
 

@@ -54,12 +54,10 @@
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
-    "@parcel/packager-raw-url": "2.16.4",
-    "@parcel/transformer-jsonld": "2.16.4",
-    "@parcel/transformer-webmanifest": "2.16.4",
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/git": "^10.0.1",
     "husky": "^9.1.7",
+    "lightningcss": "^1.33.0",
     "npm-run-all": "^4.1.5",
     "semantic-release": "^24.2.7",
     "serve": "^14.2.4"

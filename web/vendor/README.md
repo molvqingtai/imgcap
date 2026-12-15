@@ -1,6 +1,6 @@
 # Vendored builds
 
-The page is bundled by Parcel, and these two runtime dependencies are
+The page is bundled by Rolldown, and these two runtime dependencies are
 committed here as ESM builds so the site builds without the network:
 
 | File | Package | Version | Source |
