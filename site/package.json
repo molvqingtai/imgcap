@@ -11,6 +11,7 @@
     "check": "tsc --noEmit"
   },
   "devDependencies": {
+    "@parcel/packager-raw-url": "2.16.4",
     "@types/chrome": "^0.3.10",
     "parcel": "^2.16.4",
     "typescript": "^5.8.3"
