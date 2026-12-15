@@ -1,16 +1,9 @@
-/**
- * Tiny message catalogue: en, zh, ja.
- *
- * Priority for the first visit: stored choice, then the browser's languages,
- * then English. Switching rewrites every [data-i18n] node and calls back so
- * the app can rebuild the text it generates itself.
- */
+import type { Lang } from './types'
 
-const STORAGE_KEY = 'imgcap.lang.v1'
+export type Message = string | ((vars: any) => string)
 
-const LANG_TAGS = { en: 'en', zh: 'zh-CN', ja: 'ja' }
-
-const DICT = {
+/** en, zh, ja. Every key the interface prints lives here. */
+export const messages: Record<Lang, Record<string, Message>> = {
   en: {
     title: 'ImgCap — image compressor',
     skip: 'Skip to the file picker',
@@ -234,76 +227,4 @@ const DICT = {
     savedUp: ({ size, delta }) => `+${size} · ${delta}`,
     savedNone: 'なし'
   }
-}
-
-const listeners = new Set()
-let current = 'en'
-
-export function isSupported(lang) {
-  return Object.prototype.hasOwnProperty.call(DICT, lang)
-}
-
-/** Stored choice, else the browser's preference, else English. */
-export function detectLang() {
-  const stored = localStorage.getItem(STORAGE_KEY)
-  if (isSupported(stored)) return stored
-
-  const tags = navigator.languages?.length ? navigator.languages : [navigator.language]
-  for (const tag of tags) {
-    const lower = String(tag || '').toLowerCase()
-    if (lower.startsWith('zh')) return 'zh'
-    if (lower.startsWith('ja')) return 'ja'
-    if (lower.startsWith('en')) return 'en'
-  }
-  return 'en'
-}
-
-export function getLang() {
-  return current
-}
-
-export function t(key, vars) {
-  const table = DICT[current] || DICT.en
-  const value = table[key] ?? DICT.en[key] ?? key
-  return typeof value === 'function' ? value(vars || {}) : value
-}
-
-/** Rewrites text, title and aria-label for every annotated node. */
-export function translateDom(root = document) {
-  for (const node of root.querySelectorAll('[data-i18n]')) {
-    node.textContent = t(node.dataset.i18n)
-  }
-  for (const node of root.querySelectorAll('[data-i18n-title]')) {
-    node.title = t(node.dataset.i18nTitle)
-  }
-  for (const node of root.querySelectorAll('[data-i18n-aria]')) {
-    node.setAttribute('aria-label', t(node.dataset.i18nAria))
-  }
-  for (const node of root.querySelectorAll('[data-i18n-alt]')) {
-    node.setAttribute('alt', t(node.dataset.i18nAlt))
-  }
-  document.title = t('title')
-}
-
-export function setLang(lang, { persist = true } = {}) {
-  current = isSupported(lang) ? lang : 'en'
-  if (persist) {
-    try {
-      localStorage.setItem(STORAGE_KEY, current)
-    } catch {
-      /* private mode */
-    }
-  }
-  document.documentElement.lang = LANG_TAGS[current]
-  translateDom()
-  for (const listener of listeners) listener(current)
-}
-
-export function onLangChange(listener) {
-  listeners.add(listener)
-}
-
-export function initLang() {
-  setLang(detectLang(), { persist: false })
-  return current
 }

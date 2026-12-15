@@ -1,0 +1,21 @@
+{
+  "name": "site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "parcel index.html --dist-dir dist/web --no-cache",
+    "build": "pnpm run build:web && pnpm run build:extension",
+    "build:web": "parcel build index.html --dist-dir dist/web --no-content-hash --no-source-maps --no-cache",
+    "build:extension": "parcel build index.html src/extension/background.ts --dist-dir dist/extension --no-content-hash --no-source-maps --no-cache && node scripts/copy-extension.mjs",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "parcel": "^2.16.4",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
+  }
+}

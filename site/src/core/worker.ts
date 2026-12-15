@@ -1,22 +1,20 @@
-import { defineProxy } from './vendor/comctx.js'
-import { compress } from './engine.js'
+import { defineProxy, type Adapter } from '../../vendor/comctx.js'
+import { compress } from './engine'
+import type { Messages, Result } from './types'
 
 /**
  * comctx needs a thin adapter per context. Inside a worker the global
  * `self` already speaks postMessage, so the adapter is three lines.
  */
-class WorkerAdapter {
-  constructor(scope, name) {
-    this.scope = scope
-    this.name = name
-  }
+class WorkerAdapter implements Adapter {
+  constructor(private scope: DedicatedWorkerGlobalScope) {}
 
-  sendMessage = (message, transfer) => {
+  sendMessage = (message: any, transfer: Transferable[]): void => {
     this.scope.postMessage(message, transfer)
   }
 
-  onMessage = (callback) => {
-    const handler = (event) => callback(event.data)
+  onMessage = (callback: (message: any) => void): (() => void) => {
+    const handler = (event: MessageEvent) => callback(event.data)
     this.scope.addEventListener('message', handler)
     return () => this.scope.removeEventListener('message', handler)
   }
@@ -28,7 +26,7 @@ class WorkerAdapter {
  */
 const [provide] = defineProxy(
   () => ({
-    async compress(file, settings) {
+    async compress(file: File, settings: Messages): Promise<Result> {
       return compress(file, settings)
     }
   }),
@@ -40,4 +38,4 @@ const [provide] = defineProxy(
   }
 )
 
-provide(new WorkerAdapter(self, 'imgcap-worker'))
+provide(new WorkerAdapter(self as unknown as DedicatedWorkerGlobalScope))

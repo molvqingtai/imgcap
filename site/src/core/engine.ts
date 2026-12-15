@@ -1,15 +1,16 @@
-import { imgcap } from './vendor/imgcap.js'
+import { imgcap } from '../../vendor/imgcap.js'
+import type { Messages, Result } from './types'
 
 export const SUPPORTED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
 
-const EXTENSIONS = {
+const EXTENSIONS: Record<string, string> = {
   'image/jpeg': 'jpg',
   'image/png': 'png',
   'image/webp': 'webp',
   'image/avif': 'avif'
 }
 
-export const outputName = (name, type) => {
+export const outputName = (name: string, type: string): string => {
   const base = name.replace(/\.[^./\\]+$/, '') || 'image'
   return `${base}-min.${EXTENSIONS[type] || 'img'}`
 }
@@ -18,7 +19,7 @@ export const outputName = (name, type) => {
  * Compress one image with imgcap. Runs inside a Web Worker;
  * everything here is OffscreenCanvas + createImageBitmap.
  */
-export async function compress(file, settings) {
+export async function compress(file: File, settings: Messages): Promise<Result> {
   const targetBytes = Math.max(1024, Math.round(settings.targetBytes))
 
   if (!SUPPORTED_TYPES.includes(file.type)) {

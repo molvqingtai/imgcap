@@ -6,7 +6,7 @@
   "main": "core/dist/index.js",
   "scripts": {
     "dev": "pnpm --filter core dev",
-    "build": "pnpm --filter core build",
+    "build": "pnpm --filter core build && pnpm --filter site build",
     "serve": "serve",
     "lint": "npm-run-all -p lint:*",
     "check": "npm-run-all -p check:*",
@@ -15,7 +15,10 @@
     "lint:tests": "pnpm --filter __tests__ lint",
     "check:core": "pnpm --filter core check",
     "check:tests": "pnpm --filter __tests__ check",
-    "prepare": "husky"
+    "prepare": "husky",
+    "build:site": "pnpm --filter site build",
+    "dev:site": "pnpm --filter site dev",
+    "check:site": "pnpm --filter site check"
   },
   "keywords": [
     "image",
@@ -49,6 +52,9 @@
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
+    "@parcel/packager-raw-url": "2.16.4",
+    "@parcel/transformer-jsonld": "2.16.4",
+    "@parcel/transformer-webmanifest": "2.16.4",
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/git": "^10.0.1",
     "husky": "^9.1.7",
@@ -58,5 +64,10 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "pnpm": {
+    "overrides": {
+      "@lezer/lr": "1.3.14"
+    }
   }
 }

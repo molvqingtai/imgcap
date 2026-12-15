@@ -1,0 +1,113 @@
+/* ImgCap — image compressor
+   Tokens, fonts and the page itself. Components live in shadow roots and pick
+   the tokens up by inheritance. */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../../fonts/inter.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../../fonts/mono.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+  font-style: normal;
+}
+
+:root {
+  --canvas: #f4f6f2;
+  --surface: #ffffff;
+  --surface-2: #fafbf7;
+  --surface-3: #f1f4ec;
+  --line: #e6eade;
+  --line-2: #d2d9c8;
+  --ink: #111513;
+  --ink-2: #3a423e;
+  --muted: #79817a;
+  --lime: #c8f45a;
+  --lime-2: #b6e544;
+  --lime-soft: #f0fbd3;
+  --lime-ink: #40570a;
+  --green: #2f7a45;
+  --orange: #c2620b;
+  --amber: #8a5c00;
+  --danger: #b03a2b;
+  --danger-soft: #fdeeea;
+
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  --shadow-1: 0 1px 2px rgb(17 21 19 / 5%);
+  --shadow-2: 0 1px 2px rgb(17 21 19 / 5%), 0 10px 30px -18px rgb(17 21 19 / 25%);
+  --shadow-3: 0 24px 70px -30px rgb(17 21 19 / 45%), 0 2px 8px rgb(17 21 19 / 6%);
+
+  --bar-h: 54px;
+  --shell: 1280px;
+  color-scheme: light;
+}
+
+html,
+body {
+  margin: 0;
+  /* The shell is viewport sized, so a downward drag on the page is always an
+     overscroll — let it end there instead of reaching the browser's pull to
+     refresh and reloading a queue the user has not saved yet. */
+  overscroll-behavior-y: none;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  /* keeps a double tap from zooming the app on touch screens */
+  touch-action: manipulation;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.noscript {
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* The rows morph on their own; cross fading the whole page on top of that only
+   shows through as ghosting. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 240ms;
+    animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

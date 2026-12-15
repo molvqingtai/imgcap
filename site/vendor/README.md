@@ -1,7 +1,7 @@
 # Vendored builds
 
-The page is a static site with no build step, so the two runtime
-dependencies are committed here as ESM builds:
+The page is bundled by Parcel, and these two runtime dependencies are
+committed here as ESM builds so the site builds without the network:
 
 | File | Package | Version | Source |
 | --- | --- | --- | --- |

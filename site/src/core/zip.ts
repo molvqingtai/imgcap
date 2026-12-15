@@ -17,7 +17,7 @@ const CRC_TABLE = (() => {
   return table
 })()
 
-const crc32 = (bytes) => {
+const crc32 = (bytes: Uint8Array): number => {
   let crc = 0xffffffff
   for (let i = 0; i < bytes.length; i++) {
     crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8)
@@ -25,12 +25,12 @@ const crc32 = (bytes) => {
   return (crc ^ 0xffffffff) >>> 0
 }
 
-const dosTime = (date) => ({
+const dosTime = (date: Date): { time: number; date: number } => ({
   time: (date.getHours() << 11) | (date.getMinutes() << 5) | (date.getSeconds() >> 1),
   date: ((Math.max(1980, date.getFullYear()) - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate()
 })
 
-export const sanitizeName = (name, fallback = 'image') => {
+export const sanitizeName = (name: string, fallback = 'image'): string => {
   // ZIP entries must stay flat: drop any directory part first, then make
   // the remaining name safe on Windows, macOS and Linux.
   const base = String(name).split(/[\\/]/).pop() || ''
@@ -42,7 +42,7 @@ export const sanitizeName = (name, fallback = 'image') => {
   return cleaned || fallback
 }
 
-export const uniqueName = (name, used) => {
+export const uniqueName = (name: string, used: Set<string>): string => {
   if (!used.has(name)) {
     used.add(name)
     return name
@@ -60,15 +60,22 @@ export const uniqueName = (name, used) => {
   return candidate
 }
 
+export interface ZipEntry {
+  name: string
+  blob: Blob
+}
+
 /**
- * @param {{ name: string, blob: Blob }[]} entries
- * @param {(done: number, total: number) => void} [onProgress]
- * @returns {Promise<Blob>}
+ * @param entries files to pack, in order
+ * @param onProgress called after each entry lands in the archive
  */
-export async function buildZip(entries, onProgress) {
+export async function buildZip(
+  entries: ZipEntry[],
+  onProgress?: (done: number, total: number) => void
+): Promise<Blob> {
   const encoder = new TextEncoder()
-  const chunks = []
-  const central = []
+  const chunks: Uint8Array[] = []
+  const central: Uint8Array[] = []
   const stamp = dosTime(new Date())
   let offset = 0
   let index = 0
