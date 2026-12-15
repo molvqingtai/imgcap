@@ -54,13 +54,13 @@ export class AppBar extends LitElement {
       .brand__mark {
         display: grid;
         place-items: center;
-        width: 26px;
-        height: 26px;
+        width: 30px;
+        height: 30px;
       }
 
       .brand__mark svg {
-        width: 26px;
-        height: 26px;
+        width: 30px;
+        height: 30px;
       }
 
       .brand__word {
