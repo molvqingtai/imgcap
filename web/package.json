@@ -8,7 +8,7 @@
     "build": "vite build",
     "check": "tsc --noEmit",
     "localize:extract": "lit-localize extract",
-    "localize:build": "lit-localize build && oxfmt src/locales"
+    "localize:build": "lit-localize build && oxfmt src/i18n/locales"
   },
   "dependencies": {
     "@lit-labs/signals": "^0.3.0",

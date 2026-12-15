@@ -1,4 +1,5 @@
 import { LitElement, css, html } from 'lit'
+import { emit } from './events'
 import { icon } from './icons'
 import { reset } from './styles'
 
@@ -288,9 +289,7 @@ export class ChoicePicker extends LitElement {
   private choose(value: string): void {
     this.close(true)
     if (value === this.value) return
-    this.dispatchEvent(
-      new CustomEvent('pick', { detail: { value }, bubbles: true, composed: true }),
-    )
+    emit(this, 'pick', { value })
   }
 
   private onButtonKey = (event: KeyboardEvent): void => {

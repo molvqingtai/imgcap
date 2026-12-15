@@ -1,6 +1,6 @@
 import { defineProxy, type Adapter } from 'comctx'
 import { compress } from './engine'
-import type { Messages, Result } from './types'
+import { PROXY_OPTIONS, type Compressor } from './protocol'
 
 /**
  * comctx needs a thin adapter per context. Inside a worker the global
@@ -25,17 +25,10 @@ class WorkerAdapter implements Adapter {
  * the file blob goes over structured clone, never over the network.
  */
 const [provide] = defineProxy(
-  () => ({
-    async compress(file: File, settings: Messages): Promise<Result> {
-      return compress(file, settings)
-    },
+  (): Compressor => ({
+    compress: (file, options) => compress(file, options),
   }),
-  {
-    namespace: 'imgcap:compress',
-    readinessInterval: 250,
-    readinessTimeout: 3 * 60 * 1000,
-    transfer: true,
-  },
+  PROXY_OPTIONS,
 )
 
 provide(new WorkerAdapter(self as unknown as DedicatedWorkerGlobalScope))

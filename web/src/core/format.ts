@@ -30,12 +30,3 @@ export function formatBytes(bytes: number): string {
   if (index === 0) return `${Math.round(value)} B`
   return `${trimZeros(value.toFixed(1))} ${units[index]}`
 }
-
-export function prettyType(type: string): string {
-  if (!type) return 'unknown'
-  if (type === 'image/jpeg') return 'JPG'
-  if (type === 'image/png') return 'PNG'
-  if (type === 'image/webp') return 'WebP'
-  if (type === 'image/avif') return 'AVIF'
-  return type.replace('image/', '').toUpperCase()
-}

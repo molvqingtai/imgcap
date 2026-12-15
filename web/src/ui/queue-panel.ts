@@ -1,7 +1,7 @@
 import { ContextConsumer } from '@lit/context'
 import { css, html, nothing } from 'lit'
 import { repeat } from 'lit/directives/repeat.js'
-import { strings } from '../core/strings'
+import { strings } from '../i18n/strings'
 import { queueContext } from './context'
 import './drop-zone'
 import type { DropZone } from './drop-zone'
@@ -73,17 +73,23 @@ export class QueuePanel extends AppElement {
   private transition: ViewTransition | null = null
 
   render() {
-    const items = this.queue.value?.items.get() ?? []
-    const empty = items.length === 0
+    const rows = this.queue.value?.rows.get() ?? []
+    const empty = rows.length === 0
     if (this.hasAttribute('empty') !== empty) this.toggleAttribute('empty', empty)
 
     return html`
       ${empty ? html`<drop-zone></drop-zone>` : nothing}
       <ul class="list" role="list" aria-label=${strings.queue()} ?hidden=${empty}>
         ${repeat(
-          items,
-          (item) => item.id,
-          (item) => html`<item-row role="listitem" .item=${item}></item-row>`,
+          rows,
+          (row) => row.item.id,
+          (row) =>
+            html`<item-row
+              role="listitem"
+              data-id=${row.item.id}
+              .item=${row.item}
+              .state=${row.state}
+            ></item-row>`,
         )}
       </ul>
       <queue-status></queue-status>
@@ -93,8 +99,8 @@ export class QueuePanel extends AppElement {
   /* Rows come and go with a view transition so the eye can follow which one
      left; the ids tell whether this render is such a change. */
   updated(): void {
-    const items = this.queue.value?.items.get() ?? []
-    const ids = new Set(items.map((item) => item.id))
+    const rows = this.queue.value?.rows.get() ?? []
+    const ids = new Set(rows.map((row) => row.item.id))
     const changed = ids.size !== this.ids.size || [...ids].some((id) => !this.ids.has(id))
     if (!changed) return
     this.ids = ids

@@ -1,7 +1,7 @@
 import { ContextConsumer } from '@lit/context'
 import { css, html } from 'lit'
 import { formatBytes, percentLabel, percentValue } from '../core/format'
-import { strings } from '../core/strings'
+import { strings } from '../i18n/strings'
 import { queueContext } from './context'
 import { AppElement } from './element'
 import { icon } from './icons'

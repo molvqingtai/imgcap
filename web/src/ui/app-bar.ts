@@ -1,10 +1,11 @@
 import { css, html } from 'lit'
-import { changeLocale, getLocale } from '../core/locale'
-import { strings } from '../core/strings'
+import { changeLocale, getLocale } from '../i18n/locale'
+import { strings } from '../i18n/strings'
 import { brandMark } from './brand-mark'
 import './choice-picker'
 import type { PickerOption } from './choice-picker'
 import { AppElement } from './element'
+import type { AppEvent } from './events'
 import { icon } from './icons'
 import { controls, reset } from './styles'
 
@@ -157,7 +158,7 @@ export class AppBar extends AppElement {
     `
   }
 
-  private onPickLanguage = (event: CustomEvent<{ value: string }>): void => {
+  private onPickLanguage = (event: AppEvent<'pick'>): void => {
     changeLocale(event.detail.value)
   }
 

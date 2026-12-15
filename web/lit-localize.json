@@ -6,12 +6,12 @@
     "ja"
   ],
   "inputFiles": [
-    "src/core/strings.ts"
+    "src/i18n/strings.ts"
   ],
   "output": {
     "mode": "runtime",
-    "outputDir": "src/locales",
-    "localeCodesModule": "src/locales/index.ts",
+    "outputDir": "src/i18n/locales",
+    "localeCodesModule": "src/i18n/locales/index.ts",
     "language": "ts"
   },
   "interchange": {

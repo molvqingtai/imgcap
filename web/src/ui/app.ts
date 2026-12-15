@@ -2,7 +2,7 @@ import { ContextProvider } from '@lit/context'
 import { css, html } from 'lit'
 import { Queue } from '../core/queue'
 import { Settings } from '../core/settings'
-import { strings } from '../core/strings'
+import { strings } from '../i18n/strings'
 import './app-bar'
 import './compare-dialog'
 import type { CompareDialog } from './compare-dialog'
@@ -12,6 +12,7 @@ import { AppElement } from './element'
 import './queue-panel'
 import type { QueuePanel } from './queue-panel'
 import './settings-bar'
+import type { AppEvent } from './events'
 import { controls, reset, visuallyHidden } from './styles'
 import './toast-region'
 import type { ToastRegion } from './toast-region'
@@ -178,9 +179,9 @@ export class ImgcapApp extends AppElement {
     this.renderRoot.querySelector<QueuePanel>('queue-panel')?.focusPicker()
   }
 
-  private onCompare = (event: CustomEvent<{ item: unknown }>): void => {
+  private onCompare = (event: AppEvent<'compare-request'>): void => {
     const dialog = this.renderRoot.querySelector<CompareDialog>('compare-dialog')
-    void dialog?.open(event.detail.item as never)
+    void dialog?.open(event.detail.item)
   }
 
   private hasFilesType = (event: DragEvent): boolean =>

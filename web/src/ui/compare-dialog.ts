@@ -1,11 +1,12 @@
 import { ContextConsumer } from '@lit/context'
 import { css, html, nothing } from 'lit'
-import { formatBytes, percentLabel, percentValue, prettyType } from '../core/format'
-import { strings } from '../core/strings'
+import { formatBytes } from '../core/format'
+import { strings } from '../i18n/strings'
 import type { Item } from '../core/types'
 import { queueContext } from './context'
 import { AppElement } from './element'
 import { icon } from './icons'
+import { deltaOf, isResized, typeLabel } from './item-view'
 import { controls, reset } from './styles'
 
 interface Stat {
@@ -302,7 +303,11 @@ export class CompareDialog extends AppElement {
 
         <div class="cmp" style="--pos:${this.pos}%">
           <img class="cmp__img" src=${queue?.previewUrl(item) ?? ''} alt=${strings.original()} />
-          <img class="cmp__img cmp__img--out" src=${item.outUrl} alt=${strings.compressed()} />
+          <img
+            class="cmp__img cmp__img--out"
+            src=${queue?.resultUrl(item) ?? ''}
+            alt=${strings.compressed()}
+          />
           <span class="cmp__tag cmp__tag--a">${strings.original()}</span>
           <span class="cmp__tag cmp__tag--b">${strings.compressed()}</span>
           <div class="cmp__line" aria-hidden="true"><span class="cmp__handle"></span></div>
@@ -361,10 +366,8 @@ export class CompareDialog extends AppElement {
 
     const out = result.blob.size
     const saved = item.size - out
-    const delta = percentLabel(percentValue(saved, item.size))
-    const resized = result.width !== result.originalWidth || result.height !== result.originalHeight
-    const inputType = prettyType(item.type)
-    const outputType = prettyType(result.type)
+    const delta = deltaOf(item, result).text
+    const resized = isResized(result)
 
     return [
       { label: strings.statOriginal(), value: formatBytes(item.size) },
@@ -383,10 +386,7 @@ export class CompareDialog extends AppElement {
         label: resized ? strings.statDimensions() : strings.statResolution(),
         value: `${result.width}×${result.height}`,
       },
-      {
-        label: strings.statFormat(),
-        value: inputType === outputType ? outputType : `${inputType} → ${outputType}`,
-      },
+      { label: strings.statFormat(), value: typeLabel(item.type, result.type) },
       { label: strings.statTarget(), value: formatBytes(result.targetBytes) },
     ]
   }

@@ -1,6 +1,8 @@
 import { css, html } from 'lit'
-import { strings } from '../core/strings'
+import { FORMAT_SUMMARY } from '../core/formats'
+import { strings } from '../i18n/strings'
 import { AppElement } from './element'
+import { emit } from './events'
 import { icon } from './icons'
 import { controls, reset } from './styles'
 
@@ -128,7 +130,7 @@ export class DropZone extends AppElement {
           ><span class="sep" aria-hidden="true">/</span><span>${strings.dropPaste()}</span>
           <kbd>${icon('command')}</kbd><kbd>V</kbd>
         </p>
-        <p class="drop__formats">JPG · PNG · WebP · AVIF <span>${strings.upTo()}</span></p>
+        <p class="drop__formats">${FORMAT_SUMMARY} <span>${strings.upTo()}</span></p>
       </div>
     `
   }
@@ -138,7 +140,7 @@ export class DropZone extends AppElement {
   }
 
   private requestFiles = (): void => {
-    this.dispatchEvent(new CustomEvent('add-request', { bubbles: true, composed: true }))
+    emit(this, 'add-request', undefined)
   }
 
   private onKey = (event: KeyboardEvent): void => {

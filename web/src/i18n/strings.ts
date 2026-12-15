@@ -1,9 +1,9 @@
 import { msg, str } from '@lit/localize'
-import type { Issue, ItemStatus } from './types'
+import type { Issue, ItemStatus } from '../core/types'
 
 /* Every line the interface prints, written once in English. `lit-localize
    extract` collects these into xliff/, the translations live there, and
-   `lit-localize build` turns them into src/locales. Counted phrases
+   `lit-localize build` turns them into src/i18n/locales. Counted phrases
    get one message per form instead of a conditional inside the sentence, so a
    translation never has to reproduce English plural rules. */
 export const strings = {

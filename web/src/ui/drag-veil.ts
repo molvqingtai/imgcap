@@ -1,5 +1,6 @@
 import { css, html } from 'lit'
-import { strings } from '../core/strings'
+import { FORMAT_SUMMARY } from '../core/formats'
+import { strings } from '../i18n/strings'
 import { AppElement } from './element'
 import { icon } from './icons'
 import { reset } from './styles'
@@ -64,7 +65,7 @@ export class DragVeil extends AppElement {
       <div class="dragveil__box">
         ${icon('image')}
         <p>${strings.dragDrop()}</p>
-        <span>JPG · PNG · WebP · AVIF</span>
+        <span>${FORMAT_SUMMARY}</span>
       </div>
     `
   }

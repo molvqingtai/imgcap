@@ -1,13 +1,16 @@
 import { ContextConsumer } from '@lit/context'
 import { Task } from '@lit/task'
 import { css, html, nothing } from 'lit'
-import { formatBytes, percentLabel, percentValue, prettyType } from '../core/format'
-import { strings } from '../core/strings'
+import { formatBytes } from '../core/format'
+import { prettyType } from '../core/formats'
 import { thumbnail, dropThumbnail } from '../core/thumbs'
 import type { Item, ItemStatus } from '../core/types'
+import { strings } from '../i18n/strings'
 import { queueContext } from './context'
 import { AppElement } from './element'
+import { emit } from './events'
 import { icon } from './icons'
+import { deltaOf, errorText, isResized, typeLabel } from './item-view'
 import { controls, reset } from './styles'
 
 interface Part {
@@ -351,17 +354,8 @@ export class ItemRow extends AppElement {
      placeholder. A row only ever sees its own file. */
   private thumb = new Task(this, {
     args: () => [this.item?.file] as const,
-    task: ([file]) => (file ? thumbnail(file) : Promise.resolve('')),
+    task: async ([file]) => (file ? thumbnail(file) : ''),
   })
-
-  willUpdate(changed: Map<string, unknown>): void {
-    const item = this.item
-    if (!item) return
-    /* Only the queue knows whether a finished result is stale. */
-    const status = this.queue.value?.status(item) ?? item.state
-    if (this.state !== status) this.state = status
-    if (changed.has('item')) this.setAttribute('data-id', String(item.id))
-  }
 
   disconnectedCallback(): void {
     super.disconnectedCallback()
@@ -374,19 +368,7 @@ export class ItemRow extends AppElement {
     const status = this.state
     const result = item.state === 'done' ? item.result : null
 
-    let delta = ''
-    let warn = false
-    if (result) {
-      if (result.keptOriginal) {
-        // Nothing was re-encoded: the file already fits, so both sides match.
-        delta = strings.kept()
-      } else {
-        const percent = percentValue(item.size - result.blob.size, item.size)
-        delta = percentLabel(percent)
-        // Anything that ends up bigger gets the warning colour, however slight.
-        warn = percent < 0
-      }
-    }
+    const delta = result ? deltaOf(item, result) : { text: '', warn: false }
 
     const canRetry = queue ? queue.canRetry(item) : false
 
@@ -430,7 +412,7 @@ export class ItemRow extends AppElement {
           <span class="item__from">${formatBytes(item.size)}</span>
           <span class="item__arrow" aria-hidden="true" ?hidden=${item.state === 'error'}>→</span>
           <span class="item__to">${result ? formatBytes(result.blob.size) : ''}</span>
-          <span class="item__delta ${warn ? 'is-warn' : ''}">${delta}</span>
+          <span class="item__delta ${delta.warn ? 'is-warn' : ''}">${delta.text}</span>
         </span>
       </button>
       <span class="item__actions">
@@ -469,23 +451,16 @@ export class ItemRow extends AppElement {
   private describe(): Part[] {
     const item = this.item
 
-    if (item.state === 'error') {
-      if (item.issue) return [{ text: strings.issue(item.issue) }]
-      return [{ text: item.error || strings.errFailed() }]
-    }
+    if (item.state === 'error') return [{ text: errorText(item) }]
 
     if (item.state === 'done' && item.result) {
       const result = item.result
-      const resized =
-        result.width !== result.originalWidth || result.height !== result.originalHeight
-      const inputLabel = prettyType(item.type)
-      const outputLabel = prettyType(result.type)
       const parts: Part[] = [
         { text: `${result.width}×${result.height}` },
-        { text: inputLabel === outputLabel ? outputLabel : `${inputLabel} → ${outputLabel}` },
+        { text: typeLabel(item.type, result.type) },
       ]
 
-      if (resized) {
+      if (isResized(result)) {
         parts.push({
           text: strings.metaFrom(result.originalWidth, result.originalHeight),
           className: 'meta-from',
@@ -505,13 +480,7 @@ export class ItemRow extends AppElement {
   }
 
   private openCompare = (): void => {
-    this.dispatchEvent(
-      new CustomEvent('compare-request', {
-        detail: { item: this.item },
-        bubbles: true,
-        composed: true,
-      }),
-    )
+    emit(this, 'compare-request', { item: this.item })
   }
 
   private download = (): void => this.queue.value?.download(this.item)

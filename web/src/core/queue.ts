@@ -1,12 +1,13 @@
-import { signal } from '@lit-labs/signals'
+import { computed, signal } from '@lit-labs/signals'
 import { saveBlob, stamp } from './download'
-import { outputName, SUPPORTED_TYPES } from './engine'
+import { outputName } from './engine'
+import { isSupportedType } from './formats'
 import { WorkerPool } from './pool'
 import type { Settings } from './settings'
-import { strings } from './strings'
 import { dropThumbnail } from './thumbs'
 import type { Issue, Item, ItemStatus } from './types'
 import { buildZip, sanitizeName, uniqueName } from './zip'
+import { strings } from '../i18n/strings'
 
 const MAX_FILES = 80
 const MAX_BYTES = 200 * 1024 * 1024
@@ -24,9 +25,15 @@ export class Queue {
   readonly zipping = signal(false)
   readonly packing = signal<{ done: number; total: number } | null>(null)
 
+  /** The queue as rows render it: each item with the state it is shown in. */
+  readonly rows = computed(() =>
+    this.items.get().map((item) => ({ item, state: this.status(item) })),
+  )
+
   private seq = 0
   private pool = new WorkerPool()
   private previews = new Map<number, string>()
+  private resultUrls = new Map<number, string>()
 
   constructor(
     private settings: Settings,
@@ -63,6 +70,17 @@ export class Queue {
     return url
   }
 
+  /** The compressed file's object URL, made when something shows it. */
+  resultUrl(item: Item): string {
+    if (!item.result) return ''
+    let url = this.resultUrls.get(item.id)
+    if (!url) {
+      url = URL.createObjectURL(item.result.blob)
+      this.resultUrls.set(item.id, url)
+    }
+    return url
+  }
+
   /* ------------------------------------------------------------------ */
   /* changing                                                           */
   /* ------------------------------------------------------------------ */
@@ -89,7 +107,7 @@ export class Queue {
         continue
       }
 
-      const issue: Issue | null = !SUPPORTED_TYPES.includes(file.type)
+      const issue: Issue | null = !isSupportedType(file.type)
         ? 'unsupported'
         : file.size === 0
           ? 'empty'
@@ -109,8 +127,7 @@ export class Queue {
         result: null,
         resultSignature: '',
         issue,
-        error: '',
-        outUrl: '',
+        error: null,
       })
       appended++
     }
@@ -130,7 +147,7 @@ export class Queue {
   }
 
   retry(item: Item): void {
-    this.patch(item.id, { state: 'queued', error: '' })
+    this.patch(item.id, { state: 'queued', error: null })
     this.pump()
   }
 
@@ -146,7 +163,7 @@ export class Queue {
         .get()
         .map((item) =>
           this.status(item) === 'stale' || (item.state === 'error' && this.canRetry(item))
-            ? { ...item, state: 'queued', error: '', issue: null }
+            ? { ...item, state: 'queued', error: null, issue: null }
             : item,
         ),
     )
@@ -210,24 +227,34 @@ export class Queue {
   /* Runs synchronously up to the first await, so the item is already marked
      working when pump() looks for the next one. */
   private async runItem(item: Item): Promise<void> {
-    this.patch(item.id, { state: 'working', error: '' })
+    this.patch(item.id, { state: 'working', error: null })
 
     const options = this.settings.options.get()
     const signature = this.settings.signature.get()
 
     try {
-      const result = await this.pool.compress(item.file, options)
+      const outcome = await this.pool.compress(item.file, options)
+      if (!outcome.ok) {
+        this.patch(item.id, { state: 'error', error: outcome.failure })
+        return
+      }
       const current = this.find(item.id)
       if (!current) return
-      if (current.outUrl) URL.revokeObjectURL(current.outUrl)
+      const old = this.resultUrls.get(item.id)
+      if (old) {
+        URL.revokeObjectURL(old)
+        this.resultUrls.delete(item.id)
+      }
       this.patch(item.id, {
         state: 'done',
-        result,
+        result: outcome.result,
         resultSignature: signature,
-        outUrl: URL.createObjectURL(result.blob),
       })
     } catch (error) {
-      this.patch(item.id, { state: 'error', error: (error as Error)?.message || '' })
+      this.patch(item.id, {
+        state: 'error',
+        error: { message: (error as Error)?.message || '' },
+      })
     } finally {
       this.pump()
     }
@@ -246,7 +273,9 @@ export class Queue {
   }
 
   private release(item: Item): void {
-    if (item.outUrl) URL.revokeObjectURL(item.outUrl)
+    const result = this.resultUrls.get(item.id)
+    if (result) URL.revokeObjectURL(result)
+    this.resultUrls.delete(item.id)
     const preview = this.previews.get(item.id)
     if (preview) URL.revokeObjectURL(preview)
     this.previews.delete(item.id)

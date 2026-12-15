@@ -1,7 +1,6 @@
 import { defineProxy, type Adapter } from 'comctx'
-import type { Messages, Result } from './types'
-
-const NAMESPACE = 'imgcap:compress'
+import { PROXY_OPTIONS, type Compressor } from './protocol'
+import type { CompressOptions, CompressOutcome } from './types'
 
 const CONCURRENCY = Math.min(4, Math.max(2, (navigator.hardwareConcurrency || 4) - 1))
 
@@ -25,24 +24,13 @@ class PageAdapter implements Adapter {
   }
 }
 
-interface Compressor {
-  compress(file: File, settings: Messages): Promise<Result>
-}
-
 const [, inject] = defineProxy(
   (): Compressor => ({
     async compress() {
       throw new Error('Not implemented on the page side.')
     },
   }),
-  {
-    namespace: NAMESPACE,
-    readinessInterval: 250,
-    /* A multi-megapixel encode blocks the worker's event loop, so the ping
-       can go unanswered for far longer than a network timeout would allow. */
-    readinessTimeout: 3 * 60 * 1000,
-    transfer: true,
-  },
+  PROXY_OPTIONS,
 )
 
 interface Entry {
@@ -58,7 +46,7 @@ export class WorkerPool {
     return CONCURRENCY
   }
 
-  async compress(file: File, options: Messages): Promise<Result> {
+  async compress(file: File, options: CompressOptions): Promise<CompressOutcome> {
     this.ensure()
     const entry = this.entries.reduce(
       (best, item) => (item.busy < best.busy ? item : best),

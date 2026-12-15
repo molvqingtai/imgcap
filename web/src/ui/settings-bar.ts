@@ -1,10 +1,12 @@
 import { ContextConsumer } from '@lit/context'
 import { css, html } from 'lit'
+import { FORMATS } from '../core/formats'
 import { PRESETS_KB } from '../core/settings'
-import { strings } from '../core/strings'
+import { strings } from '../i18n/strings'
 import type { Format, Unit } from '../core/types'
 import './choice-picker'
 import type { PickerOption } from './choice-picker'
+import { emit, type AppEvent } from './events'
 import { settingsContext } from './context'
 import { AppElement } from './element'
 import { icon } from './icons'
@@ -17,12 +19,9 @@ const UNITS: PickerOption[] = [
   { value: 'MB', label: 'MB' },
 ]
 
-const FORMATS: PickerOption[] = [
+const FORMAT_OPTIONS: PickerOption[] = [
   { value: 'keep', label: 'Auto' },
-  { value: 'image/webp', label: 'WebP' },
-  { value: 'image/jpeg', label: 'JPG' },
-  { value: 'image/png', label: 'PNG' },
-  { value: 'image/avif', label: 'AVIF' },
+  ...FORMATS.map((format) => ({ value: format.mime, label: format.label })),
 ]
 
 /** Target size, presets and output format — one strip above the queue. */
@@ -300,7 +299,7 @@ export class SettingsBar extends AppElement {
           <label class="setting__label" id="formatLabel">${strings.format()}</label>
           <choice-picker
             layout="box"
-            .options=${FORMATS}
+            .options=${FORMAT_OPTIONS}
             .value=${settings.format.get()}
             aria-label=${strings.format()}
             @pick=${this.onPickFormat}
@@ -349,21 +348,21 @@ export class SettingsBar extends AppElement {
     this.text = settings.amountText.get()
   }
 
-  private onPickUnit = (event: CustomEvent<{ value: string }>): void => {
+  private onPickUnit = (event: AppEvent<'pick'>): void => {
     this.settings.value?.setUnit(event.detail.value as Unit)
   }
 
-  private onPickFormat = (event: CustomEvent<{ value: string }>): void => {
+  private onPickFormat = (event: AppEvent<'pick'>): void => {
     this.settings.value?.setFormat(event.detail.value as Format)
   }
 
-  private onPickPreset = (event: CustomEvent<{ value: string }>): void => {
+  private onPickPreset = (event: AppEvent<'pick'>): void => {
     if (!event.detail.value) return
     this.settings.value?.applyPreset(Number(event.detail.value))
   }
 
   private requestFiles = (): void => {
-    this.dispatchEvent(new CustomEvent('add-request', { bubbles: true, composed: true }))
+    emit(this, 'add-request', undefined)
   }
 }
 

@@ -1,9 +1,10 @@
 import { computed, signal } from '@lit-labs/signals'
-import type { Format, Messages, Unit } from './types'
+import { SUPPORTED_TYPES } from './formats'
+import type { CompressOptions, Format, Unit } from './types'
 
 const SETTINGS_KEY = 'imgcap.settings.v1'
 
-const FORMATS: Format[] = ['keep', 'image/webp', 'image/jpeg', 'image/png', 'image/avif']
+const FORMATS: readonly Format[] = ['keep', ...SUPPORTED_TYPES]
 
 export const PRESETS_KB = [100, 250, 500, 1024, 2048]
 
@@ -32,7 +33,7 @@ export class Settings {
   /** Identifies the settings a result was made with. */
   readonly signature = computed(() => `${this.bytes.get()}|${this.format.get()}`)
 
-  readonly options = computed<Messages>(() => ({
+  readonly options = computed<CompressOptions>(() => ({
     targetBytes: this.bytes.get(),
     format: this.format.get(),
   }))

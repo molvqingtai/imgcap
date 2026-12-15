@@ -1,5 +1,5 @@
 import { configureLocalization, LOCALE_STATUS_EVENT } from '@lit/localize'
-import { allLocales, sourceLocale, targetLocales } from '../locales'
+import { allLocales, sourceLocale, targetLocales } from './locales'
 import { strings } from './strings'
 
 export type Locale = (typeof allLocales)[number]
@@ -9,8 +9,8 @@ const STORAGE_KEY = 'imgcap.lang.v1'
 
 /* The translations are split out of the page bundle; English needs no load. */
 const loaders: Record<TargetLocale, () => Promise<unknown>> = {
-  'zh-CN': () => import('../locales/zh-CN'),
-  ja: () => import('../locales/ja'),
+  'zh-CN': () => import('./locales/zh-CN'),
+  ja: () => import('./locales/ja'),
 }
 
 export const { getLocale, setLocale } = configureLocalization({
