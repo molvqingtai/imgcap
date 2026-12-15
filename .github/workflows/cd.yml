@@ -81,6 +81,10 @@ jobs:
     needs: [setup, linter, tests]
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # npm trusts this workflow by its id token instead of a stored token.
+    permissions:
+      id-token: write
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -95,7 +99,8 @@ jobs:
         if: needs.setup.outputs.cache-hit != 'true'
         run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm run build
+      # OIDC publishing needs npm 11.5.1 or newer; the runner's may be older.
+      - run: npm install -g npm@latest
       - run: pnpm semantic-release
         env:
           GH_TOKEN: ${{ secrets.IMGCAP_GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.IMGCAP_NPM_TOKEN }}
