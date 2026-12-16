@@ -90,8 +90,8 @@ export class QueueStatus extends AppElement {
 
       @media (max-width: 780px) {
         .status {
-          flex-wrap: wrap;
-          gap: 8px 12px;
+          flex-wrap: nowrap;
+          gap: 8px;
           padding: 10px;
         }
 
@@ -103,7 +103,8 @@ export class QueueStatus extends AppElement {
         /* One line only: the numbers keep their space and the running count
            gives way first. */
         .status__summary {
-          flex: 1 1 100%;
+          flex: 1 1 auto;
+          min-width: 0;
           flex-wrap: nowrap;
         }
 
@@ -122,17 +123,30 @@ export class QueueStatus extends AppElement {
         }
 
         .status__actions {
-          width: 100%;
-          margin-left: 0;
+          flex: 0 0 auto;
+          width: auto;
+          margin-left: auto;
         }
 
         .status__actions .btn {
-          flex: 1;
+          flex: 0 0 auto;
           justify-content: center;
         }
 
-        .status__actions .btn--icon {
-          flex: 0 0 auto;
+        /* The download action is icon-only on narrow screens so the summary
+           and both actions keep to a single line. */
+        .status__download {
+          width: 32px;
+          padding: 0;
+        }
+
+        .status__download .icon {
+          width: 20px;
+          height: 20px;
+        }
+
+        .status__download .status__label {
+          display: none;
         }
       }
     `,
@@ -184,13 +198,14 @@ export class QueueStatus extends AppElement {
             <span>${strings.reapplyTo(stale.length)}</span>
           </button>
           <button
-            class="btn btn--ink"
+            class="btn btn--ink status__download"
             type="button"
             ?disabled=${!done.length || queue.zipping.get()}
+            aria-label=${packing ? strings.packing(packing.done, packing.total) : strings.downloadAll()}
             @click=${() => queue.downloadAll()}
           >
             ${icon('download', 'icon')}
-            <span
+            <span class="status__label"
               >${packing ? strings.packing(packing.done, packing.total) : strings.downloadAll()}</span
             >
           </button>
