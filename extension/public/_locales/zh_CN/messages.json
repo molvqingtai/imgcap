@@ -1,6 +1,6 @@
 {
   "extensionName": {
-    "message": "ImgCap"
+    "message": "ImgCap - 图片压缩工具"
   },
   "extensionDescription": {
     "message": "在浏览器中离线压缩 JPG、PNG、WebP 和 AVIF 图片，支持批量处理和自定义目标大小。"

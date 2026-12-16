@@ -1,6 +1,6 @@
 {
   "extensionName": {
-    "message": "ImgCap"
+    "message": "ImgCap - 画像圧縮ツール"
   },
   "extensionDescription": {
     "message": "JPG・PNG・WebP・AVIF 画像をブラウザでオフライン圧縮。ファイルサイズを指定して、複数の画像をまとめて処理できます。"
