@@ -25,7 +25,7 @@ const FORMAT_OPTIONS: PickerOption[] = [
 ]
 
 /** Target size, presets and output format — one strip above the queue. */
-export class SettingsBar extends AppElement {
+export class Toolbar extends AppElement {
   static properties = {
     text: { state: true },
     focused: { state: true },
@@ -39,7 +39,7 @@ export class SettingsBar extends AppElement {
         display: block;
       }
 
-      .settings {
+      .toolbar {
         display: flex;
         align-items: center;
         gap: 20px;
@@ -141,7 +141,7 @@ export class SettingsBar extends AppElement {
         display: none;
       }
 
-      .settings__end {
+      .toolbar__end {
         display: flex;
         align-items: center;
         gap: 12px;
@@ -157,18 +157,18 @@ export class SettingsBar extends AppElement {
       }
 
       @media (max-width: 1060px) {
-        .settings {
+        .toolbar {
           flex-wrap: wrap;
           gap: 10px 18px;
         }
 
-        .settings__end {
+        .toolbar__end {
           margin-left: auto;
         }
       }
 
       @media (max-width: 780px) {
-        .settings {
+        .toolbar {
           position: sticky;
           top: calc(var(--bar-h) + env(safe-area-inset-top) + 8px);
           z-index: 30;
@@ -202,7 +202,7 @@ export class SettingsBar extends AppElement {
 
         .iconbtn--reset,
         .chips,
-        .settings__end {
+        .toolbar__end {
           display: none;
         }
 
@@ -231,7 +231,7 @@ export class SettingsBar extends AppElement {
       }
 
       @media (max-width: 380px) {
-        .settings {
+        .toolbar {
           padding: 8px;
           gap: 6px;
         }
@@ -256,7 +256,7 @@ export class SettingsBar extends AppElement {
     const preset = settings.preset.get()
 
     return html`
-      <section class="settings" aria-label=${strings.settings()}>
+      <section class="toolbar" aria-label=${strings.settings()}>
         <div class="setting">
           <label class="setting__label" for="target">${strings.target()}</label>
           <div class="target">
@@ -335,7 +335,7 @@ export class SettingsBar extends AppElement {
           ${icon('reset')}
         </button>
 
-        <div class="settings__end">
+        <div class="toolbar__end">
           <button class="btn btn--ink" type="button" @click=${this.requestFiles}>
             ${icon('plus', 'icon')}
             <span>${strings.add()}</span>
@@ -382,4 +382,4 @@ export class SettingsBar extends AppElement {
   }
 }
 
-customElements.define('settings-bar', SettingsBar)
+customElements.define('app-toolbar', Toolbar)

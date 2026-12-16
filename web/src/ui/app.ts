@@ -11,7 +11,7 @@ import './drag-veil'
 import { AppElement } from './element'
 import './queue-panel'
 import type { QueuePanel } from './queue-panel'
-import './settings-bar'
+import './toolbar'
 import type { AppEvent } from './events'
 import { icon } from './icons'
 import { controls, reset, visuallyHidden } from './styles'
@@ -164,7 +164,7 @@ export class ImgcapApp extends AppElement {
     return html`
       <button class="skip" type="button" @click=${this.skipToPicker}>${strings.skip()}</button>
       <app-bar></app-bar>
-      <settings-bar @add-request=${this.openFiles}></settings-bar>
+      <app-toolbar @add-request=${this.openFiles}></app-toolbar>
       <main class="app">
         <queue-panel
           @add-request=${this.openFiles}
