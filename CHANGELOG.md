@@ -1,3 +1,9 @@
+## [1.2.2](https://github.com/molvqingtai/imgcap/compare/v1.2.1...v1.2.2) (2026-12-16)
+
+### Bug Fixes
+
+- **extension:** localize the ImgCap name in the Chrome Web Store ([0bcc835](https://github.com/molvqingtai/imgcap/commit/0bcc835024e35ab91b39359e4993e85137f67e0c))
+
 ## [1.2.1](https://github.com/molvqingtai/imgcap/compare/v1.2.0...v1.2.1) (2026-12-16)
 
 ### Bug Fixes
