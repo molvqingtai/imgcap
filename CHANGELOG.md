@@ -1,3 +1,9 @@
+## [1.2.1](https://github.com/molvqingtai/imgcap/compare/v1.2.0...v1.2.1) (2026-12-16)
+
+### Bug Fixes
+
+- **extension:** highlight offline compression in localized summaries ([ae9f947](https://github.com/molvqingtai/imgcap/commit/ae9f947921693f3cc5799c034911c41fc2755be8))
+
 # [1.2.0](https://github.com/molvqingtai/imgcap/compare/v1.1.0...v1.2.0) (2026-12-16)
 
 ### Features
