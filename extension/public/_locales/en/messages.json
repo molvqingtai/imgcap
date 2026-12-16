@@ -3,6 +3,6 @@
     "message": "ImgCap"
   },
   "extensionDescription": {
-    "message": "Compress batches of JPG, PNG, WebP, and AVIF images to a target file size in your browser. No uploads."
+    "message": "Compress JPG, PNG, WebP, and AVIF images offline in your browser. Set a target file size for one image or a whole batch."
   }
 }

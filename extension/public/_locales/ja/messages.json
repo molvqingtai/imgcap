@@ -3,6 +3,6 @@
     "message": "ImgCap"
   },
   "extensionDescription": {
-    "message": "JPG・PNG・WebP・AVIF 画像を指定したファイルサイズに合わせてブラウザ内で一括圧縮。アップロードは不要です。"
+    "message": "JPG・PNG・WebP・AVIF 画像をブラウザでオフライン圧縮。ファイルサイズを指定して、複数の画像をまとめて処理できます。"
   }
 }

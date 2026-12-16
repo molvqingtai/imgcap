@@ -3,6 +3,6 @@
     "message": "ImgCap"
   },
   "extensionDescription": {
-    "message": "在浏览器中按目标文件大小批量压缩 JPG、PNG、WebP 和 AVIF 图片，无需上传。"
+    "message": "在浏览器中离线压缩 JPG、PNG、WebP 和 AVIF 图片，支持批量处理和自定义目标大小。"
   }
 }
