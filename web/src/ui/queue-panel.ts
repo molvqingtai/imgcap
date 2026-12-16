@@ -15,10 +15,6 @@ const ROW_EASE = 'cubic-bezier(0.2, 0.75, 0.25, 1)'
 
 /** The panel that holds the drop target, the rows and the status bar. */
 export class QueuePanel extends AppElement {
-  static properties = {
-    empty: { state: true, reflect: true },
-  }
-
   static styles = [
     reset,
     css`
@@ -65,14 +61,11 @@ export class QueuePanel extends AppElement {
     `,
   ]
 
-  empty = false
-
   private queue = new ContextConsumer(this, { context: queueContext, subscribe: true })
   private ids = new Set<number>()
 
   willUpdate(): void {
-    const empty = (this.queue.value?.rows.get() ?? []).length === 0
-    if (this.empty !== empty) this.empty = empty
+    this.toggleAttribute('empty', (this.queue.value?.rows.get() ?? []).length === 0)
   }
 
   render() {
