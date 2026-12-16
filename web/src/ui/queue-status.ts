@@ -198,6 +198,16 @@ export class QueueStatus extends AppElement {
             <span>${strings.reapplyTo(stale.length)}</span>
           </button>
           <button
+            class="btn btn--soft btn--icon"
+            type="button"
+            ?disabled=${!items.length || queue.zipping.get()}
+            aria-label=${strings.clear()}
+            title=${strings.clear()}
+            @click=${() => queue.clear()}
+          >
+            ${icon('broom', 'icon')}
+          </button>
+          <button
             class="btn btn--ink status__download"
             type="button"
             ?disabled=${!done.length || queue.zipping.get()}
@@ -208,16 +218,6 @@ export class QueueStatus extends AppElement {
             <span class="status__label"
               >${packing ? strings.packing(packing.done, packing.total) : strings.downloadAll()}</span
             >
-          </button>
-          <button
-            class="btn btn--soft btn--icon"
-            type="button"
-            ?disabled=${!items.length || queue.zipping.get()}
-            aria-label=${strings.clear()}
-            title=${strings.clear()}
-            @click=${() => queue.clear()}
-          >
-            ${icon('broom', 'icon')}
           </button>
         </div>
       </div>
