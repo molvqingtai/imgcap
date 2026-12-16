@@ -1,32 +1,33 @@
-# [1.1.0](https://github.com/molvqingtai/imgcap/compare/v1.0.2...v1.1.0) (2026-01-29)
-
-
-### Bug Fixes
-
-* pin dependabot action version and clean up formatting ([0a942e3](https://github.com/molvqingtai/imgcap/commit/0a942e3f279fd950c4001727f9929cdcde1160c9))
-
+# [1.2.0](https://github.com/molvqingtai/imgcap/compare/v1.1.0...v1.2.0) (2026-12-16)
 
 ### Features
 
-* add dependabot auto-merge workflow ([dd1db87](https://github.com/molvqingtai/imgcap/commit/dd1db87ee0c014851986e9797723662a0f43b1ab))
+- **extension:** localize the Chrome Web Store listing ([9d76da1](https://github.com/molvqingtai/imgcap/commit/9d76da15e0432cb04a4e6d45ebd4765707a234cf))
 
-## [1.0.2](https://github.com/molvqingtai/imgcap/compare/v1.0.1...v1.0.2) (2025-07-14)
-
+# [1.1.0](https://github.com/molvqingtai/imgcap/compare/v1.0.2...v1.1.0) (2026-01-29)
 
 ### Bug Fixes
 
-* optimize result selection logic in compression algorithm ([48505de](https://github.com/molvqingtai/imgcap/commit/48505de64e9d361266c604c92fb9f62c64ba5f75))
+- pin dependabot action version and clean up formatting ([0a942e3](https://github.com/molvqingtai/imgcap/commit/0a942e3f279fd950c4001727f9929cdcde1160c9))
+
+### Features
+
+- add dependabot auto-merge workflow ([dd1db87](https://github.com/molvqingtai/imgcap/commit/dd1db87ee0c014851986e9797723662a0f43b1ab))
+
+## [1.0.2](https://github.com/molvqingtai/imgcap/compare/v1.0.1...v1.0.2) (2025-07-14)
+
+### Bug Fixes
+
+- optimize result selection logic in compression algorithm ([48505de](https://github.com/molvqingtai/imgcap/commit/48505de64e9d361266c604c92fb9f62c64ba5f75))
 
 ## [1.0.1](https://github.com/molvqingtai/imgcap/compare/v1.0.0...v1.0.1) (2025-07-14)
 
-
 ### Performance Improvements
 
-* add npm link ([19857c0](https://github.com/molvqingtai/imgcap/commit/19857c0c6a1465a56b2707373e5ba70151ea56f7))
+- add npm link ([19857c0](https://github.com/molvqingtai/imgcap/commit/19857c0c6a1465a56b2707373e5ba70151ea56f7))
 
 # 1.0.0 (2025-07-14)
 
-
 ### Performance Improvements
 
-* add comments ([ae0d4ce](https://github.com/molvqingtai/imgcap/commit/ae0d4ce6adba6c3fb5794319a3ea005f1e1929f7))
+- add comments ([ae0d4ce](https://github.com/molvqingtai/imgcap/commit/ae0d4ce6adba6c3fb5794319a3ea005f1e1929f7))
