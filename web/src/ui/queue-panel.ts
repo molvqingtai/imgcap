@@ -10,15 +10,8 @@ import './item-row'
 import './queue-status'
 import { reset } from './styles'
 
-/* Row names are only handed out while a transition runs: a named element is
-   isolated into its own transition group, and doing that to every row of a
-   long scrolling list costs the compositor on every frame. */
-function nameRows(list: HTMLElement | null): void {
-  if (!list) return
-  for (const node of list.children) {
-    ;(node as HTMLElement).style.viewTransitionName = `item-${node.getAttribute('data-id')}`
-  }
-}
+const ROW_MS = 240
+const ROW_EASE = 'cubic-bezier(0.2, 0.75, 0.25, 1)'
 
 /** The panel that holds the drop target, the rows and the status bar. */
 export class QueuePanel extends AppElement {
@@ -76,7 +69,6 @@ export class QueuePanel extends AppElement {
 
   private queue = new ContextConsumer(this, { context: queueContext, subscribe: true })
   private ids = new Set<number>()
-  private transition: ViewTransition | null = null
 
   willUpdate(): void {
     const empty = (this.queue.value?.rows.get() ?? []).length === 0
@@ -107,27 +99,101 @@ export class QueuePanel extends AppElement {
     `
   }
 
-  /* Rows come and go with a view transition so the eye can follow which one
-     left; the ids tell whether this render is such a change. */
-  updated(): void {
+  /* Rows come and go with a FLIP animation so the eye can follow which one
+     left. View transitions do not capture elements inside shadow roots, so
+     the rows are measured before Lit patches the list and animated directly. */
+  override scheduleUpdate(): void | Promise<unknown> {
     const rows = this.queue.value?.rows.get() ?? []
     const ids = new Set(rows.map((row) => row.item.id))
-    const changed = ids.size !== this.ids.size || [...ids].some((id) => !this.ids.has(id))
-    if (!changed) return
+    const previousIds = this.ids
+    const changed = ids.size !== previousIds.size || [...ids].some((id) => !previousIds.has(id))
     this.ids = ids
-    if (!document.startViewTransition) return
 
-    const transition = document.startViewTransition(async () => {
-      await this.commit()
-    })
-    transition.ready.catch(() => {})
-    transition.finished
-      .catch(() => {})
-      .then(() => {
-        if (this.transition !== transition) return
-        this.transition = null
-        nameRows(this.listEl)
+    if (!changed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return super.scheduleUpdate()
+    }
+
+    const before = new Map<number, { el: HTMLElement; rect: DOMRect; border: string }>()
+    const list = this.listEl
+    if (list) {
+      for (const node of list.children) {
+        const el = node as HTMLElement
+        el.getAnimations().forEach((animation) => animation.cancel())
+        const raw = el.getAttribute('data-id')
+        if (raw === null) continue
+        const id = Number(raw)
+        if (Number.isFinite(id)) {
+          before.set(id, {
+            el,
+            rect: el.getBoundingClientRect(),
+            border: getComputedStyle(el).borderBottom,
+          })
+        }
+      }
+    }
+
+    const result = super.scheduleUpdate()
+    const nextList = this.listEl
+    if (!nextList) return result
+
+    for (const node of nextList.children) {
+      const el = node as HTMLElement
+      const raw = el.getAttribute('data-id')
+      if (raw === null) continue
+      const id = Number(raw)
+      if (!Number.isFinite(id)) continue
+
+      const previous = before.get(id)
+      if (!previous) {
+        el.animate(
+          [
+            { opacity: 0, transform: 'translateY(-6px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          { duration: ROW_MS, easing: ROW_EASE },
+        )
+        continue
+      }
+
+      const dy = previous.rect.top - el.getBoundingClientRect().top
+      if (Math.abs(dy) < 0.5) continue
+      el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'translateY(0)' }], {
+        duration: ROW_MS,
+        easing: ROW_EASE,
       })
+    }
+
+    for (const id of previousIds) {
+      if (ids.has(id)) continue
+      const previous = before.get(id)
+      if (!previous) continue
+      const { rect } = previous
+      if (rect.bottom <= 0 || rect.top >= innerHeight) continue
+
+      const ghost = previous.el
+      ghost.setAttribute('aria-hidden', 'true')
+      ghost.style.cssText = [
+        'position: fixed',
+        `left: ${rect.left}px`,
+        `top: ${rect.top}px`,
+        `width: ${rect.width}px`,
+        `height: ${rect.height}px`,
+        'margin: 0',
+        `border-bottom: ${previous.border}`,
+        'background: var(--surface)',
+        'pointer-events: none',
+        'z-index: 3',
+      ].join(';')
+      this.renderRoot.append(ghost)
+      const animation = ghost.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: ROW_MS,
+        easing: ROW_EASE,
+        fill: 'forwards',
+      })
+      animation.finished.catch(() => {}).finally(() => ghost.remove())
+    }
+
+    return result
   }
 
   focusPicker(): void {
@@ -136,13 +202,6 @@ export class QueuePanel extends AppElement {
 
   private get listEl(): HTMLElement | null {
     return this.renderRoot.querySelector<HTMLElement>('.list')
-  }
-
-  private async commit(): Promise<void> {
-    nameRows(this.listEl)
-    this.requestUpdate()
-    await this.updateComplete
-    nameRows(this.listEl)
   }
 }
 
