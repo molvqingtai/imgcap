@@ -13,6 +13,7 @@ import './queue-panel'
 import type { QueuePanel } from './queue-panel'
 import './settings-bar'
 import type { AppEvent } from './events'
+import { icon } from './icons'
 import { controls, reset, visuallyHidden } from './styles'
 import './toast-region'
 import type { ToastRegion } from './toast-region'
@@ -32,7 +33,7 @@ export class ImgcapApp extends AppElement {
         display: grid;
         /* minmax(0, ...) keeps one long line from widening the whole page. */
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto minmax(0, 1fr) auto;
+        grid-template-rows: auto auto minmax(0, 1fr) auto auto;
         /* The smallest viewport, so a browser that keeps its toolbars on screen
            never paints them over the status bar or the footer. */
         height: 100dvh;
@@ -77,6 +78,10 @@ export class ImgcapApp extends AppElement {
         text-align: center;
       }
 
+      .dock {
+        display: none;
+      }
+
       @media (max-width: 780px) {
         .app {
           padding: 10px 0;
@@ -84,12 +89,32 @@ export class ImgcapApp extends AppElement {
 
         .foot {
           padding: 0 0 8px;
-          padding-bottom: calc(8px + env(safe-area-inset-bottom));
         }
 
         .app,
         .foot {
           width: min(var(--shell), 100% - 20px);
+        }
+
+        .dock {
+          display: block;
+          width: min(var(--shell), 100% - 20px);
+          margin-inline: auto;
+          padding: 0 0 calc(10px + env(safe-area-inset-bottom));
+        }
+
+        .dock__add {
+          width: 100%;
+          height: 48px;
+          justify-content: center;
+          gap: 8px;
+          border-radius: 12px;
+          font-size: 15px;
+        }
+
+        .dock__add .icon {
+          width: 18px;
+          height: 18px;
         }
       }
     `,
@@ -147,6 +172,12 @@ export class ImgcapApp extends AppElement {
         ></queue-panel>
       </main>
       <footer class="foot">${strings.foot()}</footer>
+      <div class="dock">
+        <button class="btn btn--ink dock__add" type="button" @click=${this.openFiles}>
+          ${icon('plus', 'icon')}
+          <span>${strings.add()}</span>
+        </button>
+      </div>
       <compare-dialog></compare-dialog>
       <toast-region></toast-region>
       <drag-veil ?active=${this.dragging}></drag-veil>

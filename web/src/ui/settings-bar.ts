@@ -82,6 +82,7 @@ export class SettingsBar extends AppElement {
       }
 
       .target__input {
+        flex: none;
         width: 64px;
         padding: 0 8px;
         border: 0;
@@ -89,6 +90,15 @@ export class SettingsBar extends AppElement {
         font: 500 13px/1 var(--mono);
         color: var(--ink);
         font-variant-numeric: tabular-nums;
+        appearance: textfield;
+        -moz-appearance: textfield;
+        field-sizing: fixed;
+      }
+
+      .target__input::-webkit-outer-spin-button,
+      .target__input::-webkit-inner-spin-button {
+        margin: 0;
+        -webkit-appearance: none;
       }
 
       .target__input:focus {
@@ -159,66 +169,75 @@ export class SettingsBar extends AppElement {
 
       @media (max-width: 780px) {
         .settings {
+          position: sticky;
+          top: calc(var(--bar-h) + env(safe-area-inset-top) + 8px);
+          z-index: 30;
           width: min(var(--shell), 100% - 20px);
-          margin: 10px 10px 0;
-          gap: 10px 18px;
+          margin: 8px auto 0;
+          gap: 10px;
           padding: 10px;
-        }
-
-        .iconbtn--reset {
-          display: none;
+          align-items: stretch;
+          flex-wrap: nowrap;
+          background: rgb(255 255 255 / 96%);
+          box-shadow: var(--shadow-2);
+          backdrop-filter: blur(12px);
         }
 
         .setting {
           flex: 1 1 0;
           min-width: 0;
-        }
-
-        .chips {
-          display: none;
-        }
-
-        choice-picker[layout='presets'] {
-          display: flex;
-        }
-
-        .target {
-          min-width: 0;
-        }
-
-        .target__input {
-          flex: 1;
-          width: auto;
-          min-width: 0;
-        }
-
-        .settings__end {
-          order: 4;
-        }
-      }
-
-      @media (max-width: 560px) {
-        .settings {
-          align-items: flex-end;
-        }
-
-        .setting {
           flex-direction: column;
           align-items: stretch;
           gap: 4px;
         }
 
+        .setting:first-child {
+          flex-grow: 1.4;
+        }
+
         .setting__label {
           font-size: 10px;
+          letter-spacing: 0.06em;
         }
 
+        .iconbtn--reset,
+        .chips,
         .settings__end {
-          width: 100%;
+          display: none;
         }
 
-        .settings__end .btn {
-          flex: 1;
-          justify-content: center;
+        .target {
+          width: 100%;
+          height: 40px;
+          min-width: 0;
+        }
+
+        .target__input {
+          flex: 1 1 0;
+          width: 0;
+          min-width: 0;
+          padding: 0 8px;
+          font-size: 16px;
+        }
+
+        .setting choice-picker {
+          --pick-height: 40px;
+          --pick-width: 100%;
+        }
+
+        choice-picker[layout='presets'] {
+          display: flex;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .settings {
+          padding: 8px;
+          gap: 6px;
+        }
+
+        .target__input {
+          padding: 0 6px;
         }
       }
     `,

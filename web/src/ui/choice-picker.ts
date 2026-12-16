@@ -123,9 +123,18 @@ export class ChoicePicker extends LitElement {
       }
 
       /* boxed variant: the format and preset controls */
+      :host([layout='box']) {
+        width: var(--pick-width, 92px);
+      }
+
+      :host([layout='presets']) {
+        width: var(--pick-width, 96px);
+      }
+
       :host([layout='box']) .pick__btn,
       :host([layout='presets']) .pick__btn {
-        height: 30px;
+        width: 100%;
+        height: var(--pick-height, 30px);
         padding: 0 6px 0 9px;
         border-color: var(--line-2);
         border-radius: var(--r-sm);
@@ -134,6 +143,7 @@ export class ChoicePicker extends LitElement {
         font-size: 12.5px;
         font-weight: 500;
         letter-spacing: 0;
+        justify-content: space-between;
       }
 
       :host([layout='box']) .pick__btn:hover,
@@ -153,10 +163,12 @@ export class ChoicePicker extends LitElement {
 
       /* unit variant: sits inside the target field */
       :host([layout='unit']) {
+        width: 38px;
         height: 100%;
       }
 
       :host([layout='unit']) .pick__btn {
+        width: 100%;
         height: 100%;
         gap: 2px;
         padding: 0 3px 0 6px;
