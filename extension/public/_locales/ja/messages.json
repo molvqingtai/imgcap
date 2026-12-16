@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "ImgCap"
+  },
+  "extensionDescription": {
+    "message": "JPG・PNG・WebP・AVIF 画像を指定したファイルサイズに合わせてブラウザ内で一括圧縮。アップロードは不要です。"
+  }
+}

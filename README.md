@@ -8,7 +8,7 @@ Automatically compress images to approximate target file size using binary searc
 $ pnpm install imgcap
 ```
 
-**[Live demo](https://imgcap.vercel.app/)**
+**[Live demo](https://imgcap.vercel.app/)** · **[Chrome Web Store](https://chromewebstore.google.com/detail/imgcap/hojelhcohenedgbgakiphklfkfcijjjf)**
 
 ### Why?
 

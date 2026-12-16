@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "ImgCap"
+  },
+  "extensionDescription": {
+    "message": "Compress batches of JPG, PNG, WebP, and AVIF images to a target file size in your browser. No uploads."
+  }
+}

@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "ImgCap",
-  "description": "Compress JPG, PNG, WebP and AVIF images to a target file size. Runs entirely in your browser.",
+  "default_locale": "en",
+  "name": "__MSG_extensionName__",
+  "description": "__MSG_extensionDescription__",
   "version": "1.1.0",
   "action": {
-    "default_title": "ImgCap",
+    "default_title": "__MSG_extensionName__",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",
