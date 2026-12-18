@@ -1,3 +1,9 @@
+# [1.3.0](https://github.com/molvqingtai/imgcap/compare/v1.2.2...v1.3.0) (2026-12-18)
+
+### Features
+
+- **extension:** support ten more languages in ImgCap and the Chrome Web Store ([fd64e47](https://github.com/molvqingtai/imgcap/commit/fd64e4723bb8569e6194b3333be77316872a5aac))
+
 ## [1.2.2](https://github.com/molvqingtai/imgcap/compare/v1.2.1...v1.2.2) (2026-12-16)
 
 ### Bug Fixes
