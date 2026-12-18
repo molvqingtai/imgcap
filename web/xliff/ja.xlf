@@ -302,6 +302,10 @@
   <source>none</source>
   <target>なし</target>
 </trans-unit>
+<trans-unit id="auto">
+  <source>Auto</source>
+  <target>自動</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

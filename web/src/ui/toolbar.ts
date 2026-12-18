@@ -19,10 +19,10 @@ const UNITS: PickerOption[] = [
   { value: 'MB', label: 'MB' },
 ]
 
-const FORMAT_OPTIONS: PickerOption[] = [
-  { value: 'keep', label: 'Auto' },
-  ...FORMATS.map((format) => ({ value: format.mime, label: format.label })),
-]
+const FORMAT_OPTIONS: PickerOption[] = FORMATS.map((format) => ({
+  value: format.mime,
+  label: format.label,
+}))
 
 /** Target size, presets and output format — one strip above the queue. */
 export class Toolbar extends AppElement {
@@ -318,7 +318,7 @@ export class Toolbar extends AppElement {
           <label class="setting__label" id="formatLabel">${strings.format()}</label>
           <choice-picker
             layout="box"
-            .options=${FORMAT_OPTIONS}
+            .options=${[{ value: 'keep', label: strings.auto() }, ...FORMAT_OPTIONS]}
             .value=${settings.format.get()}
             aria-label=${strings.format()}
             @pick=${this.onPickFormat}

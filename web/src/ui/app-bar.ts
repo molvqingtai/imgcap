@@ -1,5 +1,5 @@
 import { css, html } from 'lit'
-import { changeLocale, getLocale } from '../i18n/locale'
+import { changeLocale, getLocale, type Locale } from '../i18n/locale'
 import { strings } from '../i18n/strings'
 import { brandMark } from './brand-mark'
 import './choice-picker'
@@ -9,10 +9,20 @@ import type { AppEvent } from './events'
 import { icon } from './icons'
 import { controls, reset } from './styles'
 
-const LANGUAGES: PickerOption[] = [
+const LANGUAGES: (PickerOption & { value: Locale })[] = [
   { value: 'en', label: 'English', short: 'EN' },
-  { value: 'zh-CN', label: '中文', short: 'ZH' },
+  { value: 'zh-CN', label: '简体中文', short: '简中' },
+  { value: 'zh-TW', label: '繁體中文', short: '繁中' },
   { value: 'ja', label: '日本語', short: 'JA' },
+  { value: 'ko', label: '한국어', short: 'KO' },
+  { value: 'es', label: 'Español', short: 'ES' },
+  { value: 'pt-BR', label: 'Português (Brasil)', short: 'PT' },
+  { value: 'fr', label: 'Français', short: 'FR' },
+  { value: 'de', label: 'Deutsch', short: 'DE' },
+  { value: 'it', label: 'Italiano', short: 'IT' },
+  { value: 'ru', label: 'Русский', short: 'RU' },
+  { value: 'id', label: 'Bahasa Indonesia', short: 'ID' },
+  { value: 'vi', label: 'Tiếng Việt', short: 'VI' },
 ]
 
 /** The top strip: the mark, the name, and the way out to the source. */

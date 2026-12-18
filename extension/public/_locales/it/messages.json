@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "ImgCap - Compressore di immagini"
+  },
+  "extensionDescription": {
+    "message": "Comprimi immagini JPG, PNG, WebP e AVIF offline nel browser. Scegli la dimensione finale per una o più immagini."
+  }
+}

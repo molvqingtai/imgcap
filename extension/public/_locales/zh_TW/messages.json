@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "ImgCap - 圖片壓縮工具"
+  },
+  "extensionDescription": {
+    "message": "在瀏覽器中離線壓縮 JPG、PNG、WebP 和 AVIF 圖片。可指定檔案大小，一次壓縮多張圖片。"
+  }
+}

@@ -8,6 +8,7 @@ import { str } from '@lit/localize'
 
 export const templates = {
   add: `画像を追加`,
+  auto: `自動`,
   clear: `キューを空にする`,
   close: `閉じる`,
   cmpSub: `スライダーをドラッグして比較`,

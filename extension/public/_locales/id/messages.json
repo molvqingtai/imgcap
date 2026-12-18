@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "ImgCap - Kompresor Gambar"
+  },
+  "extensionDescription": {
+    "message": "Kompres gambar JPG, PNG, WebP, dan AVIF secara offline di browser. Tentukan ukuran file untuk satu atau banyak gambar sekaligus."
+  }
+}

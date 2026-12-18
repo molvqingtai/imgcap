@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+<file target-language="pt-BR" source-language="en" original="lit-localize-inputs" datatype="plaintext">
+<body>
+<trans-unit id="title">
+  <source>ImgCap — image compressor</source>
+  <target>ImgCap — Compressor de imagens</target>
+</trans-unit>
+<trans-unit id="skip">
+  <source>Skip to the file picker</source>
+  <target>Ir para a seleção de arquivos</target>
+</trans-unit>
+<trans-unit id="note">
+  <source>Image compressor</source>
+  <target>Compressor de imagens</target>
+</trans-unit>
+<trans-unit id="github">
+  <source>Source on GitHub</source>
+  <target>Código-fonte no GitHub</target>
+</trans-unit>
+<trans-unit id="lang">
+  <source>Language</source>
+  <target>Idioma</target>
+</trans-unit>
+<trans-unit id="settings">
+  <source>Compression settings</source>
+  <target>Configurações de compressão</target>
+</trans-unit>
+<trans-unit id="target">
+  <source>Target size</source>
+  <target>Tamanho final</target>
+</trans-unit>
+<trans-unit id="unit">
+  <source>Unit</source>
+  <target>Unidade</target>
+</trans-unit>
+<trans-unit id="presets">
+  <source>Presets</source>
+  <target>Opções</target>
+</trans-unit>
+<trans-unit id="presetNone">
+  <source>None</source>
+  <target>Nenhuma</target>
+</trans-unit>
+<trans-unit id="format">
+  <source>Format</source>
+  <target>Formato</target>
+</trans-unit>
+<trans-unit id="auto">
+  <source>Auto</source>
+  <target>Auto</target>
+</trans-unit>
+<trans-unit id="reset">
+  <source>Reset settings</source>
+  <target>Redefinir configurações</target>
+</trans-unit>
+<trans-unit id="add">
+  <source>Add images</source>
+  <target>Adicionar imagens</target>
+</trans-unit>
+<trans-unit id="queue">
+  <source>Queue</source>
+  <target>Fila</target>
+</trans-unit>
+<trans-unit id="dropAria">
+  <source>Add images. Drop files, browse, or paste from the clipboard.</source>
+  <target>Adicione imagens. Arraste ou selecione os arquivos ou cole-os da área de transferência.</target>
+</trans-unit>
+<trans-unit id="dropTitle">
+  <source>Drop images here</source>
+  <target>Arraste as imagens para cá</target>
+</trans-unit>
+<trans-unit id="dropBrowse">
+  <source>Browse files</source>
+  <target>Escolher arquivos</target>
+</trans-unit>
+<trans-unit id="dropPaste">
+  <source>paste with</source>
+  <target>colar com</target>
+</trans-unit>
+<trans-unit id="upTo">
+  <source>up to 80 files</source>
+  <target>· até 80 arquivos</target>
+</trans-unit>
+<trans-unit id="foot">
+  <source>Everything runs locally in your browser — images are never uploaded.</source>
+  <target>Tudo é processado no navegador. As imagens não são enviadas a nenhum servidor.</target>
+</trans-unit>
+<trans-unit id="dragDrop">
+  <source>Drop to compress</source>
+  <target>Solte para comprimir</target>
+</trans-unit>
+<trans-unit id="cmpSub">
+  <source>Drag the divider to compare</source>
+  <target>Arraste a divisória para comparar</target>
+</trans-unit>
+<trans-unit id="close">
+  <source>Close</source>
+  <target>Fechar</target>
+</trans-unit>
+<trans-unit id="original">
+  <source>Original</source>
+  <target>Original</target>
+</trans-unit>
+<trans-unit id="compressed">
+  <source>Compressed</source>
+  <target>Comprimida</target>
+</trans-unit>
+<trans-unit id="reveal">
+  <source>Reveal compressed image</source>
+  <target>Mostrar imagem comprimida</target>
+</trans-unit>
+<trans-unit id="download">
+  <source>Download</source>
+  <target>Baixar</target>
+</trans-unit>
+<trans-unit id="clear">
+  <source>Clear the queue</source>
+  <target>Limpar fila</target>
+</trans-unit>
+<trans-unit id="rowDownload">
+  <source>Download</source>
+  <target>Baixar</target>
+</trans-unit>
+<trans-unit id="rowRetry">
+  <source>Try again</source>
+  <target>Tentar novamente</target>
+</trans-unit>
+<trans-unit id="rowRemove">
+  <source>Remove</source>
+  <target>Remover</target>
+</trans-unit>
+<trans-unit id="queued">
+  <source>Queued</source>
+  <target>Na fila</target>
+</trans-unit>
+<trans-unit id="working">
+  <source>Working</source>
+  <target>Em andamento</target>
+</trans-unit>
+<trans-unit id="done">
+  <source>Done</source>
+  <target>Concluído</target>
+</trans-unit>
+<trans-unit id="outdated">
+  <source>Outdated</source>
+  <target>Desatualizado</target>
+</trans-unit>
+<trans-unit id="failed">
+  <source>Failed</source>
+  <target>Falha</target>
+</trans-unit>
+<trans-unit id="empty">
+  <source>No images yet</source>
+  <target>Nenhuma imagem ainda</target>
+</trans-unit>
+<trans-unit id="countImagesOne">
+  <source><x id="0" equiv-text="${n}"/> image</source>
+  <target><x id="0" equiv-text="${n}"/> imagem</target>
+</trans-unit>
+<trans-unit id="countImages">
+  <source><x id="0" equiv-text="${n}"/> images</source>
+  <target><x id="0" equiv-text="${n}"/> imagens</target>
+</trans-unit>
+<trans-unit id="countWord">
+  <source> compressed</source>
+  <target> comprimidas</target>
+</trans-unit>
+<trans-unit id="countWordDone">
+  <source> · <x id="0" equiv-text="${done}"/> compressed</source>
+  <target> · Comprimidas: <x id="0" equiv-text="${done}"/></target>
+</trans-unit>
+<trans-unit id="running">
+  <source> · <x id="0" equiv-text="${n}"/> running</source>
+  <target> · Em andamento: <x id="0" equiv-text="${n}"/></target>
+</trans-unit>
+<trans-unit id="failedCount">
+  <source> · <x id="0" equiv-text="${n}"/> failed</source>
+  <target> · Falhas: <x id="0" equiv-text="${n}"/></target>
+</trans-unit>
+<trans-unit id="withinTarget">
+  <source>· within target</source>
+  <target>· dentro do limite</target>
+</trans-unit>
+<trans-unit id="couldNotRead">
+  <source><x id="0" equiv-text="${n}"/> could not be read</source>
+  <target>Arquivos ilegíveis: <x id="0" equiv-text="${n}"/></target>
+</trans-unit>
+<trans-unit id="waiting">
+  <source>Waiting for the first pass</source>
+  <target>Aguardando a primeira compressão</target>
+</trans-unit>
+<trans-unit id="reapplyTo">
+  <source>Re-apply to <x id="0" equiv-text="${n}"/></source>
+  <target>Reaplicar (<x id="0" equiv-text="${n}"/>)</target>
+</trans-unit>
+<trans-unit id="downloadAll">
+  <source>Download all</source>
+  <target>Baixar tudo</target>
+</trans-unit>
+<trans-unit id="packing">
+  <source>Packing <x id="0" equiv-text="${done}"/>/<x id="1" equiv-text="${total}"/></source>
+  <target>Criando ZIP <x id="0" equiv-text="${done}"/>/<x id="1" equiv-text="${total}"/></target>
+</trans-unit>
+<trans-unit id="tooMany">
+  <source>Only 80 images can be queued at once. Add the rest after clearing.</source>
+  <target>A fila comporta até 80 imagens. Limpe a fila antes de adicionar as demais.</target>
+</trans-unit>
+<trans-unit id="duplicatesOne">
+  <source><x id="0" equiv-text="${n}"/> duplicate skipped.</source>
+  <target><x id="0" equiv-text="${n}"/> arquivo duplicado ignorado.</target>
+</trans-unit>
+<trans-unit id="duplicates">
+  <source><x id="0" equiv-text="${n}"/> duplicates skipped.</source>
+  <target><x id="0" equiv-text="${n}"/> arquivos duplicados ignorados.</target>
+</trans-unit>
+<trans-unit id="rejectedOne">
+  <source><x id="0" equiv-text="${n}"/> file could not be queued.</source>
+  <target>Não foi possível adicionar <x id="0" equiv-text="${n}"/> arquivo à fila.</target>
+</trans-unit>
+<trans-unit id="rejected">
+  <source><x id="0" equiv-text="${n}"/> files could not be queued.</source>
+  <target>Não foi possível adicionar <x id="0" equiv-text="${n}"/> arquivos à fila.</target>
+</trans-unit>
+<trans-unit id="reapplyFirst">
+  <source>Re-apply the current settings before downloading.</source>
+  <target>Reaplique as configurações atuais antes de baixar.</target>
+</trans-unit>
+<trans-unit id="packedOne">
+  <source>Packed <x id="0" equiv-text="${n}"/> image into one ZIP<x id="1" equiv-text="${suffix}"/>.</source>
+  <target><x id="0" equiv-text="${n}"/> imagem salva em um ZIP<x id="1" equiv-text="${suffix}"/>.</target>
+</trans-unit>
+<trans-unit id="packed">
+  <source>Packed <x id="0" equiv-text="${n}"/> images into one ZIP<x id="1" equiv-text="${suffix}"/>.</source>
+  <target><x id="0" equiv-text="${n}"/> imagens salvas em um ZIP<x id="1" equiv-text="${suffix}"/>.</target>
+</trans-unit>
+<trans-unit id="packedSuffix">
+  <source> (<x id="0" equiv-text="${n}"/> awaiting re-apply)</source>
+  <target> (aguardando reaplicação: <x id="0" equiv-text="${n}"/>)</target>
+</trans-unit>
+<trans-unit id="zipFailed">
+  <source>Could not build the ZIP: <x id="0" equiv-text="${reason}"/></source>
+  <target>Não foi possível criar o ZIP. <x id="0" equiv-text="${reason}"/></target>
+</trans-unit>
+<trans-unit id="metaFrom">
+  <source>from <x id="0" equiv-text="${w}"/>×<x id="1" equiv-text="${h}"/></source>
+  <target>antes <x id="0" equiv-text="${w}"/>×<x id="1" equiv-text="${h}"/></target>
+</trans-unit>
+<trans-unit id="kept">
+  <source>skipped</source>
+  <target>ignorada</target>
+</trans-unit>
+<trans-unit id="errUnsupported">
+  <source>Unsupported format — use JPG, PNG, WebP or AVIF.</source>
+  <target>Formato incompatível. Use JPG, PNG, WebP ou AVIF.</target>
+</trans-unit>
+<trans-unit id="errEmpty">
+  <source>This file is empty.</source>
+  <target>O arquivo está vazio.</target>
+</trans-unit>
+<trans-unit id="errTooLarge">
+  <source>Larger than 200 MB.</source>
+  <target>O arquivo excede 200 MB.</target>
+</trans-unit>
+<trans-unit id="errFailed">
+  <source>Compression failed.</source>
+  <target>Falha ao comprimir a imagem.</target>
+</trans-unit>
+<trans-unit id="statOriginal">
+  <source>Original</source>
+  <target>Original</target>
+</trans-unit>
+<trans-unit id="statOutput">
+  <source>Output</source>
+  <target>Resultado</target>
+</trans-unit>
+<trans-unit id="statSaved">
+  <source>Saved</source>
+  <target>Economia</target>
+</trans-unit>
+<trans-unit id="statDimensions">
+  <source>Dimensions</source>
+  <target>Dimensões</target>
+</trans-unit>
+<trans-unit id="statResolution">
+  <source>Resolution</source>
+  <target>Resolução</target>
+</trans-unit>
+<trans-unit id="statFormat">
+  <source>Format</source>
+  <target>Formato</target>
+</trans-unit>
+<trans-unit id="statTarget">
+  <source>Target</source>
+  <target>Meta</target>
+</trans-unit>
+<trans-unit id="savedDown">
+  <source>−<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></source>
+  <target>−<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></target>
+</trans-unit>
+<trans-unit id="savedUp">
+  <source>+<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></source>
+  <target>+<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></target>
+</trans-unit>
+<trans-unit id="savedNone">
+  <source>none</source>
+  <target>nenhuma</target>
+</trans-unit>
+</body>
+</file>
+</xliff>

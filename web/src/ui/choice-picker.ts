@@ -83,6 +83,13 @@ export class ChoicePicker extends LitElement {
         box-shadow: 0 14px 30px rgba(17, 21, 19, 0.12);
       }
 
+      :host([layout='plain']) .pick__menu {
+        width: max-content;
+        max-height: calc(100dvh - var(--bar-h) - env(safe-area-inset-top) - 16px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+
       .pick__menu[hidden] {
         display: none;
       }

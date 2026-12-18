@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "ImgCap - 이미지 압축 도구"
+  },
+  "extensionDescription": {
+    "message": "브라우저에서 JPG, PNG, WebP, AVIF 이미지를 오프라인으로 압축하세요. 원하는 파일 용량에 맞춰 여러 이미지를 한 번에 줄일 수 있습니다."
+  }
+}

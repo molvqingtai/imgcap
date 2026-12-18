@@ -8,6 +8,7 @@ import { str } from '@lit/localize'
 
 export const templates = {
   add: `添加图片`,
+  auto: `自动`,
   clear: `清空队列`,
   close: `关闭`,
   cmpSub: `拖动分割线对比`,

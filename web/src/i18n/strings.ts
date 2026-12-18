@@ -19,6 +19,7 @@ export const strings = {
   presets: () => msg('Presets', { id: 'presets' }),
   presetNone: () => msg('None', { id: 'presetNone' }),
   format: () => msg('Format', { id: 'format' }),
+  auto: () => msg('Auto', { id: 'auto' }),
   reset: () => msg('Reset settings', { id: 'reset' }),
   add: () => msg('Add images', { id: 'add' }),
 

@@ -3,7 +3,17 @@
   "sourceLocale": "en",
   "targetLocales": [
     "zh-CN",
-    "ja"
+    "ja",
+    "zh-TW",
+    "ko",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "it",
+    "ru",
+    "id",
+    "vi"
   ],
   "inputFiles": [
     "src/i18n/strings.ts"

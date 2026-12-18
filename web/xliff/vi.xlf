@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+<file target-language="vi" source-language="en" original="lit-localize-inputs" datatype="plaintext">
+<body>
+<trans-unit id="title">
+  <source>ImgCap — image compressor</source>
+  <target>ImgCap — Công cụ nén ảnh</target>
+</trans-unit>
+<trans-unit id="skip">
+  <source>Skip to the file picker</source>
+  <target>Chuyển đến phần chọn tệp</target>
+</trans-unit>
+<trans-unit id="note">
+  <source>Image compressor</source>
+  <target>Công cụ nén ảnh</target>
+</trans-unit>
+<trans-unit id="github">
+  <source>Source on GitHub</source>
+  <target>Mã nguồn trên GitHub</target>
+</trans-unit>
+<trans-unit id="lang">
+  <source>Language</source>
+  <target>Ngôn ngữ</target>
+</trans-unit>
+<trans-unit id="settings">
+  <source>Compression settings</source>
+  <target>Cài đặt nén</target>
+</trans-unit>
+<trans-unit id="target">
+  <source>Target size</source>
+  <target>Mức dung lượng</target>
+</trans-unit>
+<trans-unit id="unit">
+  <source>Unit</source>
+  <target>Đơn vị</target>
+</trans-unit>
+<trans-unit id="presets">
+  <source>Presets</source>
+  <target>Mẫu có sẵn</target>
+</trans-unit>
+<trans-unit id="presetNone">
+  <source>None</source>
+  <target>Không</target>
+</trans-unit>
+<trans-unit id="format">
+  <source>Format</source>
+  <target>Định dạng</target>
+</trans-unit>
+<trans-unit id="auto">
+  <source>Auto</source>
+  <target>Tự động</target>
+</trans-unit>
+<trans-unit id="reset">
+  <source>Reset settings</source>
+  <target>Đặt lại cài đặt</target>
+</trans-unit>
+<trans-unit id="add">
+  <source>Add images</source>
+  <target>Thêm ảnh</target>
+</trans-unit>
+<trans-unit id="queue">
+  <source>Queue</source>
+  <target>Hàng đợi</target>
+</trans-unit>
+<trans-unit id="dropAria">
+  <source>Add images. Drop files, browse, or paste from the clipboard.</source>
+  <target>Thêm ảnh bằng cách kéo thả, chọn tệp hoặc dán từ bộ nhớ tạm.</target>
+</trans-unit>
+<trans-unit id="dropTitle">
+  <source>Drop images here</source>
+  <target>Thả ảnh vào đây</target>
+</trans-unit>
+<trans-unit id="dropBrowse">
+  <source>Browse files</source>
+  <target>Chọn tệp</target>
+</trans-unit>
+<trans-unit id="dropPaste">
+  <source>paste with</source>
+  <target>dán bằng</target>
+</trans-unit>
+<trans-unit id="upTo">
+  <source>up to 80 files</source>
+  <target>· tối đa 80 tệp</target>
+</trans-unit>
+<trans-unit id="foot">
+  <source>Everything runs locally in your browser — images are never uploaded.</source>
+  <target>Mọi thao tác đều diễn ra trong trình duyệt. Ảnh không được tải lên máy chủ.</target>
+</trans-unit>
+<trans-unit id="dragDrop">
+  <source>Drop to compress</source>
+  <target>Thả để nén</target>
+</trans-unit>
+<trans-unit id="cmpSub">
+  <source>Drag the divider to compare</source>
+  <target>Kéo thanh chia để so sánh</target>
+</trans-unit>
+<trans-unit id="close">
+  <source>Close</source>
+  <target>Đóng</target>
+</trans-unit>
+<trans-unit id="original">
+  <source>Original</source>
+  <target>Ảnh gốc</target>
+</trans-unit>
+<trans-unit id="compressed">
+  <source>Compressed</source>
+  <target>Ảnh đã nén</target>
+</trans-unit>
+<trans-unit id="reveal">
+  <source>Reveal compressed image</source>
+  <target>Hiện ảnh đã nén</target>
+</trans-unit>
+<trans-unit id="download">
+  <source>Download</source>
+  <target>Tải xuống</target>
+</trans-unit>
+<trans-unit id="clear">
+  <source>Clear the queue</source>
+  <target>Xóa hàng đợi</target>
+</trans-unit>
+<trans-unit id="rowDownload">
+  <source>Download</source>
+  <target>Tải xuống</target>
+</trans-unit>
+<trans-unit id="rowRetry">
+  <source>Try again</source>
+  <target>Thử lại</target>
+</trans-unit>
+<trans-unit id="rowRemove">
+  <source>Remove</source>
+  <target>Xóa</target>
+</trans-unit>
+<trans-unit id="queued">
+  <source>Queued</source>
+  <target>Đang chờ</target>
+</trans-unit>
+<trans-unit id="working">
+  <source>Working</source>
+  <target>Đang xử lý</target>
+</trans-unit>
+<trans-unit id="done">
+  <source>Done</source>
+  <target>Hoàn tất</target>
+</trans-unit>
+<trans-unit id="outdated">
+  <source>Outdated</source>
+  <target>Cần cập nhật</target>
+</trans-unit>
+<trans-unit id="failed">
+  <source>Failed</source>
+  <target>Thất bại</target>
+</trans-unit>
+<trans-unit id="empty">
+  <source>No images yet</source>
+  <target>Chưa có ảnh</target>
+</trans-unit>
+<trans-unit id="countImagesOne">
+  <source><x id="0" equiv-text="${n}"/> image</source>
+  <target><x id="0" equiv-text="${n}"/> ảnh</target>
+</trans-unit>
+<trans-unit id="countImages">
+  <source><x id="0" equiv-text="${n}"/> images</source>
+  <target><x id="0" equiv-text="${n}"/> ảnh</target>
+</trans-unit>
+<trans-unit id="countWord">
+  <source> compressed</source>
+  <target> đã nén</target>
+</trans-unit>
+<trans-unit id="countWordDone">
+  <source> · <x id="0" equiv-text="${done}"/> compressed</source>
+  <target> · Đã nén <x id="0" equiv-text="${done}"/> ảnh</target>
+</trans-unit>
+<trans-unit id="running">
+  <source> · <x id="0" equiv-text="${n}"/> running</source>
+  <target> · Đang xử lý <x id="0" equiv-text="${n}"/> ảnh</target>
+</trans-unit>
+<trans-unit id="failedCount">
+  <source> · <x id="0" equiv-text="${n}"/> failed</source>
+  <target> · <x id="0" equiv-text="${n}"/> ảnh bị lỗi</target>
+</trans-unit>
+<trans-unit id="withinTarget">
+  <source>· within target</source>
+  <target>· đạt mục tiêu</target>
+</trans-unit>
+<trans-unit id="couldNotRead">
+  <source><x id="0" equiv-text="${n}"/> could not be read</source>
+  <target>Không đọc được <x id="0" equiv-text="${n}"/> tệp</target>
+</trans-unit>
+<trans-unit id="waiting">
+  <source>Waiting for the first pass</source>
+  <target>Đang chờ nén lần đầu</target>
+</trans-unit>
+<trans-unit id="reapplyTo">
+  <source>Re-apply to <x id="0" equiv-text="${n}"/></source>
+  <target>Áp dụng lại (<x id="0" equiv-text="${n}"/>)</target>
+</trans-unit>
+<trans-unit id="downloadAll">
+  <source>Download all</source>
+  <target>Tải tất cả</target>
+</trans-unit>
+<trans-unit id="packing">
+  <source>Packing <x id="0" equiv-text="${done}"/>/<x id="1" equiv-text="${total}"/></source>
+  <target>Đang tạo ZIP <x id="0" equiv-text="${done}"/>/<x id="1" equiv-text="${total}"/></target>
+</trans-unit>
+<trans-unit id="tooMany">
+  <source>Only 80 images can be queued at once. Add the rest after clearing.</source>
+  <target>Hàng đợi chứa tối đa 80 ảnh. Hãy xóa hàng đợi trước khi thêm các ảnh còn lại.</target>
+</trans-unit>
+<trans-unit id="duplicatesOne">
+  <source><x id="0" equiv-text="${n}"/> duplicate skipped.</source>
+  <target>Đã bỏ qua <x id="0" equiv-text="${n}"/> tệp trùng lặp.</target>
+</trans-unit>
+<trans-unit id="duplicates">
+  <source><x id="0" equiv-text="${n}"/> duplicates skipped.</source>
+  <target>Đã bỏ qua <x id="0" equiv-text="${n}"/> tệp trùng lặp.</target>
+</trans-unit>
+<trans-unit id="rejectedOne">
+  <source><x id="0" equiv-text="${n}"/> file could not be queued.</source>
+  <target>Không thể thêm <x id="0" equiv-text="${n}"/> tệp vào hàng đợi.</target>
+</trans-unit>
+<trans-unit id="rejected">
+  <source><x id="0" equiv-text="${n}"/> files could not be queued.</source>
+  <target>Không thể thêm <x id="0" equiv-text="${n}"/> tệp vào hàng đợi.</target>
+</trans-unit>
+<trans-unit id="reapplyFirst">
+  <source>Re-apply the current settings before downloading.</source>
+  <target>Hãy áp dụng lại cài đặt hiện tại trước khi tải xuống.</target>
+</trans-unit>
+<trans-unit id="packedOne">
+  <source>Packed <x id="0" equiv-text="${n}"/> image into one ZIP<x id="1" equiv-text="${suffix}"/>.</source>
+  <target>Đã đóng gói <x id="0" equiv-text="${n}"/> ảnh vào một tệp ZIP<x id="1" equiv-text="${suffix}"/>.</target>
+</trans-unit>
+<trans-unit id="packed">
+  <source>Packed <x id="0" equiv-text="${n}"/> images into one ZIP<x id="1" equiv-text="${suffix}"/>.</source>
+  <target>Đã đóng gói <x id="0" equiv-text="${n}"/> ảnh vào một tệp ZIP<x id="1" equiv-text="${suffix}"/>.</target>
+</trans-unit>
+<trans-unit id="packedSuffix">
+  <source> (<x id="0" equiv-text="${n}"/> awaiting re-apply)</source>
+  <target> (còn <x id="0" equiv-text="${n}"/> ảnh chờ áp dụng lại)</target>
+</trans-unit>
+<trans-unit id="zipFailed">
+  <source>Could not build the ZIP: <x id="0" equiv-text="${reason}"/></source>
+  <target>Không thể tạo tệp ZIP. <x id="0" equiv-text="${reason}"/></target>
+</trans-unit>
+<trans-unit id="metaFrom">
+  <source>from <x id="0" equiv-text="${w}"/>×<x id="1" equiv-text="${h}"/></source>
+  <target>ban đầu <x id="0" equiv-text="${w}"/>×<x id="1" equiv-text="${h}"/></target>
+</trans-unit>
+<trans-unit id="kept">
+  <source>skipped</source>
+  <target>đã bỏ qua</target>
+</trans-unit>
+<trans-unit id="errUnsupported">
+  <source>Unsupported format — use JPG, PNG, WebP or AVIF.</source>
+  <target>Định dạng không được hỗ trợ. Hãy dùng JPG, PNG, WebP hoặc AVIF.</target>
+</trans-unit>
+<trans-unit id="errEmpty">
+  <source>This file is empty.</source>
+  <target>Tệp này trống.</target>
+</trans-unit>
+<trans-unit id="errTooLarge">
+  <source>Larger than 200 MB.</source>
+  <target>Tệp lớn hơn 200 MB.</target>
+</trans-unit>
+<trans-unit id="errFailed">
+  <source>Compression failed.</source>
+  <target>Nén ảnh thất bại.</target>
+</trans-unit>
+<trans-unit id="statOriginal">
+  <source>Original</source>
+  <target>Ảnh gốc</target>
+</trans-unit>
+<trans-unit id="statOutput">
+  <source>Output</source>
+  <target>Kết quả</target>
+</trans-unit>
+<trans-unit id="statSaved">
+  <source>Saved</source>
+  <target>Tiết kiệm</target>
+</trans-unit>
+<trans-unit id="statDimensions">
+  <source>Dimensions</source>
+  <target>Kích thước</target>
+</trans-unit>
+<trans-unit id="statResolution">
+  <source>Resolution</source>
+  <target>Độ phân giải</target>
+</trans-unit>
+<trans-unit id="statFormat">
+  <source>Format</source>
+  <target>Định dạng</target>
+</trans-unit>
+<trans-unit id="statTarget">
+  <source>Target</source>
+  <target>Mục tiêu</target>
+</trans-unit>
+<trans-unit id="savedDown">
+  <source>−<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></source>
+  <target>−<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></target>
+</trans-unit>
+<trans-unit id="savedUp">
+  <source>+<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></source>
+  <target>+<x id="0" equiv-text="${size}"/> · <x id="1" equiv-text="${delta}"/></target>
+</trans-unit>
+<trans-unit id="savedNone">
+  <source>none</source>
+  <target>không</target>
+</trans-unit>
+</body>
+</file>
+</xliff>

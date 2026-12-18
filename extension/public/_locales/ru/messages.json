@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "ImgCap - Сжатие изображений"
+  },
+  "extensionDescription": {
+    "message": "Сжимайте JPG, PNG, WebP и AVIF в браузере без интернета. Задайте нужный размер файла для одного или нескольких изображений."
+  }
+}

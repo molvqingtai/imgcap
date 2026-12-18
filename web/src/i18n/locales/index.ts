@@ -10,9 +10,36 @@ export const sourceLocale = `en`
  * The other locale codes that this application is localized into. Sorted
  * lexicographically.
  */
-export const targetLocales = [`ja`, `zh-CN`] as const
+export const targetLocales = [
+  `de`,
+  `es`,
+  `fr`,
+  `id`,
+  `it`,
+  `ja`,
+  `ko`,
+  `pt-BR`,
+  `ru`,
+  `vi`,
+  `zh-CN`,
+  `zh-TW`,
+] as const
 
 /**
  * All valid project locale codes. Sorted lexicographically.
  */
-export const allLocales = [`en`, `ja`, `zh-CN`] as const
+export const allLocales = [
+  `de`,
+  `en`,
+  `es`,
+  `fr`,
+  `id`,
+  `it`,
+  `ja`,
+  `ko`,
+  `pt-BR`,
+  `ru`,
+  `vi`,
+  `zh-CN`,
+  `zh-TW`,
+] as const
