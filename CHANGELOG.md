@@ -1,3 +1,9 @@
+# [1.4.0](https://github.com/molvqingtai/imgcap/compare/v1.3.0...v1.4.0) (2026-12-21)
+
+### Features
+
+- **web:** let users choose where to save ZIP downloads ([19d5863](https://github.com/molvqingtai/imgcap/commit/19d58639455ea3d397ca1b7c4a794d133b5636e5))
+
 # [1.3.0](https://github.com/molvqingtai/imgcap/compare/v1.2.2...v1.3.0) (2026-12-18)
 
 ### Features
