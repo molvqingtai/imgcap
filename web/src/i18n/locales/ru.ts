@@ -82,5 +82,5 @@ export const templates = {
   waiting: `Ожидание первого сжатия`,
   withinTarget: `· в пределах лимита`,
   working: `Обработка`,
-  zipFailed: str`Не удалось создать ZIP-архив. ${0}`,
+  zipFailed: str`Не удалось сохранить ZIP-архив. ${0}`,
 }

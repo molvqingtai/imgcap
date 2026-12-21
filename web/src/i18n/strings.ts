@@ -94,7 +94,7 @@ export const strings = {
       ? msg(str`Packed ${n} image into one ZIP${suffix}.`, { id: 'packedOne' })
       : msg(str`Packed ${n} images into one ZIP${suffix}.`, { id: 'packed' }),
   packedSuffix: (n: number) => msg(str` (${n} awaiting re-apply)`, { id: 'packedSuffix' }),
-  zipFailed: (reason: string) => msg(str`Could not build the ZIP: ${reason}`, { id: 'zipFailed' }),
+  zipFailed: (reason: string) => msg(str`Could not save the ZIP: ${reason}`, { id: 'zipFailed' }),
 
   metaFrom: (w: number, h: number) => msg(str`from ${w}×${h}`, { id: 'metaFrom' }),
   kept: () => msg('skipped', { id: 'kept' }),

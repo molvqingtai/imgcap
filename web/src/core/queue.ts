@@ -1,5 +1,5 @@
 import { computed, signal } from '@lit-labs/signals'
-import { saveBlob, stamp } from './download'
+import { saveBlob, saveZip } from './download'
 import { outputName } from './engine'
 import { isSupportedType } from './formats'
 import { WorkerPool } from './pool'
@@ -182,7 +182,8 @@ export class Queue {
     const all = this.items.get().filter((item) => item.result)
     const ready = all.filter((item) => item.resultSignature === signatureNow)
     const skipped = all.length - ready.length
-    if (!ready.length || this.zipping.get()) {
+    if (this.zipping.get()) return
+    if (!ready.length) {
       if (all.length) this.hooks.toast(strings.reapplyFirst(), 'warn')
       return
     }
@@ -196,9 +197,10 @@ export class Queue {
         blob: item.result!.blob,
       }))
 
-      const zip = await buildZip(entries, (done, total) => this.packing.set({ done, total }))
-
-      saveBlob(zip, `imgcap-${stamp()}.zip`)
+      const saved = await saveZip(() =>
+        buildZip(entries, (done, total) => this.packing.set({ done, total })),
+      )
+      if (!saved) return
       this.hooks.toast(strings.packed(entries.length, skipped ? strings.packedSuffix(skipped) : ''))
     } catch (error) {
       this.hooks.toast(strings.zipFailed((error as Error)?.message || 'unknown'), 'error')

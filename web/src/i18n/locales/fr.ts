@@ -82,5 +82,5 @@ export const templates = {
   waiting: `En attente de la première compression`,
   withinTarget: `· taille respectée`,
   working: `En cours`,
-  zipFailed: str`Impossible de créer le ZIP. ${0}`,
+  zipFailed: str`Impossible d’enregistrer le fichier ZIP. ${0}`,
 }

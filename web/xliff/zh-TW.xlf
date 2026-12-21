@@ -239,8 +239,8 @@
   <target>（另有 <x id="0" equiv-text="${n}"/> 張待重新套用設定）</target>
 </trans-unit>
 <trans-unit id="zipFailed">
-  <source>Could not build the ZIP: <x id="0" equiv-text="${reason}"/></source>
-  <target>無法建立 ZIP 檔，原因為 <x id="0" equiv-text="${reason}"/></target>
+  <source>Could not save the ZIP: <x id="0" equiv-text="${reason}"/></source>
+  <target>無法儲存 ZIP 檔：<x id="0" equiv-text="${reason}"/></target>
 </trans-unit>
 <trans-unit id="metaFrom">
   <source>from <x id="0" equiv-text="${w}"/>×<x id="1" equiv-text="${h}"/></source>

@@ -82,5 +82,5 @@ export const templates = {
   waiting: `첫 압축 대기 중`,
   withinTarget: `· 목표 용량 이내`,
   working: `처리 중`,
-  zipFailed: str`ZIP 파일을 만들 수 없습니다. ${0}`,
+  zipFailed: str`ZIP 파일을 저장할 수 없습니다. ${0}`,
 }

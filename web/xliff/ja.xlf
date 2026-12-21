@@ -235,8 +235,8 @@
   <target>（<x id="0" equiv-text="${n}"/> 件が再適用待ち）</target>
 </trans-unit>
 <trans-unit id="zipFailed">
-  <source>Could not build the ZIP: <x id="0" equiv-text="${reason}"/></source>
-  <target>ZIP を作成できませんでした：<x id="0" equiv-text="${reason}"/></target>
+  <source>Could not save the ZIP: <x id="0" equiv-text="${reason}"/></source>
+  <target>ZIP ファイルを保存できませんでした：<x id="0" equiv-text="${reason}"/></target>
 </trans-unit>
 <trans-unit id="metaFrom">
   <source>from <x id="0" equiv-text="${w}"/>×<x id="1" equiv-text="${h}"/></source>

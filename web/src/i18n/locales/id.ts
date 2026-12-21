@@ -82,5 +82,5 @@ export const templates = {
   waiting: `Menunggu kompresi pertama`,
   withinTarget: `· sesuai target`,
   working: `Diproses`,
-  zipFailed: str`Gagal membuat file ZIP. ${0}`,
+  zipFailed: str`Gagal menyimpan file ZIP. ${0}`,
 }

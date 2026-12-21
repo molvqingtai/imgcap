@@ -239,8 +239,8 @@
   <target> (ожидают обновления: <x id="0" equiv-text="${n}"/>)</target>
 </trans-unit>
 <trans-unit id="zipFailed">
-  <source>Could not build the ZIP: <x id="0" equiv-text="${reason}"/></source>
-  <target>Не удалось создать ZIP-архив. <x id="0" equiv-text="${reason}"/></target>
+  <source>Could not save the ZIP: <x id="0" equiv-text="${reason}"/></source>
+  <target>Не удалось сохранить ZIP-архив. <x id="0" equiv-text="${reason}"/></target>
 </trans-unit>
 <trans-unit id="metaFrom">
   <source>from <x id="0" equiv-text="${w}"/>×<x id="1" equiv-text="${h}"/></source>

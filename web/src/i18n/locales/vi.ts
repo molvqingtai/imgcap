@@ -82,5 +82,5 @@ export const templates = {
   waiting: `Đang chờ nén lần đầu`,
   withinTarget: `· đạt mục tiêu`,
   working: `Đang xử lý`,
-  zipFailed: str`Không thể tạo tệp ZIP. ${0}`,
+  zipFailed: str`Không thể lưu tệp ZIP. ${0}`,
 }

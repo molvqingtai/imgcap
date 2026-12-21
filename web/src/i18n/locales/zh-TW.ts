@@ -82,5 +82,5 @@ export const templates = {
   waiting: `等候首次壓縮`,
   withinTarget: `· 符合目標大小`,
   working: `處理中`,
-  zipFailed: str`無法建立 ZIP 檔，原因為 ${0}`,
+  zipFailed: str`無法儲存 ZIP 檔：${0}`,
 }

@@ -239,8 +239,8 @@
   <target> (설정 재적용 대기 중 <x id="0" equiv-text="${n}"/>개)</target>
 </trans-unit>
 <trans-unit id="zipFailed">
-  <source>Could not build the ZIP: <x id="0" equiv-text="${reason}"/></source>
-  <target>ZIP 파일을 만들 수 없습니다. <x id="0" equiv-text="${reason}"/></target>
+  <source>Could not save the ZIP: <x id="0" equiv-text="${reason}"/></source>
+  <target>ZIP 파일을 저장할 수 없습니다. <x id="0" equiv-text="${reason}"/></target>
 </trans-unit>
 <trans-unit id="metaFrom">
   <source>from <x id="0" equiv-text="${w}"/>×<x id="1" equiv-text="${h}"/></source>
