@@ -1,3 +1,9 @@
+## [1.4.1](https://github.com/molvqingtai/imgcap/compare/v1.4.0...v1.4.1) (2026-12-28)
+
+### Bug Fixes
+
+- **extension:** keep the logo link on index.html ([ff91990](https://github.com/molvqingtai/imgcap/commit/ff919905e8d0aec1fe77ba17ef1b784d20b3bd19))
+
 # [1.4.0](https://github.com/molvqingtai/imgcap/compare/v1.3.0...v1.4.0) (2026-12-21)
 
 ### Features
