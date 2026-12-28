@@ -1,6 +1,7 @@
 import { css, html } from 'lit'
 import { changeLocale, getLocale, type Locale } from '../i18n/locale'
 import { strings } from '../i18n/strings'
+import { isExtension } from '../platform'
 import { brandMark } from './brand-mark'
 import './choice-picker'
 import type { PickerOption } from './choice-picker'
@@ -138,7 +139,7 @@ export class AppBar extends AppElement {
   render() {
     return html`
       <header class="bar">
-        <a class="brand" href="./" aria-label="ImgCap">
+        <a class="brand" href=${isExtension ? './index.html' : './'} aria-label="ImgCap">
           <span class="brand__mark">${brandMark()}</span>
           <span class="brand__word">ImgCap</span>
         </a>
