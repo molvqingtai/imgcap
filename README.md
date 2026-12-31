@@ -1,7 +1,7 @@
 > [!WARNING]
 > **ImgCap is deprecated.** Development of the core library has moved to [ImgCat](https://github.com/molvqingtai/imgcat).
 > Use [`@imgcat/canvas`](https://github.com/molvqingtai/imgcat/tree/master/canvas) for the original Canvas implementation or [`@imgcat/wasm`](https://github.com/molvqingtai/imgcat/tree/master/wasm) for jSquash and AVIF encoding.
-> See the [migration guide](https://github.com/molvqingtai/imgcat#migrating-from-imgcap) for the import change. The web app and Chrome extension remain here for reference.
+> The web app and Chrome extension remain here for reference.
 
 <img src="web/src/assets/logo-lockup.svg" width="240" height="63" alt="ImgCap">
 
